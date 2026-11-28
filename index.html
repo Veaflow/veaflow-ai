@@ -3954,8 +3954,58 @@ async function checkSession() {
   }
 }
 
+  
+  // VEAFLOW EMAIL VERIFICATION
+  const verificationSection = document.getElementById("verifyEmail");
+  const verificationStatus = document.getElementById("verificationStatus");
+  const verifyEmailButton = document.getElementById("verifyEmailButton");
+
+  const verificationParams = new URLSearchParams(window.location.search);
+  const verificationToken = verificationParams.get("verify-email");
+
+  if (verificationSection && verificationToken) {
+    verificationSection.style.display = "block";
+    verificationStatus.textContent =
+      "Your verification link is ready. Click below to confirm your email.";
+  }
+
+  if (verifyEmailButton) {
+    verifyEmailButton.addEventListener("click", async function () {
+      if (!verificationToken) {
+        verificationStatus.textContent =
+          "Verification token is missing. Please request a new email.";
+        return;
+      }
+
+      verifyEmailButton.disabled = true;
+      verificationStatus.textContent = "Verifying your email...";
+
+      try {
+        const data = await authRequest("/auth/verify-email", {
+          method: "POST",
+          body: JSON.stringify({ token: verificationToken })
+        });
+
+        verificationStatus.textContent =
+          data.message || "Your email has been verified successfully.";
+
+        verifyEmailButton.style.display = "none";
+
+        window.history.replaceState(
+          {},
+          document.title,
+          window.location.pathname
+        );
+      } catch (error) {
+        verificationStatus.textContent = error.message;
+        verifyEmailButton.disabled = false;
+      }
+    });
+  }
+
   checkSession();
 })();
+
 </script>
 
 	</body>
