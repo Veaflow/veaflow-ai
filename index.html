@@ -3826,59 +3826,56 @@ window.veaflowGetApiToken = async function () {
         dashboardName.textContent = "Welcome to VEAFLOW AI";
     }
 }
+ 
+registerButton.addEventListener("click", async () => {
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
 
-  registerButton.addEventListener("click", async () => {
-    const name = nameInput.value.trim();
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+  if (!name || !email || !password) {
+    showStatus("Please enter your name, email and password.");
+    return;
+  }
 
-    if (!name || !email || !password) {
-      showStatus("Please enter your name, email and password.");
-      return;
+  try {
+    registerButton.disabled = true;
+    showStatus("Creating your VEAFLOW AI account...");
+
+    const data = await authRequest("/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ name, email, password })
+    });
+
+    // Preserve the customer's profile.
+    localStorage.setItem("veaflowAccount", JSON.stringify({
+      name,
+      email
+    }));
+
+    if (typeof window.veaflowUpdateCustomerProfile === "function") {
+      window.veaflowUpdateCustomerProfile();
     }
 
-    try {
-      registerButton.disabled = true;
-      showStatus("Creating your VEAFLOW AI account...");
+    // Registration must not automatically sign in the customer.
+    showSignedOut();
 
-      const data = await authRequest("/auth/register", {
-  method: "POST",
-  body: JSON.stringify({ name, email, password })
+    userInfo.textContent = "Account created for " + email;
+
+    showStatus(
+      data.message ||
+      "Account created. Please check your email and verify your account before signing in."
+    );
+
+    passwordInput.value = "";
+
+  } catch (error) {
+    showStatus(error.message);
+  } finally {
+    registerButton.disabled = false;
+  }
 });
 
-localStorage.setItem("veaflowAccount", JSON.stringify({
-  name,
-  email
-}));
-
-if (typeof veaflowUpdateCustomerProfile === "function") {
-  veaflowUpdateCustomerProfile();
-}
-
-const user = data.user || { email };
-
-const previousAccount = JSON.parse(
-  localStorage.getItem("veaflowAccount") || "{}"
-);
-
-localStorage.setItem("veaflowAccount", JSON.stringify({
-  name: user.name || previousAccount.name || "",
-  email: user.email || email
-}));
-
-if (typeof window.veaflowUpdateCustomerProfile === "function") {
-  window.veaflowUpdateCustomerProfile();
-}
-
-showSignedIn(user);
-passwordInput.value = "";
-    } catch (error) {
-      showStatus(error.message);
-    } finally {
-      registerButton.disabled = false;
-    }
-  });
-
+	
   loginButton.addEventListener("click", async () => {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
