@@ -971,6 +971,29 @@ footer{
 .ve-timeline-panel{padding:14px;background:#0d101c;border-top:1px solid #292b3c}.ve-timeline-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.ve-timeline-actions{display:flex;align-items:center;gap:6px}.ve-timeline-actions button{padding:6px 9px;border:1px solid #34384f;border-radius:6px;background:#1b2032;color:#dfe0ec;font-size:10px}.ve-timeline-actions span{font-size:9px;color:#a6abc0;min-width:36px;text-align:center}.ve-timeline-actions .ve-danger-btn{color:#ff9eae;border-color:#713747}.ve-ruler-scroll,.ve-timeline-scroll{overflow-x:auto;scrollbar-color:#4a3b66 #171a29;scrollbar-width:thin}.ve-ruler{height:25px;position:relative;min-width:900px;margin-left:112px;border-bottom:1px solid #33374b}.ve-ruler span{position:absolute;bottom:4px;color:#7f859f;font-size:8px}.ve-timeline-content{position:relative;min-width:900px;padding-bottom:8px}.ve-track-row{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:49px;border-bottom:1px solid #25293b}.ve-track-name{display:flex;align-items:center;gap:8px;padding:0 9px;background:#141827;color:#aeb4ca;font-size:9px}.ve-track-name b{color:#bd9aff;font-size:13px}.ve-track-lane{position:relative;min-height:48px;background:repeating-linear-gradient(90deg,#151a29 0,#151a29 35px,#1c2030 36px);overflow:visible}.ve-track-empty{position:absolute;left:12px;top:17px;color:#626a83;font-size:8px;pointer-events:none}.ve-timeline-clip{position:absolute;top:6px;height:35px;min-width:55px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:0 9px;border:1px solid #8e7bd1;border-radius:6px;background:linear-gradient(100deg,#345ec0,#7250b9);color:white;font-size:9px;cursor:grab}.ve-timeline-clip.image{background:linear-gradient(100deg,#963bff,#b34f9b)}.ve-timeline-clip.audio,.ve-timeline-clip.voice{background:linear-gradient(100deg,#087f72,#149e8c);border-color:#50c6ae}.ve-timeline-clip.text{background:linear-gradient(100deg,#a35b16,#c58a2e);border-color:#e2b65f}.ve-timeline-clip.selected{outline:2px solid #fff;box-shadow:0 0 14px #a16cff;z-index:2}.ve-playhead{position:absolute;top:0;bottom:0;left:112px;width:2px;background:#ff456a;z-index:5;pointer-events:none}.ve-playhead i{position:absolute;top:0;left:-5px;width:12px;height:12px;background:#ff456a;clip-path:polygon(0 0,100% 0,50% 100%)}.ve-timeline-footer{display:flex;justify-content:space-between;gap:10px;padding-top:9px;color:#737b95;font-size:8px}.ve-editor-status{padding:9px 14px;background:#111321;border-top:1px solid #292b3c;color:#9da3ba;font-size:9px}
 @media(max-width:1050px){.ve-editor-main{grid-template-columns:minmax(180px,.8fr) minmax(260px,1.4fr)}.ve-properties-panel{grid-column:1/-1}.ve-inspector{grid-template-columns:repeat(3,minmax(0,1fr))}.ve-inspector-title{grid-column:1/-1}.ve-apply-btn{align-self:end}}
 @media(max-width:700px){.ve-editor-shell{margin:0 -7px;border-radius:12px}.ve-editor-topbar{flex-wrap:wrap;padding:10px}.ve-editor-brand{min-width:0}.ve-project-name{order:3;flex-basis:100%}.ve-top-actions{margin-left:auto}.ve-editor-toolbar{gap:3px}.ve-tool{padding:7px}.ve-tool span{display:none}.ve-aspect-label{font-size:0}.ve-aspect-label select{font-size:9px}.ve-editor-main{grid-template-columns:1fr}.ve-media-panel{order:2}.ve-preview-panel{order:1}.ve-properties-panel{order:3;grid-column:auto}.ve-monitor-wrap{min-height:220px}.ve-monitor{max-height:260px}.ve-inspector{grid-template-columns:1fr 1fr}.ve-inspector-title,.ve-apply-btn{grid-column:1/-1}.ve-timeline-panel{padding:10px 7px}.ve-track-row{grid-template-columns:82px minmax(0,1fr)}.ve-ruler{margin-left:82px}.ve-playhead{left:82px}.ve-track-name{font-size:8px;padding:0 5px}.ve-timeline-actions{gap:3px}.ve-timeline-actions button{padding:6px}.ve-timeline-footer{flex-direction:column}}
+
+
+/* VEAFLOW AI — requested temporary login layout adjustments only */
+.app.auth-required main,
+.app.auth-verification main{
+  justify-content:center;
+}
+.app.auth-required #account,
+.app.auth-verification #verifyEmail{
+  margin:0 auto;
+}
+.app.auth-required #veaflowAuthCard,
+.app.auth-verification #verifyEmail .card{
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+.app.auth-required #veaflowAuthCard:after,
+.app.auth-verification #verifyEmail .card:after{
+  display:none;
+}
 </style>
 
 </head>
