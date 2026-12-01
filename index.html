@@ -789,6 +789,171 @@ footer{
   .app.auth-required #veaflowAuthCard button{min-width:100%}
 }
 
+
+/* VEAFLOW AI — cinematic temporary authentication screen */
+.app.auth-required main,
+.app.auth-verification main{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  justify-content:flex-end;
+  padding:clamp(24px,5vw,72px);
+  background:
+    linear-gradient(90deg,rgba(5,7,18,.06) 0%,rgba(5,7,18,.18) 34%,rgba(5,7,18,.66) 58%,rgba(5,7,18,.86) 100%),
+    url("assets/veaflow-auth-background.webp") center center / cover no-repeat,
+    #080b18;
+}
+.app.auth-required main:before,
+.app.auth-verification main:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:
+    linear-gradient(0deg,rgba(4,6,15,.38),transparent 32%,transparent 72%,rgba(4,6,15,.16)),
+    radial-gradient(ellipse at 82% 50%,rgba(115,63,255,.12),transparent 48%);
+  pointer-events:none;
+}
+.app.auth-required #account{
+  width:min(100%,440px);
+  margin:0 clamp(0px,2vw,28px) 0 auto;
+}
+.app.auth-required #veaflowAuthCard,
+.app.auth-verification #verifyEmail .card{
+  position:relative;
+  overflow:hidden;
+  padding:clamp(25px,4vw,38px);
+  border:1px solid rgba(202,177,255,.36);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(15,17,38,.91),rgba(13,10,27,.94));
+  box-shadow:0 28px 90px rgba(0,0,0,.52),0 0 42px rgba(123,75,255,.16);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.app.auth-required #veaflowAuthCard:after,
+.app.auth-verification #verifyEmail .card:after{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#F32650,#963BFF,#6EC8FF);
+}
+.app.auth-required #veaflowAuthCard:before{
+  content:"✦ VEAFLOW AI";
+  display:block;
+  white-space:normal;
+  text-align:left;
+  font-weight:850;
+  font-size:clamp(24px,4vw,31px);
+  line-height:1.2;
+  letter-spacing:-.8px;
+  margin:0 0 9px;
+  background:linear-gradient(90deg,#ff718b,#bb8aff,#a9dcff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.app.auth-required #authCardTitle{
+  margin:0 0 7px;
+  color:#fff;
+  font-size:22px;
+}
+.app.auth-required #authCardIntro{
+  color:#c6c7dc;
+  margin:0 0 23px;
+  font-size:13px;
+  line-height:1.65;
+}
+.app.auth-required #veaflowAuthCard label,
+.app.auth-verification #verifyEmail label{
+  display:block;
+  color:#e6e4f4;
+  font-size:12px;
+  font-weight:650;
+  margin:10px 0 5px;
+}
+.app.auth-required #veaflowAuthCard input,
+.app.auth-verification #verifyEmail input{
+  width:100%;
+  min-height:47px;
+  margin:0 0 10px;
+  padding:12px 14px;
+  color:#fff;
+  background:rgba(5,8,22,.72);
+  border:1px solid rgba(157,145,207,.35);
+  border-radius:11px;
+  outline:none;
+}
+.app.auth-required #veaflowAuthCard input:focus,
+.app.auth-verification #verifyEmail input:focus{
+  border-color:#a77cff;
+  box-shadow:0 0 0 3px rgba(150,59,255,.18);
+}
+.app.auth-required #veaflowAuthCard input::placeholder{
+  color:#8589a7;
+}
+.app.auth-required #veaflowAuthCard .btn,
+.app.auth-verification #verifyEmail .btn{
+  min-height:46px;
+  border-radius:11px;
+}
+.app.auth-required #veaflowAuthCard .btn.secondary,
+.app.auth-verification #verifyEmail .btn.secondary{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(185,169,229,.35);
+}
+.app.auth-required #authStatus,
+.app.auth-required #authUserInfo,
+.app.auth-verification #verificationStatus{
+  color:#d8d7eb;
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+.app.auth-required #authUserInfo{
+  color:#bca4ff;
+  font-weight:650;
+}
+.app.auth-required #account>h2,
+.app.auth-required #account>p,
+.app.auth-required #account>.card:not(#veaflowAuthCard){
+  display:none!important;
+}
+.app.auth-verification #verifyEmail{
+  width:min(100%,440px);
+  margin:0 clamp(0px,2vw,28px) 0 auto;
+}
+.app.auth-verification #verifyEmail .card:before{
+  content:"✦ VEAFLOW AI";
+  display:block;
+  color:#c8a5ff;
+  font-weight:850;
+  font-size:27px;
+  margin-bottom:17px;
+}
+@media(max-width:700px){
+  .app.auth-required main,
+  .app.auth-verification main{
+    justify-content:center;
+    padding:18px 14px;
+    background:
+      linear-gradient(90deg,rgba(5,7,18,.56),rgba(5,7,18,.76)),
+      linear-gradient(0deg,rgba(5,7,18,.40),rgba(5,7,18,.12)),
+      url("assets/veaflow-auth-background.webp") 42% center / cover no-repeat,
+      #080b18;
+  }
+  .app.auth-required #account,
+  .app.auth-verification #verifyEmail{
+    width:min(100%,460px);
+    margin:0 auto;
+  }
+  .app.auth-required #veaflowAuthCard,
+  .app.auth-verification #verifyEmail .card{
+    padding:25px 21px;
+    border-radius:20px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .app.auth-required *,
+  .app.auth-verification *{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style>
 
 </head>
@@ -1405,8 +1570,8 @@ footer{
 	<section class="section" id="account">
 		
 <div class="card" id="veaflowAuthCard">
-  <h3>VEAFLOW AI Account</h3>
-  <p class="sub">Create an account or sign in to access your creative workspace.</p>
+  <h3 id="authCardTitle">Welcome to VEAFLOW AI</h3>
+  <p class="sub" id="authCardIntro">Sign in or create an account to enter your creative workspace.</p>
 
   <div id="authRegisterFields">
     <label for="authName">Display name</label>
@@ -3844,8 +4009,12 @@ if (accountSaveButton) {
     logoutButton.style.display = "inline-block";
     resendVerificationButton.style.display = "none";
     registerFields.style.display = "none";
+    const authTitle = $("authCardTitle");
+    const authIntro = $("authCardIntro");
+    if (authTitle) authTitle.textContent = "You’re signed in";
+    if (authIntro) authIntro.textContent = "Your VEAFLOW AI account is active. You can safely sign out from here.";
     userInfo.textContent = "Signed in as " + (user.email || "");
-    showStatus("Your VEAFLOW AI account is active.");
+    showStatus("Account session active.");
     if (verificationSection) verificationSection.style.display = "none";
     if (typeof openQuickPage === "function") openQuickPage("dashboard");
   }
@@ -3859,6 +4028,10 @@ if (accountSaveButton) {
     logoutButton.style.display = "none";
     resendVerificationButton.style.display = "inline-block";
     registerFields.style.display = "block";
+    const authTitle = $("authCardTitle");
+    const authIntro = $("authCardIntro");
+    if (authTitle) authTitle.textContent = "Welcome to VEAFLOW AI";
+    if (authIntro) authIntro.textContent = "Sign in or create an account to enter your creative workspace.";
     userInfo.textContent = "";
     const dashboardName = $("dashboardCustomerName");
     if (dashboardName) dashboardName.textContent = "Welcome to VEAFLOW AI";
