@@ -728,11 +728,72 @@ footer{
 .film-studio-pro .film-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 @media(max-width:760px){.film-workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.film-generation-layout{grid-template-columns:1fr}.film-section-title{align-items:flex-start}.film-grid-compact{grid-template-columns:1fr}}
 
+
+
+/* VEAFLOW AI — sign-in-first entry screen */
+.app.auth-required,
+.app.auth-verification{min-height:100vh}
+.app.auth-required aside,
+.app.auth-required .top,
+.app.auth-required .mobile,
+.app.auth-required .stats,
+.app.auth-required footer,
+.app.auth-verification aside,
+.app.auth-verification .top,
+.app.auth-verification .mobile,
+.app.auth-verification .stats,
+.app.auth-verification footer{display:none!important}
+.app.auth-required main,
+.app.auth-verification main{
+  width:100%;min-height:100vh;padding:28px 18px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(150,59,255,.16),transparent 48%);
+}
+.app.auth-required #account{display:block!important;width:min(100%,480px);margin:0 auto}
+.app.auth-required #account> :not(#veaflowAuthCard){display:none!important}
+.app.auth-required #veaflowAuthCard{
+  width:100%;padding:clamp(24px,5vw,38px);
+  border:1px solid rgba(150,59,255,.42);border-radius:22px;
+  background:linear-gradient(150deg,rgba(31,19,42,.98),rgba(13,10,23,.99));
+  box-shadow:0 24px 80px rgba(0,0,0,.38);
+}
+.app.auth-required #veaflowAuthCard:before{
+  content:"✦ VEAFLOW AI\A The future flows through us.";
+  display:block;white-space:pre-line;text-align:center;
+  font-weight:800;font-size:clamp(23px,5vw,30px);line-height:1.65;
+  letter-spacing:-.5px;margin:0 0 20px;
+  background:linear-gradient(90deg,#F32650,#963BFF,#F4F1F8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.app.auth-required #veaflowAuthCard>h3{font-size:22px;text-align:center;margin-bottom:8px}
+.app.auth-required #veaflowAuthCard>.sub{text-align:center;margin-bottom:22px}
+.app.auth-required #veaflowAuthCard input{width:100%;margin:6px 0 14px}
+.app.auth-required #veaflowAuthCard button{flex:1;min-width:130px}
+.app.auth-required #authLogin{order:1}
+.app.auth-required #authRegister{order:2;opacity:.88}
+.app.auth-required #authStatus,.app.auth-required #authUserInfo{text-align:center;line-height:1.6}
+.app.auth-verification #account{display:none!important}
+.app.auth-verification #verifyEmail{display:block!important;width:min(100%,480px);margin:0 auto}
+.app.auth-verification #verifyEmail .card{
+  padding:clamp(24px,5vw,38px);border:1px solid rgba(150,59,255,.42);
+  border-radius:22px;background:linear-gradient(150deg,rgba(31,19,42,.98),rgba(13,10,23,.99));
+  box-shadow:0 24px 80px rgba(0,0,0,.38)
+}
+.app.auth-verification #verifyEmail .card:before{
+  content:"✦ VEAFLOW AI";display:block;text-align:center;font-weight:800;
+  font-size:27px;margin-bottom:22px;color:#c49aff
+}
+.app.auth-verification #verifyEmail input{width:100%;letter-spacing:8px;text-align:center;font-size:22px}
+@media(max-width:520px){
+  .app.auth-required main,.app.auth-verification main{padding:18px 13px}
+  .app.auth-required #veaflowAuthCard button{min-width:100%}
+}
+
 </style>
 
 </head>
 <body>
-<div class="app">
+<div class="app auth-required">
 <aside>
 <div class="logo">✦ veaflow <span>AI</span></div>
 <p class="tag">The future flows through us.</p>
@@ -1600,7 +1661,8 @@ const pageNames={
   creator:'AI Creator',
   settings:'Settings',
   plans:'Payments & Plans',
-  help:'Help & Support'
+  help:'Help & Support',
+  verifyEmail:'Verify Email'
 };
 	openQuickPage('dashboard');
 buttons.forEach(button=>button.addEventListener('click',()=>{
@@ -3751,6 +3813,8 @@ if (accountSaveButton) {
     }
     if (verificationStatus) verificationStatus.textContent = message || "Enter the six-digit code sent to your email.";
     verificationSection.style.display = "block";
+    const appShell = document.querySelector(".app");
+    if (appShell) appShell.classList.add("auth-required", "auth-verification");
     if (typeof openQuickPage === "function") openQuickPage("verifyEmail");
   }
 
@@ -3773,6 +3837,8 @@ if (accountSaveButton) {
   }
 
   function showSignedIn(user) {
+    const appShell = document.querySelector(".app");
+    if (appShell) appShell.classList.remove("auth-required", "auth-verification");
     registerButton.style.display = "none";
     loginButton.style.display = "none";
     logoutButton.style.display = "inline-block";
@@ -3781,9 +3847,13 @@ if (accountSaveButton) {
     userInfo.textContent = "Signed in as " + (user.email || "");
     showStatus("Your VEAFLOW AI account is active.");
     if (verificationSection) verificationSection.style.display = "none";
+    if (typeof openQuickPage === "function") openQuickPage("dashboard");
   }
 
   function showSignedOut() {
+    const appShell = document.querySelector(".app");
+    if (appShell) appShell.classList.add("auth-required");
+    if (appShell) appShell.classList.remove("auth-verification");
     registerButton.style.display = "inline-block";
     loginButton.style.display = "inline-block";
     logoutButton.style.display = "none";
@@ -3792,6 +3862,7 @@ if (accountSaveButton) {
     userInfo.textContent = "";
     const dashboardName = $("dashboardCustomerName");
     if (dashboardName) dashboardName.textContent = "Welcome to VEAFLOW AI";
+    if (typeof openQuickPage === "function") openQuickPage("account");
   }
 
   async function resendCode(email) {
@@ -3881,6 +3952,8 @@ if (accountSaveButton) {
       if (verificationStatus) verificationStatus.textContent = data.message || "Your email has been verified. You can now sign in.";
       showStatus("Email verified successfully. Please sign in to continue.");
       if (verificationSection) verificationSection.style.display = "none";
+      const appShell = document.querySelector(".app");
+      if (appShell) appShell.classList.remove("auth-verification");
       if (typeof openQuickPage === "function") openQuickPage("account");
       emailInput.value = email;
       passwordInput.focus();
