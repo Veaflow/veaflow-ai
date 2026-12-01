@@ -1364,7 +1364,7 @@ footer{
     <button class="btn secondary" id="authLogout" type="button" style="display:none;">Sign Out</button>
 	  
 <button class="btn secondary" id="authResendVerification" type="button">
-  Resend Verification Email
+  Resend Verification Code
 </button>
 
   </div>
@@ -1419,17 +1419,15 @@ footer{
 <section class="section" id="verifyEmail" style="display:none;">
   <div class="card">
     <h2>Verify Your Email</h2>
-    <p class="sub">
-      Confirm your email address to activate your VEAFLOW AI account.
-    </p>
-
-    <p id="verificationStatus">
-      Click the button below to verify your email address.
-    </p>
-
-    <button id="verifyEmailButton" type="button">
-      Verify My Email
-    </button>
+    <p class="sub">Enter the six-digit code sent to your email address. The code expires after 10 minutes.</p>
+    <p id="verificationEmail" class="sub"></p>
+    <label for="verificationCode">Six-digit verification code</label>
+    <input id="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+    <div class="actions">
+      <button class="btn" id="verifyEmailButton" type="button">Verify Email</button>
+      <button class="btn secondary" id="verificationResendButton" type="button">Resend Code</button>
+    </div>
+    <p id="verificationStatus" class="sub" aria-live="polite">Check your inbox for the verification code.</p>
   </div>
 </section>
 
@@ -2665,23 +2663,6 @@ if (track) {
   track.appendChild(clip);
 }
 
-clip.addEventListener('dragstart', function(event) {
-  event.dataTransfer.setData('text/plain', '');
-  window.draggedClip = clip;
-});
-
-clip.addEventListener('dragover', function(event) {
-  event.preventDefault();
-});
-
-clip.addEventListener('drop', function(event) {
-  event.preventDefault();
-
-  if (window.draggedClip && window.draggedClip !== clip) {
-    track.insertBefore(window.draggedClip, clip);
-  }
-});
-  
     const item = document.createElement('button');
     item.textContent = '▶ ' + file.name;
     item.className = 'btn';
@@ -3048,11 +3029,6 @@ document.getElementById("generateAIVideo").addEventListener("click", async () =>
   button.disabled = true;
   result.style.display = "none";
   status.textContent = "VEAFLOW Auto is preparing your video...";
-  const headers = {
-    "Authorization": "Bearer " + token,
-    "Content-Type": "application/json"
-  };
-
   async function readResponse(response) {
     let data;
     try { data = await response.json(); }
@@ -3309,7 +3285,8 @@ async function veaflowDeleteCreation(id) {
       card.className = 'card';
 
       const image = document.createElement('img');
-      image.src = URL.createObjectURL(item.file);
+      const imageUrl = URL.createObjectURL(item.file);
+      image.src = imageUrl;
       image.alt = item.name || 'Saved image';
       image.style.cssText =
         'width:100%;max-height:220px;object-fit:contain;border-radius:10px;';
@@ -3324,7 +3301,7 @@ async function veaflowDeleteCreation(id) {
       deleteButton.addEventListener('click', async () => {
         await veaflowDeleteCreation(item.id);
         image.removeAttribute('src');
-        URL.revokeObjectURL(image.src);
+        URL.revokeObjectURL(imageUrl);
         await veaflowRenderCreationsImages();
       });
 
@@ -3558,7 +3535,7 @@ document.getElementById('supportSubmit').addEventListener('click', () => {
   const body = encodeURIComponent(message);
 
   const gmailURL =
-  `https://mail.google.com/mail/?view=cm&fs=1&to=ovacon@gmail.com&su=${subject}&body=${body}`;
+  `https://mail.google.com/mail/?view=cm&fs=1&to=Ovarcon@gmail.com&su=${subject}&body=${body}`;
 
 window.open(gmailURL, '_blank');
 });
@@ -3737,75 +3714,61 @@ if (accountSaveButton) {
 </script>
 	
 <script>
-// VEAFLOW AI ACCOUNT AUTHENTICATION
+// VEAFLOW AI ACCOUNT AUTHENTICATION — email OTP registration verification.
 (function () {
   const AUTH = "https://auth.veaflow.com";
+  const $ = (id) => document.getElementById(id);
+  const nameInput = $("authName");
+  const emailInput = $("authEmail");
+  const passwordInput = $("authPassword");
+  const registerButton = $("authRegister");
+  const loginButton = $("authLogin");
+  const logoutButton = $("authLogout");
+  const resendVerificationButton = $("authResendVerification");
+  const status = $("authStatus");
+  const userInfo = $("authUserInfo");
+  const registerFields = $("authRegisterFields");
+  const verificationSection = $("verifyEmail");
+  const verificationEmail = $("verificationEmail");
+  const verificationCode = $("verificationCode");
+  const verificationStatus = $("verificationStatus");
+  const verifyEmailButton = $("verifyEmailButton");
+  const verificationResendButton = $("verificationResendButton");
 
-  const nameInput = document.getElementById("authName");
-  const emailInput = document.getElementById("authEmail");
-  const passwordInput = document.getElementById("authPassword");
+  if (!nameInput || !emailInput || !passwordInput || !registerButton || !loginButton ||
+      !logoutButton || !resendVerificationButton || !status || !userInfo || !registerFields) return;
 
-  const registerButton = document.getElementById("authRegister");
-  const loginButton = document.getElementById("authLogin");
-  const logoutButton = document.getElementById("authLogout");
-	const resendVerificationButton = document.getElementById("authResendVerification");
-
-  const status = document.getElementById("authStatus");
-  const userInfo = document.getElementById("authUserInfo");
-  const registerFields = document.getElementById("authRegisterFields");
-
-if (
-  !nameInput ||
-  !emailInput ||
-  !passwordInput ||
-  !registerButton ||
-  !loginButton ||
-  !logoutButton ||
-	!resendVerificationButton ||
-  !status ||
-  !userInfo ||
-  !registerFields
-) return;
-
-function showStatus(message) {
-    status.textContent = message;
+  function showStatus(message) { status.textContent = message; }
+  function currentEmail() {
+    return (verificationEmail?.dataset.email || emailInput.value || "").trim().toLowerCase();
   }
-	
-// Obtain a short-lived API token from the authenticated session.
-window.veaflowGetApiToken = async function () {
-  const response = await fetch(AUTH + "/auth/api-token", {
-    method: "POST",
-    credentials: "include"
-  });
-
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok || !data.token) {
-    throw new Error(
-      data.error || "Please sign in to your VEAFLOW AI account."
-    );
+  function showVerification(email, message) {
+    if (!verificationSection) return;
+    const normalizedEmail = (email || emailInput.value || "").trim().toLowerCase();
+    if (verificationEmail) {
+      verificationEmail.textContent = normalizedEmail ? "Verification code sent to " + normalizedEmail : "Enter the email address you registered with.";
+      verificationEmail.dataset.email = normalizedEmail;
+    }
+    if (verificationStatus) verificationStatus.textContent = message || "Enter the six-digit code sent to your email.";
+    verificationSection.style.display = "block";
+    if (typeof openQuickPage === "function") openQuickPage("verifyEmail");
   }
 
-  return data.token;
-};
-
+  window.veaflowGetApiToken = async function () {
+    const response = await fetch(AUTH + "/auth/api-token", { method: "POST", credentials: "include" });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.token) throw new Error(data.error || "Please sign in to your VEAFLOW AI account.");
+    return data.token;
+  };
 
   async function authRequest(path, options = {}) {
     const response = await fetch(AUTH + path, {
       ...options,
       credentials: "include",
-      headers: {
-        "Content-Type": "application/json",
-        ...(options.headers || {})
-      }
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) }
     });
-
     const data = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      throw new Error(data.error || data.message || "Authentication request failed.");
-    }
-
+    if (!response.ok) throw new Error(data.error || data.message || "Authentication request failed.");
     return data;
   }
 
@@ -3813,127 +3776,79 @@ window.veaflowGetApiToken = async function () {
     registerButton.style.display = "none";
     loginButton.style.display = "none";
     logoutButton.style.display = "inline-block";
+    resendVerificationButton.style.display = "none";
     registerFields.style.display = "none";
-
     userInfo.textContent = "Signed in as " + (user.email || "");
     showStatus("Your VEAFLOW AI account is active.");
+    if (verificationSection) verificationSection.style.display = "none";
   }
 
   function showSignedOut() {
     registerButton.style.display = "inline-block";
     loginButton.style.display = "inline-block";
     logoutButton.style.display = "none";
+    resendVerificationButton.style.display = "inline-block";
     registerFields.style.display = "block";
-
     userInfo.textContent = "";
-
-    const dashboardName = document.getElementById("dashboardCustomerName");
-
-    if (dashboardName) {
-        dashboardName.textContent = "Welcome to VEAFLOW AI";
-    }
-}
- 
-registerButton.addEventListener("click", async () => {
-  const name = nameInput.value.trim();
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-
-  if (!name || !email || !password) {
-    showStatus("Please enter your name, email and password.");
-    return;
+    const dashboardName = $("dashboardCustomerName");
+    if (dashboardName) dashboardName.textContent = "Welcome to VEAFLOW AI";
   }
 
-  try {
-    registerButton.disabled = true;
-    showStatus("Creating your VEAFLOW AI account...");
-
-    const data = await authRequest("/auth/register", {
-      method: "POST",
-      body: JSON.stringify({ name, email, password })
-    });
-
-    // Preserve the customer's profile.
-    localStorage.setItem("veaflowAccount", JSON.stringify({
-      name,
-      email
-    }));
-
-    if (typeof window.veaflowUpdateCustomerProfile === "function") {
-      window.veaflowUpdateCustomerProfile();
-    }
-
-    // Registration must not automatically sign in the customer.
-    showSignedOut();
-
-    userInfo.textContent = "Account created for " + email;
-
-    showStatus(
-      data.message ||
-      "Account created. Please check your email and verify your account before signing in."
-    );
-
-    passwordInput.value = "";
-
-  } catch (error) {
-    showStatus(error.message);
-  } finally {
-    registerButton.disabled = false;
+  async function resendCode(email) {
+    if (!email) throw new Error("Please enter your email address first.");
+    return authRequest("/auth/resend-otp", { method: "POST", body: JSON.stringify({ email }) });
   }
-});
 
-	
+  registerButton.addEventListener("click", async () => {
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+    if (!name || !email || !password) { showStatus("Please enter your name, email and password."); return; }
+    if (password.length < 8) { showStatus("Please use a password with at least 8 characters."); return; }
+    try {
+      registerButton.disabled = true;
+      showStatus("Creating your VEAFLOW AI account...");
+      const data = await authRequest("/auth/register", {
+        method: "POST", body: JSON.stringify({ name, email, password })
+      });
+      localStorage.setItem("veaflowAccount", JSON.stringify({ name, email }));
+      if (typeof window.veaflowUpdateCustomerProfile === "function") window.veaflowUpdateCustomerProfile();
+      showSignedOut();
+      userInfo.textContent = "Account created for " + email;
+      passwordInput.value = "";
+      showVerification(email, data.message || "Your account has been created. Enter the six-digit code sent to your email.");
+    } catch (error) {
+      showStatus(error.message);
+    } finally {
+      registerButton.disabled = false;
+    }
+  });
+
   loginButton.addEventListener("click", async () => {
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-
-    if (!email || !password) {
-      showStatus("Please enter your email and password.");
-      return;
-    }
-
+    if (!email || !password) { showStatus("Please enter your email and password."); return; }
     try {
       loginButton.disabled = true;
       showStatus("Signing in...");
-
-      const data = await authRequest("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ email, password })
-      });
-
+      const data = await authRequest("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
       showSignedIn(data.user || { email });
       passwordInput.value = "";
     } catch (error) {
       showStatus(error.message);
+      if (/verif/i.test(error.message)) showVerification(email, "Your email must be verified before signing in. Enter your latest six-digit code.");
     } finally {
       loginButton.disabled = false;
     }
   });
 
-	
-  // RESEND EMAIL VERIFICATION
   resendVerificationButton.addEventListener("click", async () => {
     const email = emailInput.value.trim();
-
-    if (!email) {
-      showStatus("Please enter your email address first.");
-      return;
-    }
-
     try {
       resendVerificationButton.disabled = true;
-      showStatus("Requesting a verification email...");
-
-      const data = await authRequest("/auth/resend-verification", {
-        method: "POST",
-        body: JSON.stringify({ email })
-      });
-
-      showStatus(
-        data.message ||
-        "If your account needs verification, a new email will be sent."
-      );
-
+      showStatus("Requesting a new verification code...");
+      const data = await resendCode(email);
+      showVerification(email, data.message || "If this account needs verification, a new code has been sent.");
     } catch (error) {
       showStatus(error.message);
     } finally {
@@ -3941,14 +3856,45 @@ registerButton.addEventListener("click", async () => {
     }
   });
 
+  if (verificationResendButton) verificationResendButton.addEventListener("click", async () => {
+    try {
+      verificationResendButton.disabled = true;
+      const data = await resendCode(currentEmail());
+      if (verificationStatus) verificationStatus.textContent = data.message || "If this account needs verification, a new code has been sent.";
+    } catch (error) {
+      if (verificationStatus) verificationStatus.textContent = error.message;
+    } finally {
+      verificationResendButton.disabled = false;
+    }
+  });
+
+  if (verifyEmailButton) verifyEmailButton.addEventListener("click", async () => {
+    const email = currentEmail();
+    const otp = (verificationCode?.value || "").trim();
+    if (!email) { if (verificationStatus) verificationStatus.textContent = "Enter the email address you registered with."; return; }
+    if (!/^\d{6}$/.test(otp)) { if (verificationStatus) verificationStatus.textContent = "Enter the six-digit code from your email."; return; }
+    try {
+      verifyEmailButton.disabled = true;
+      if (verificationStatus) verificationStatus.textContent = "Verifying your email...";
+      const data = await authRequest("/auth/verify-otp", { method: "POST", body: JSON.stringify({ email, code: otp }) });
+      if (verificationCode) verificationCode.value = "";
+      if (verificationStatus) verificationStatus.textContent = data.message || "Your email has been verified. You can now sign in.";
+      showStatus("Email verified successfully. Please sign in to continue.");
+      if (verificationSection) verificationSection.style.display = "none";
+      if (typeof openQuickPage === "function") openQuickPage("account");
+      emailInput.value = email;
+      passwordInput.focus();
+    } catch (error) {
+      if (verificationStatus) verificationStatus.textContent = error.message;
+    } finally {
+      verifyEmailButton.disabled = false;
+    }
+  });
+
   logoutButton.addEventListener("click", async () => {
     try {
       logoutButton.disabled = true;
-
-      await authRequest("/auth/logout", {
-        method: "POST"
-      });
-
+      await authRequest("/auth/logout", { method: "POST" });
       showSignedOut();
       showStatus("You have signed out.");
     } catch (error) {
@@ -3958,89 +3904,25 @@ registerButton.addEventListener("click", async () => {
     }
   });
 
-  
-async function checkSession() {
-  try {
-    const data = await authRequest("/auth/me");
-
-    if (data.user) {
-      const user = data.user;
-
-      const savedAccount = JSON.parse(
-        localStorage.getItem("veaflowAccount") || "{}"
-      );
-
-      localStorage.setItem("veaflowAccount", JSON.stringify({
-        name: user.name || savedAccount.name || "",
-        email: user.email || savedAccount.email || ""
-      }));
-
-      if (typeof window.veaflowUpdateCustomerProfile === "function") {
-        window.veaflowUpdateCustomerProfile();
-      }
-
-      showSignedIn(user);
-    } else {
+  async function checkSession() {
+    try {
+      const data = await authRequest("/auth/me");
+      if (data.user) {
+        const user = data.user;
+        const savedAccount = JSON.parse(localStorage.getItem("veaflowAccount") || "{}");
+        localStorage.setItem("veaflowAccount", JSON.stringify({
+          name: user.name || savedAccount.name || "", email: user.email || savedAccount.email || ""
+        }));
+        if (typeof window.veaflowUpdateCustomerProfile === "function") window.veaflowUpdateCustomerProfile();
+        showSignedIn(user);
+      } else showSignedOut();
+    } catch (_) {
       showSignedOut();
     }
-  } catch (_) {
-    showSignedOut();
-    showStatus("Please sign in to your VEAFLOW AI account.");
-  }
-}
-
-  
-  // VEAFLOW EMAIL VERIFICATION
-  const verificationSection = document.getElementById("verifyEmail");
-  const verificationStatus = document.getElementById("verificationStatus");
-  const verifyEmailButton = document.getElementById("verifyEmailButton");
-
-  const verificationParams = new URLSearchParams(window.location.search);
-  const verificationToken = verificationParams.get("verify-email");
-
-  if (verificationSection && verificationToken) {
-    verificationSection.style.display = "block";
-    verificationStatus.textContent =
-      "Your verification link is ready. Click below to confirm your email.";
-  }
-
-  if (verifyEmailButton) {
-    verifyEmailButton.addEventListener("click", async function () {
-      if (!verificationToken) {
-        verificationStatus.textContent =
-          "Verification token is missing. Please request a new email.";
-        return;
-      }
-
-      verifyEmailButton.disabled = true;
-      verificationStatus.textContent = "Verifying your email...";
-
-      try {
-        const data = await authRequest("/auth/verify-email", {
-          method: "POST",
-          body: JSON.stringify({ token: verificationToken })
-        });
-
-        verificationStatus.textContent =
-          data.message || "Your email has been verified successfully.";
-
-        verifyEmailButton.style.display = "none";
-
-        window.history.replaceState(
-          {},
-          document.title,
-          window.location.pathname
-        );
-      } catch (error) {
-        verificationStatus.textContent = error.message;
-        verifyEmailButton.disabled = false;
-      }
-    });
   }
 
   checkSession();
 })();
-
 </script>
 
 	</body>
