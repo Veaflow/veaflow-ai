@@ -954,6 +954,23 @@ footer{
   .app.auth-verification *{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+/* VEAFLOW STUDIO — CapCut-inspired editing workspace */
+#editor.section.active{margin-top:-8px}
+.ve-editor-shell{margin:0 -10px;background:#0b0d16;border:1px solid #292b3c;border-radius:18px;overflow:hidden;color:#f4f1f8;box-shadow:0 18px 50px #0006}
+.ve-editor-topbar{display:flex;align-items:center;gap:18px;padding:13px 18px;background:#111321;border-bottom:1px solid #292b3c}
+.ve-editor-brand{display:flex;align-items:center;gap:9px;min-width:190px}.ve-editor-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#f32650,#963bff);font-size:19px}.ve-editor-brand strong{display:block;font-size:14px;letter-spacing:1px}.ve-editor-brand i{font-style:normal;color:#bd8cff}.ve-editor-brand small{display:block;color:#858ba6;font-size:9px;letter-spacing:2px;margin-top:2px}
+.ve-project-name{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}.ve-project-name input{max-width:240px;width:100%;border:0;background:transparent;color:#f5f3fb;text-align:center;font-weight:700;padding:5px}.ve-project-name span{font-size:10px;color:#8c91aa}
+.ve-top-actions{display:flex;gap:8px}.ve-quiet-btn,.ve-export-btn{border-radius:9px;padding:9px 13px;font-size:11px;font-weight:700}.ve-quiet-btn{background:#202337;border:1px solid #393d55;color:#e5e2f2}.ve-export-btn{background:linear-gradient(105deg,#f32650,#963bff);border:0;color:white}
+.ve-editor-toolbar{display:flex;align-items:center;gap:5px;padding:9px 14px;background:#151727;border-bottom:1px solid #292b3c;flex-wrap:wrap}.ve-tool{display:flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid transparent;border-radius:8px;background:transparent;color:#c4c7d8;font-size:13px}.ve-tool span{font-size:10px}.ve-tool:hover,.ve-tool.active{background:#28233d;border-color:#594080;color:#fff}.ve-toolbar-spacer{flex:1}.ve-aspect-label{display:flex;align-items:center;gap:6px;color:#999fb9;font-size:10px}.ve-aspect-label select{width:auto;margin:0;padding:6px 8px;background:#202337;border-color:#393d55;color:#f4f1f8;font-size:10px}
+.ve-editor-main{display:grid;grid-template-columns:minmax(205px,.78fr) minmax(300px,1.55fr) minmax(190px,.72fr);gap:1px;background:#292b3c}
+.ve-media-panel,.ve-preview-panel,.ve-properties-panel{background:#101321;padding:14px;min-width:0}.ve-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.ve-panel-heading h3,.ve-timeline-heading h3{font-size:14px;margin:3px 0 0;color:#f4f1f8}.ve-kicker{font-size:8px;letter-spacing:1.7px;color:#9c83d6;font-weight:800}.ve-count{font-size:10px;color:#c7b3f7;background:#302447;padding:4px 8px;border-radius:20px}.ve-import-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px;border:1px dashed #7650b4;border-radius:9px;background:#211a32;color:#e8ddff;font-size:11px;font-weight:700;cursor:pointer}.ve-import-button b{font-size:18px}.ve-media-tabs{display:flex;gap:3px;margin:12px 0 9px;overflow:auto}.ve-media-tabs button{border:0;border-radius:6px;background:transparent;color:#9da2b9;padding:6px 7px;font-size:9px;white-space:nowrap}.ve-media-tabs button.active{background:#33264b;color:#e9d9ff}.ve-media-list{display:grid;gap:7px;max-height:360px;overflow:auto}.ve-asset{display:flex;align-items:center;gap:8px;min-width:0;padding:7px;border:1px solid #282d43;border-radius:8px;background:#171b2b;cursor:pointer}.ve-asset.selected{border-color:#9a69ed;background:#251d3a}.ve-asset-thumb{width:42px;height:34px;flex-shrink:0;display:grid;place-items:center;border-radius:5px;background:#292c43;color:#d5b8ff;font-size:16px;overflow:hidden}.ve-asset-thumb img{width:100%;height:100%;object-fit:cover}.ve-asset-thumb.audio{background:#153a38;color:#67e0c3}.ve-asset-info{min-width:0;flex:1}.ve-asset-info strong,.ve-asset-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ve-asset-info strong{font-size:10px;color:#e9e9f4}.ve-asset-info small{font-size:8px;color:#858ca8;margin-top:4px}.ve-asset-add{border:0;border-radius:6px;background:#393050;color:#e7d9ff;padding:5px 8px}.ve-empty{padding:22px 8px;text-align:center;color:#7f859f;font-size:10px;line-height:1.6}.ve-media-tip{font-size:9px;line-height:1.6;color:#7f859f;margin-top:12px}.ve-live-dot{font-size:8px;letter-spacing:1px;color:#8bd7ba}.ve-live-dot:first-letter{color:#57d69c}
+.ve-monitor-wrap{min-height:300px;display:grid;place-items:center;padding:12px;background:radial-gradient(ellipse,#25283a,#090b12 70%);border:1px solid #2a2d40;border-radius:10px}.ve-monitor{width:min(100%,620px);aspect-ratio:16/9;max-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#03040a;border:1px solid #303248;border-radius:5px;position:relative}.ve-monitor[data-aspect="9:16"]{width:min(100%,220px);aspect-ratio:9/16;max-height:360px}.ve-monitor[data-aspect="1:1"]{width:min(100%,340px);aspect-ratio:1;max-height:360px}.ve-preview-media{width:100%;height:100%;object-fit:contain}.ve-monitor-placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;color:#8a90aa;text-align:center}.ve-monitor-placeholder span{display:grid;place-items:center;width:42px;height:42px;border:1px solid #51416f;border-radius:50%;color:#c6a7ff}.ve-monitor-placeholder strong{font-size:11px;color:#c7c8d7}.ve-monitor-placeholder small{font-size:9px}.ve-title-preview{font-size:clamp(18px,3vw,36px);font-weight:800;color:white;text-shadow:0 2px 10px #000;text-align:center;padding:20px}
+.ve-transport{display:flex;align-items:center;gap:8px;padding-top:10px}.ve-transport button{border:1px solid #34384f;background:#1b2032;color:#e5e3f1;border-radius:7px;padding:6px 10px}.ve-transport .ve-play-button{background:#7040bc;border-color:#8b5ad6;color:white}.ve-timecode{font-variant-numeric:tabular-nums;color:#c9c6d9;font-size:10px}.ve-transport-spacer{flex:1}.ve-preview-label{max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#858ba6;font-size:9px}
+.ve-inspector{display:grid;gap:10px}.ve-inspector-title{padding:9px;border-radius:8px;background:#1a1e30}.ve-inspector-title strong,.ve-inspector-title small{display:block;overflow-wrap:anywhere}.ve-inspector-title strong{font-size:11px}.ve-inspector-title small{font-size:8px;color:#a78be0;margin-top:4px;letter-spacing:1px}.ve-field{display:grid;gap:5px;color:#aeb3c8;font-size:9px}.ve-field input,.ve-field select,.ve-field textarea{width:100%;margin:0;padding:8px;border:1px solid #34384f;border-radius:7px;background:#191d2d;color:#f3f0fb;font-size:10px}.ve-field input[type=range]{padding:0;accent-color:#a36af3}.ve-field input[type=color]{height:34px;padding:3px}.ve-field output{color:#c8a9ff}.ve-apply-btn{padding:9px;border:0;border-radius:8px;background:linear-gradient(100deg,#963bff,#f32650);color:white;font-size:10px;font-weight:800}
+.ve-timeline-panel{padding:14px;background:#0d101c;border-top:1px solid #292b3c}.ve-timeline-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.ve-timeline-actions{display:flex;align-items:center;gap:6px}.ve-timeline-actions button{padding:6px 9px;border:1px solid #34384f;border-radius:6px;background:#1b2032;color:#dfe0ec;font-size:10px}.ve-timeline-actions span{font-size:9px;color:#a6abc0;min-width:36px;text-align:center}.ve-timeline-actions .ve-danger-btn{color:#ff9eae;border-color:#713747}.ve-ruler-scroll,.ve-timeline-scroll{overflow-x:auto;scrollbar-color:#4a3b66 #171a29;scrollbar-width:thin}.ve-ruler{height:25px;position:relative;min-width:900px;margin-left:112px;border-bottom:1px solid #33374b}.ve-ruler span{position:absolute;bottom:4px;color:#7f859f;font-size:8px}.ve-timeline-content{position:relative;min-width:900px;padding-bottom:8px}.ve-track-row{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:49px;border-bottom:1px solid #25293b}.ve-track-name{display:flex;align-items:center;gap:8px;padding:0 9px;background:#141827;color:#aeb4ca;font-size:9px}.ve-track-name b{color:#bd9aff;font-size:13px}.ve-track-lane{position:relative;min-height:48px;background:repeating-linear-gradient(90deg,#151a29 0,#151a29 35px,#1c2030 36px);overflow:visible}.ve-track-empty{position:absolute;left:12px;top:17px;color:#626a83;font-size:8px;pointer-events:none}.ve-timeline-clip{position:absolute;top:6px;height:35px;min-width:55px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:0 9px;border:1px solid #8e7bd1;border-radius:6px;background:linear-gradient(100deg,#345ec0,#7250b9);color:white;font-size:9px;cursor:grab}.ve-timeline-clip.image{background:linear-gradient(100deg,#963bff,#b34f9b)}.ve-timeline-clip.audio,.ve-timeline-clip.voice{background:linear-gradient(100deg,#087f72,#149e8c);border-color:#50c6ae}.ve-timeline-clip.text{background:linear-gradient(100deg,#a35b16,#c58a2e);border-color:#e2b65f}.ve-timeline-clip.selected{outline:2px solid #fff;box-shadow:0 0 14px #a16cff;z-index:2}.ve-playhead{position:absolute;top:0;bottom:0;left:112px;width:2px;background:#ff456a;z-index:5;pointer-events:none}.ve-playhead i{position:absolute;top:0;left:-5px;width:12px;height:12px;background:#ff456a;clip-path:polygon(0 0,100% 0,50% 100%)}.ve-timeline-footer{display:flex;justify-content:space-between;gap:10px;padding-top:9px;color:#737b95;font-size:8px}.ve-editor-status{padding:9px 14px;background:#111321;border-top:1px solid #292b3c;color:#9da3ba;font-size:9px}
+@media(max-width:1050px){.ve-editor-main{grid-template-columns:minmax(180px,.8fr) minmax(260px,1.4fr)}.ve-properties-panel{grid-column:1/-1}.ve-inspector{grid-template-columns:repeat(3,minmax(0,1fr))}.ve-inspector-title{grid-column:1/-1}.ve-apply-btn{align-self:end}}
+@media(max-width:700px){.ve-editor-shell{margin:0 -7px;border-radius:12px}.ve-editor-topbar{flex-wrap:wrap;padding:10px}.ve-editor-brand{min-width:0}.ve-project-name{order:3;flex-basis:100%}.ve-top-actions{margin-left:auto}.ve-editor-toolbar{gap:3px}.ve-tool{padding:7px}.ve-tool span{display:none}.ve-aspect-label{font-size:0}.ve-aspect-label select{font-size:9px}.ve-editor-main{grid-template-columns:1fr}.ve-media-panel{order:2}.ve-preview-panel{order:1}.ve-properties-panel{order:3;grid-column:auto}.ve-monitor-wrap{min-height:220px}.ve-monitor{max-height:260px}.ve-inspector{grid-template-columns:1fr 1fr}.ve-inspector-title,.ve-apply-btn{grid-column:1/-1}.ve-timeline-panel{padding:10px 7px}.ve-track-row{grid-template-columns:82px minmax(0,1fr)}.ve-ruler{margin-left:82px}.ve-playhead{left:82px}.ve-track-name{font-size:8px;padding:0 5px}.ve-timeline-actions{gap:3px}.ve-timeline-actions button{padding:6px}.ve-timeline-footer{flex-direction:column}}
 </style>
 
 </head>
@@ -1206,68 +1223,87 @@ footer{
     </div>
   </div>
 </section>
-	<section class="section" id="editor">
-  <h2>Video Editor</h2>
-  <p class="muted">Combine videos, photos, music and narration to create complete videos.</p>
 
-  <div class="editor-workspace" id="videoEditor">
+<section class="section" id="editor">
+  <div class="ve-editor-shell" id="videoEditor">
+    <header class="ve-editor-topbar">
+      <div class="ve-editor-brand"><span class="ve-editor-mark">✦</span><div><strong>VEAFLOW <i>STUDIO</i></strong><small>VIDEO EDITOR</small></div></div>
+      <div class="ve-project-name"><input id="veProjectName" value="Untitled project" aria-label="Project name"><span id="veProjectState">Unsaved project</span></div>
+      <div class="ve-top-actions">
+        <button class="ve-quiet-btn" id="veSaveProject" type="button">Save project</button>
+        <button class="ve-export-btn" id="veExport" type="button">Export video ↗</button>
+      </div>
+    </header>
 
-  <div class="editor-panel">
-    <h3>📁 Media Library</h3>
-    <p class="sub">Import videos, photos and audio.</p>
-
-    <label for="editorMediaInput">Import Media</label>
-    <input
-      type="file"
-      id="editorMediaInput"
-      accept="video/*,image/*,audio/*"
-      multiple
-    >
-
-    <div id="editorMediaList" class="notice">
-      Your imported media will appear here.
+    <div class="ve-editor-toolbar">
+      <button class="ve-tool active" type="button" data-ve-tool="select" title="Select">↖ <span>Select</span></button>
+      <button class="ve-tool" type="button" id="veAddText" title="Add text">T <span>Text</span></button>
+      <button class="ve-tool" type="button" id="veSplit" title="Split at playhead">✂ <span>Split</span></button>
+      <button class="ve-tool" type="button" id="veUndo" title="Undo">↶ <span>Undo</span></button>
+      <button class="ve-tool" type="button" id="veRedo" title="Redo">↷ <span>Redo</span></button>
+      <span class="ve-toolbar-spacer"></span>
+      <label class="ve-aspect-label">Canvas
+        <select id="veAspect"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select>
+      </label>
+      <label class="ve-aspect-label">Preview
+        <select id="vePreviewQuality"><option value="720">720p</option><option value="1080">1080p</option></select>
+      </label>
     </div>
+
+    <div class="ve-editor-main">
+      <aside class="ve-media-panel">
+        <div class="ve-panel-heading"><div><span class="ve-kicker">PROJECT ASSETS</span><h3>Media library</h3></div><span class="ve-count" id="veMediaCount">0</span></div>
+        <label class="ve-import-button" for="editorMediaInput"><b>＋</b> Import media</label>
+        <input id="editorMediaInput" type="file" accept="video/*,image/*,audio/*" multiple hidden>
+        <div class="ve-media-tabs"><button class="active" data-ve-filter="all">All</button><button data-ve-filter="video">Video</button><button data-ve-filter="image">Photos</button><button data-ve-filter="audio">Audio</button></div>
+        <div id="editorMediaList" class="ve-media-list"><div class="ve-empty">Import videos, photos or audio to begin.</div></div>
+        <div class="ve-media-tip">Tip: select an asset, then use <b>Add to timeline</b> to place it in your edit.</div>
+      </aside>
+
+      <section class="ve-preview-panel">
+        <div class="ve-panel-heading"><div><span class="ve-kicker">CANVAS</span><h3>Preview monitor</h3></div><span class="ve-live-dot">● LIVE PREVIEW</span></div>
+        <div class="ve-monitor-wrap">
+          <div class="ve-monitor" id="editorMediaPreview">
+            <div class="ve-monitor-placeholder"><span>▶</span><strong>Your preview appears here</strong><small>Import media and add it to the timeline</small></div>
+          </div>
+        </div>
+        <div class="ve-transport">
+          <button id="veGoStart" title="Go to start">|◀</button><button id="vePlay" class="ve-play-button" title="Play / pause">▶</button><button id="veGoEnd" title="Go to end">▶|</button>
+          <span class="ve-timecode" id="veTimecode">00:00.0 / 00:00.0</span>
+          <span class="ve-transport-spacer"></span><span class="ve-preview-label" id="vePreviewLabel">No clip selected</span>
+        </div>
+      </section>
+
+      <aside class="ve-properties-panel">
+        <div class="ve-panel-heading"><div><span class="ve-kicker">INSPECTOR</span><h3>Clip properties</h3></div></div>
+        <div id="veInspector" class="ve-inspector">
+          <div class="ve-empty">Select a clip on the timeline to edit its properties.</div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="ve-timeline-panel">
+      <div class="ve-timeline-heading">
+        <div><span class="ve-kicker">EDITING WORKSPACE</span><h3>Timeline</h3></div>
+        <div class="ve-timeline-actions"><button id="veZoomOut" type="button">−</button><span id="veZoomLabel">100%</span><button id="veZoomIn" type="button">＋</button><button id="veDelete" type="button" class="ve-danger-btn">Delete clip</button></div>
+      </div>
+      <div class="ve-ruler-scroll"><div class="ve-ruler" id="veRuler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span></div></div>
+      <div class="ve-timeline-scroll" id="veTimelineScroll">
+        <div class="ve-timeline-content" id="veTimelineContent">
+          <div class="ve-playhead" id="vePlayhead"><i></i></div>
+          <div class="ve-track-row"><div class="ve-track-name"><b>▣</b> Video</div><div class="ve-track-lane" id="editorVideoTrack" data-track="video"><span class="ve-track-empty">Drop video clips here</span></div></div>
+          <div class="ve-track-row"><div class="ve-track-name"><b>▧</b> Photos</div><div class="ve-track-lane" id="editorPhotoTrack" data-track="image"><span class="ve-track-empty">Drop photo clips here</span></div></div>
+          <div class="ve-track-row"><div class="ve-track-name"><b>♫</b> Audio</div><div class="ve-track-lane" id="editorAudioTrack" data-track="audio"><span class="ve-track-empty">Drop music and sound here</span></div></div>
+          <div class="ve-track-row"><div class="ve-track-name"><b>♬</b> Voice</div><div class="ve-track-lane" id="editorVoiceTrack" data-track="voice"><span class="ve-track-empty">Drop narration here</span></div></div>
+          <div class="ve-track-row"><div class="ve-track-name"><b>T</b> Text</div><div class="ve-track-lane" id="veTextTrack" data-track="text"><span class="ve-track-empty">Add titles and captions here</span></div></div>
+        </div>
+      </div>
+      <div class="ve-timeline-footer"><span>Drag clips to reorder within a track • Select a clip to edit</span><span id="veTimelineDuration">00:00 total</span></div>
+    </section>
+    <div class="ve-editor-status" id="veEditorStatus" aria-live="polite">Ready. Import media to start your project. Projects are saved in this browser.</div>
   </div>
-
-  <div class="editor-panel">
-    <h3>▶ Preview Monitor</h3>
-    <div class="editor-monitor" id="editorMediaPreview">
-      <p class="muted">Your selected media preview will appear here.</p>
-    </div>
-  </div>
-
-  <div class="editor-panel editor-timeline">
-    <h3>✂ Editing Timeline</h3>
-    <p class="sub">Your video, photos, narration and music tracks.</p>
-	  <div class="editor-tools">
-  <button class="btn" id="deleteSelectedClip">
-    🗑 Delete Selected Clip
-  </button>
-</div>
-
-    <div class="editor-track">
-      <div class="editor-track-label">VIDEO TRACK</div>
-<div id="editorVideoTrack" class="timeline-clips"></div>
-    </div>
-
-    <div class="editor-track">
-      <div class="editor-track-label">PHOTO TRACK</div>
-<div id="editorPhotoTrack" class="timeline-clips"></div>
-    </div>
-
-    <div class="editor-track">
-      <div class="editor-track-label">NARRATION / VOICE</div>
-<div id="editorVoiceTrack" class="timeline-clips"></div>
-    </div>
-
-    <div class="editor-track">
-      <div class="editor-track-label">MUSIC / SOUND EFFECTS</div>
-<div id="editorAudioTrack" class="timeline-clips"></div>
-    </div>
-  </div>
-
-</div>
 </section>
+
 	<section class="section" id="character">
   <h2>Character Studio</h2>
   <p class="muted">Create characters and keep their appearance consistent across your stories.</p>
@@ -2818,128 +2854,216 @@ document.getElementById("stopVoice").addEventListener("click", () => {
   audioPlayer.currentTime = 0;
   status.textContent = "Voice playback stopped.";
 });
-	// VIDEO EDITOR — MEDIA IMPORT AND PREVIEW
-const editorMediaInput = document.getElementById('editorMediaInput');
-const editorMediaList = document.getElementById('editorMediaList');
-const editorMediaPreview = document.getElementById('editorMediaPreview');
-
-editorMediaInput.addEventListener('change', function() {
-  const files = Array.from(this.files);
-
-  if (!files.length) return;
-
-  editorMediaList.innerHTML =
-    '<strong>Imported Media (' + files.length + ')</strong>';
-
-  editorMediaPreview.innerHTML =
-    '<p class="muted">Select media from your library to preview it.</p>';
-
-  files.forEach(file => {
-    const url = URL.createObjectURL(file);
-	  let track;
-let clipClass = '';
-
-if (file.type.startsWith('video/')) {
-  track = document.getElementById('editorVideoTrack');
-} else if (file.type.startsWith('image/')) {
-  track = document.getElementById('editorPhotoTrack');
-  clipClass = 'photo';
-} else if (file.type.startsWith('audio/')) {
-  track = document.getElementById('editorAudioTrack');
-  clipClass = 'audio';
-}
-
-if (track) {
-  const clip = document.createElement('div');
-  clip.className = 'timeline-clip ' + clipClass;
-  clip.textContent = file.name;
-  clip.draggable = true;
-
-  clip.addEventListener('click', function() {
-    document.querySelectorAll('.timeline-clip').forEach(item => {
-      item.classList.remove('selected');
-    });
-
-    clip.classList.add('selected');
-    item.click();
-  });
-
-  clip.addEventListener('dblclick', function() {
-    if (confirm('Delete this clip from the timeline?')) {
-      clip.remove();
-    }
-  });
-
-  clip.addEventListener('dragstart', function(event) {
-    event.dataTransfer.setData('text/plain', '');
-    window.draggedClip = clip;
-  });
-
-  clip.addEventListener('dragover', function(event) {
-    event.preventDefault();
-  });
-
-  clip.addEventListener('drop', function(event) {
-    event.preventDefault();
-
-    if (window.draggedClip && window.draggedClip !== clip) {
-      track.insertBefore(window.draggedClip, clip);
-    }
-  });
-
-  track.appendChild(clip);
-}
-
-    const item = document.createElement('button');
-    item.textContent = '▶ ' + file.name;
-    item.className = 'btn';
-    item.style.display = 'block';
-    item.style.width = '100%';
-    item.style.marginTop = '8px';
-    item.style.textAlign = 'left';
-
-    item.addEventListener('click', function() {
-      editorMediaPreview.innerHTML = '';
-
-      let media;
-
-      if (file.type.startsWith('video/')) {
-        media = document.createElement('video');
-        media.controls = true;
-      } else if (file.type.startsWith('image/')) {
-        media = document.createElement('img');
-        media.alt = file.name;
-      } else if (file.type.startsWith('audio/')) {
-        media = document.createElement('audio');
-        media.controls = true;
-      }
-
-      if (media) {
-        media.src = url;
-        media.style.width = '100%';
-        media.style.maxWidth = '100%';
-        media.style.maxHeight = '380px';
-        media.style.objectFit = 'contain';
-        editorMediaPreview.appendChild(media);
-      }
-    });
-
-    editorMediaList.appendChild(item);
-  });
-});
-	// DELETE SELECTED TIMELINE CLIP
-document.getElementById('deleteSelectedClip').addEventListener('click', function() {
-  const selectedClip = document.querySelector('.timeline-clip.selected');
-
-  if (!selectedClip) {
-    alert('Please select a timeline clip first.');
-    return;
+	
+// VEAFLOW STUDIO — browser-based multitrack editor
+(() => {
+  const $ = id => document.getElementById(id);
+  const input=$('editorMediaInput'), mediaList=$('editorMediaList'), monitor=$('editorMediaPreview');
+  const inspector=$('veInspector'), status=$('veEditorStatus');
+  if (!input || !mediaList || !monitor) return;
+  const state={assets:[],clips:[],selected:null,filter:'all',zoom:1,playhead:0,playing:false,history:[],future:[],objectUrls:new Set(),raf:0};
+  const trackIds={video:'editorVideoTrack',image:'editorPhotoTrack',audio:'editorAudioTrack',voice:'editorVoiceTrack',text:'veTextTrack'};
+  const uid=()=>`ve_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}`;
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=t=>{t=Math.max(0,Number(t)||0);return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}.${Math.floor((t%1)*10)}`};
+  const typeOf=f=>f.type.startsWith('video/')?'video':f.type.startsWith('image/')?'image':f.type.startsWith('audio/')?'audio':'other';
+  const durationOf=c=>Math.max(.1,(Number(c.out)||0)-(Number(c.in)||0));
+  const visualClips=()=>state.clips.filter(c=>c.track==='video'||c.track==='image').sort((a,b)=>a.order-b.order);
+  const totalDuration=()=>Math.max(0,...state.clips.filter(c=>c.track!=='text').map(c=>c.start+durationOf(c)));
+  const assetFor=id=>state.assets.find(a=>a.id===id);
+  function say(msg){status.textContent=msg;}
+  function snapshot(){state.history.push(JSON.stringify(state.clips));if(state.history.length>40)state.history.shift();state.future=[];}
+  function restore(arr){state.clips=JSON.parse(arr);state.selected=null;renderTimeline();renderInspector();updateClock();}
+  function updateClock(){
+    const d=totalDuration();$('veTimecode').textContent=`${fmt(state.playhead)} / ${fmt(d)}`;
+    $('veTimelineDuration').textContent=`${fmt(d)} total`;
+    $('vePlayhead').style.left=(state.playhead*36*state.zoom+112)+'px';
+    $('veTimelineContent').style.width=Math.max(900,(Math.max(25,d+5)*36*state.zoom+120))+'px';
+    $('veRuler').style.width=Math.max(900,(Math.max(25,d+5)*36*state.zoom+120))+'px';
+    $('veRuler').innerHTML='';
+    const step=5;for(let t=0;t<=Math.max(25,d+5);t+=step){const n=document.createElement('span');n.textContent=fmt(t).slice(0,5);n.style.left=(t*36*state.zoom+112)+'px';$('veRuler').appendChild(n);}
   }
-
-  if (confirm('Delete this clip from the timeline?')) {
-    selectedClip.remove();
+  function renderAssets(){
+    mediaList.replaceChildren();
+    const list=state.assets.filter(a=>state.filter==='all'||a.type===state.filter||(state.filter==='audio'&&a.type==='audio'));
+    $('veMediaCount').textContent=String(state.assets.length);
+    if(!list.length){const e=document.createElement('div');e.className='ve-empty';e.textContent=state.assets.length?'No assets in this category.':'Import videos, photos or audio to begin.';mediaList.appendChild(e);return;}
+    list.forEach(a=>{
+      const row=document.createElement('div');row.className='ve-asset'+(state.selected===a.id?' selected':'');row.draggable=true;
+      const thumb=document.createElement('div');thumb.className='ve-asset-thumb '+a.type;thumb.textContent=a.type==='video'?'▶':a.type==='image'?'▧':'♫';
+      if(a.type==='image'){const im=document.createElement('img');im.src=a.url;im.alt='';thumb.textContent='';thumb.appendChild(im);}
+      const info=document.createElement('div');info.className='ve-asset-info';info.innerHTML=`<strong>${esc(a.file.name)}</strong><small>${a.type.toUpperCase()} · ${a.duration?fmt(a.duration):'Local asset'}</small>`;
+      const add=document.createElement('button');add.className='ve-asset-add';add.textContent='＋';add.title='Add to timeline';add.addEventListener('click',e=>{e.stopPropagation();addAsset(a.id);});
+      row.append(thumb,info,add);row.addEventListener('click',()=>previewAsset(a.id));row.addEventListener('dragstart',e=>e.dataTransfer.setData('text/veaflow-asset',a.id));mediaList.appendChild(row);
+    });
   }
-});
+  function previewAsset(id){
+    const a=assetFor(id);if(!a)return;state.selected=id;renderAssets();
+    monitor.replaceChildren();
+    let el;
+    if(a.type==='video'){el=document.createElement('video');el.controls=true;el.playsInline=true;}
+    else if(a.type==='image'){el=document.createElement('img');el.alt=a.file.name;}
+    else{el=document.createElement('audio');el.controls=true;}
+    el.src=a.url;el.className='ve-preview-media';el.style.maxWidth='100%';el.style.maxHeight='100%';monitor.appendChild(el);
+    $('vePreviewLabel').textContent=a.file.name;say(`Previewing ${a.file.name}. Add it to the timeline when ready.`);
+  }
+  function addAsset(id,trackOverride){
+    const a=assetFor(id);if(!a)return;
+    const track=trackOverride||(a.type==='video'?'video':a.type==='image'?'image':'audio');
+    if(track==='other')return;
+    snapshot();const d=a.duration||5;
+    const end=state.clips.filter(c=>c.track===track).reduce((m,c)=>Math.max(m,c.start+durationOf(c)),0);
+    const c={id:uid(),assetId:id,name:a.file.name,track,start:end,in:0,out:d,duration:d,speed:1,volume:1,fit:'contain',filter:'none',order:Date.now()+Math.random()};
+    state.clips.push(c);state.selected=c.id;renderTimeline();renderInspector();previewClip(c);updateClock();say(`Added ${a.file.name} to the ${track} track.`);
+  }
+  function addText(){
+    snapshot();const c={id:uid(),name:'Title',track:'text',start:state.playhead,in:0,out:5,duration:5,text:'Your title',fontSize:54,color:'#ffffff',order:Date.now()+Math.random()};
+    state.clips.push(c);state.selected=c.id;renderTimeline();renderInspector();say('Title clip added. Edit its text in Clip properties.');
+  }
+  function renderTimeline(){
+    Object.entries(trackIds).forEach(([track,id])=>{
+      const lane=$(id);lane.replaceChildren();
+      const clips=state.clips.filter(c=>c.track===track).sort((a,b)=>a.start-b.start);
+      if(!clips.length){const empty=document.createElement('span');empty.className='ve-track-empty';empty.textContent=track==='video'?'Drop video clips here':track==='image'?'Drop photo clips here':track==='audio'?'Drop music and sound here':track==='voice'?'Drop narration here':'Add titles and captions here';lane.appendChild(empty);}
+      clips.forEach(c=>{
+        const el=document.createElement('button');el.type='button';el.className='ve-timeline-clip '+track+(state.selected===c.id?' selected':'');
+        el.style.left=(c.start*36*state.zoom)+'px';el.style.width=Math.max(62,durationOf(c)*36*state.zoom)+'px';el.textContent=(track==='text'?'T  ':'')+c.name;el.title=`${c.name} · ${fmt(durationOf(c))}`;
+        el.addEventListener('click',()=>{state.selected=c.id;state.playhead=c.start;renderTimeline();renderInspector();if(c.assetId)previewClip(c);updateClock();});
+        el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/veaflow-clip',c.id);});
+        lane.appendChild(el);
+      });
+      lane.ondragover=e=>e.preventDefault();
+      lane.ondrop=e=>{e.preventDefault();const rect=lane.getBoundingClientRect();const dropAt=Math.max(0,(e.clientX-rect.left)/(36*state.zoom));const clipId=e.dataTransfer.getData('text/veaflow-clip');const assetId=e.dataTransfer.getData('text/veaflow-asset');if(clipId){const c=state.clips.find(x=>x.id===clipId);if(c){snapshot();c.track=track;c.start=dropAt;renderTimeline();renderInspector();}}else if(assetId){addAsset(assetId,track);const c=state.clips[state.clips.length-1];if(c)c.start=dropAt;renderTimeline();}};
+    });
+    updateClock();
+  }
+  function previewClip(c){
+    if(!c.assetId){monitor.innerHTML=`<div class="ve-title-preview">${esc(c.text||'Title')}</div>`;$('vePreviewLabel').textContent=c.name;return;}
+    const a=assetFor(c.assetId);if(!a)return;monitor.replaceChildren();let el;
+    if(a.type==='video'){el=document.createElement('video');el.controls=true;el.playsInline=true;}
+    else if(a.type==='image'){el=document.createElement('img');el.alt=a.file.name;}
+    else{el=document.createElement('audio');el.controls=true;}
+    el.src=a.url;el.className='ve-preview-media';el.style.maxWidth='100%';el.style.maxHeight='100%';monitor.appendChild(el);
+    $('vePreviewLabel').textContent=c.name;
+  }
+  function field(label,id,value,type='number',attrs=''){
+    return `<label class="ve-field">${label}<input id="${id}" type="${type}" value="${esc(value)}" ${attrs}></label>`;
+  }
+  function renderInspector(){
+    const c=state.clips.find(x=>x.id===state.selected);
+    if(!c){inspector.innerHTML='<div class="ve-empty">Select a clip on the timeline to edit its properties.</div>';return;}
+    let html=`<div class="ve-inspector-title"><strong>${esc(c.name)}</strong><small>${c.track.toUpperCase()} CLIP</small></div>
+      ${field('Timeline position (sec)','vePropStart',c.start,'number','min="0" step="0.1"')}
+      ${field('Source in (sec)','vePropIn',c.in,'number','min="0" step="0.1"')}
+      ${field('Source out (sec)','vePropOut',c.out,'number',`min="0.1" step="0.1"`)}
+      ${field('Playback speed','vePropSpeed',c.speed||1,'number','min="0.25" max="4" step="0.05')}`;
+    if(c.track==='video'||c.track==='image')html+=`<label class="ve-field">Fit mode<select id="vePropFit"><option value="contain" ${c.fit==='contain'?'selected':''}>Fit</option><option value="cover" ${c.fit==='cover'?'selected':''}>Fill / crop</option></select></label>
+      <label class="ve-field">Visual filter<select id="vePropFilter"><option value="none">Original</option><option value="grayscale">Black & white</option><option value="sepia">Sepia</option><option value="contrast">High contrast</option></select></label>`;
+    if(c.track==='audio'||c.track==='voice'||c.track==='video')html+=`<label class="ve-field">Volume <output id="veVolumeValue">${Math.round((c.volume??1)*100)}%</output><input id="vePropVolume" type="range" min="0" max="2" step="0.05" value="${c.volume??1}"></label>`;
+    if(c.track==='text')html+=`<label class="ve-field">Title text<textarea id="vePropText" rows="3">${esc(c.text)}</textarea></label>${field('Font size','vePropFont',c.fontSize||54,'number','min="12" max="160"') }<label class="ve-field">Text colour<input id="vePropColor" type="color" value="${esc(c.color||'#ffffff')}"></label>`;
+    html+=`<button class="ve-apply-btn" id="veApplyProps">Apply changes</button>`;
+    inspector.innerHTML=html;
+    $('veApplyProps').onclick=()=>{
+      snapshot();const num=(id,old)=>$(id)?Number($(id).value):old;
+      c.start=Math.max(0,num('vePropStart',c.start));c.in=Math.max(0,num('vePropIn',c.in));c.out=Math.max(c.in+.1,num('vePropOut',c.out));c.speed=Math.max(.25,Math.min(4,num('vePropSpeed',c.speed||1)));
+      if($('vePropFit'))c.fit=$('vePropFit').value;if($('vePropFilter'))c.filter=$('vePropFilter').value;
+      if($('vePropVolume'))c.volume=Number($('vePropVolume').value);
+      if($('vePropText'))c.text=$('vePropText').value;if($('vePropFont'))c.fontSize=Math.max(12,Number($('vePropFont').value));if($('vePropColor'))c.color=$('vePropColor').value;
+      c.name=c.track==='text'?(c.text.slice(0,24)||'Title'):c.name;
+      renderTimeline();renderInspector();say('Clip properties updated.');
+    };
+    if($('vePropVolume'))$('vePropVolume').oninput=()=>$('veVolumeValue').textContent=Math.round(Number($('vePropVolume').value)*100)+'%';
+  }
+  input.addEventListener('change',()=>{
+    Array.from(input.files||[]).forEach(file=>{
+      const type=typeOf(file);if(type==='other')return;
+      const url=URL.createObjectURL(file);state.objectUrls.add(url);
+      const a={id:uid(),file,type,url,duration:0};
+      state.assets.push(a);
+      if(type==='video'||type==='audio'){const probe=document.createElement(type);probe.preload='metadata';probe.src=url;probe.onloadedmetadata=()=>{a.duration=Number.isFinite(probe.duration)?probe.duration:0;renderAssets();};}
+    });
+    renderAssets();say(`${input.files.length} media file(s) imported. Select an asset to preview or add it to the timeline.`);input.value='';
+  });
+  document.querySelectorAll('[data-ve-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ve-filter]').forEach(x=>x.classList.toggle('active',x===b));state.filter=b.dataset.veFilter;renderAssets();}));
+  $('veAddText').onclick=addText;
+  $('veDelete').onclick=()=>{const i=state.clips.findIndex(c=>c.id===state.selected);if(i<0){say('Select a timeline clip first.');return;}snapshot();state.clips.splice(i,1);state.selected=null;renderTimeline();renderInspector();say('Selected clip deleted.');};
+  $('veSplit').onclick=()=>{
+    const c=state.clips.find(x=>x.id===state.selected);if(!c){say('Select a clip to split.');return;}
+    const local=state.playhead-c.start+c.in;if(local<=c.in+.05||local>=c.out-.05){say('Move the playhead inside the selected clip before splitting.');return;}
+    snapshot();const right={...c,id:uid(),name:c.name+' (split)',in:local,start:state.playhead,order:Date.now()+Math.random()};c.out=local;state.clips.push(right);renderTimeline();renderInspector();say('Clip split at the playhead.');
+  };
+  $('veUndo').onclick=()=>{if(!state.history.length)return;state.future.push(JSON.stringify(state.clips));restore(state.history.pop());say('Undo complete.');};
+  $('veRedo').onclick=()=>{if(!state.future.length)return;state.history.push(JSON.stringify(state.clips));restore(state.future.pop());say('Redo complete.');};
+  $('veZoomIn').onclick=()=>{state.zoom=Math.min(3,state.zoom+.2);$('veZoomLabel').textContent=Math.round(state.zoom*100)+'%';renderTimeline();};
+  $('veZoomOut').onclick=()=>{state.zoom=Math.max(.4,state.zoom-.2);$('veZoomLabel').textContent=Math.round(state.zoom*100)+'%';renderTimeline();};
+  $('veTimelineScroll').addEventListener('click',e=>{if(e.target.closest('.ve-timeline-clip'))return;const rect=$('veTimelineContent').getBoundingClientRect();state.playhead=Math.max(0,(e.clientX-rect.left-112)/(36*state.zoom));updateClock();});
+  $('veGoStart').onclick=()=>{state.playhead=0;updateClock();};
+  $('veGoEnd').onclick=()=>{state.playhead=totalDuration();updateClock();};
+  $('vePlay').onclick=()=>{if(state.playing){state.playing=false;cancelAnimationFrame(state.raf);const current=monitor.querySelector('video,audio');if(current)current.pause();$('vePlay').textContent='▶';return;}if(!visualClips().length){say('Add video or photo clips to the timeline to play the edit.');return;}state.playing=true;$('vePlay').textContent='Ⅱ';let lastClip='';let lastTick=performance.now();const tick=()=>{if(!state.playing)return;const now=performance.now();state.playhead+=(now-lastTick)/1000;lastTick=now;const active=visualClips().find(x=>state.playhead>=x.start&&state.playhead<x.start+durationOf(x));if(active&&active.id!==lastClip){lastClip=active.id;previewClip(active);const media=monitor.querySelector('video');if(media){media.currentTime=Math.min(active.out,active.in+state.playhead-active.start);media.play().catch(()=>{});}}if(!active){const media=monitor.querySelector('video,audio');if(media)media.pause();}else if(active.track==='video'){const media=monitor.querySelector('video');if(media&&media.paused)media.play().catch(()=>{});}if(state.playhead>=totalDuration()){state.playing=false;$('vePlay').textContent='▶';}updateClock();if(state.playing)state.raf=requestAnimationFrame(tick);};cancelAnimationFrame(state.raf);state.raf=requestAnimationFrame(tick);};
+  $('vePlay').addEventListener('contextmenu',e=>e.preventDefault());
+  $('veAspect').onchange=()=>{monitor.dataset.aspect=$('veAspect').value;};
+  function openEditorDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('veaflow-editor-projects',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('projects'))req.result.createObjectStore('projects',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+  async function persistProject(){
+    const db=await openEditorDB();const data={id:'current',name:$('veProjectName').value,clips:state.clips,assets:state.assets.map(a=>({id:a.id,type:a.type,file:a.file,duration:a.duration}))};
+    await new Promise((resolve,reject)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(data);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+    db.close();$('veProjectState').textContent='Saved in this browser';say('Project and imported media saved locally on this device.');
+  }
+  $('veSaveProject').onclick=async()=>{try{await persistProject();}catch(e){say('Could not save this project in browser storage: '+(e.message||e));}};
+  async function restoreProject(){
+    try{const db=await openEditorDB();const data=await new Promise((resolve,reject)=>{const tx=db.transaction('projects','readonly');const req=tx.objectStore('projects').get('current');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(!data)return;
+      $('veProjectName').value=data.name||'Untitled project';state.clips=data.clips||[];
+      state.assets=(data.assets||[]).map(a=>{const url=URL.createObjectURL(a.file);state.objectUrls.add(url);return{id:a.id,type:a.type,file:a.file,duration:a.duration||0,url};});
+      renderAssets();renderTimeline();renderInspector();$('veProjectState').textContent='Project restored';say('Your last saved project and its media have been restored.');
+    }catch(e){say('A saved project could not be restored: '+(e.message||e));}
+  }
+  function canvasFilter(name){return name==='grayscale'?'grayscale(1)':name==='sepia'?'sepia(1)':name==='contrast'?'contrast(1.35) saturate(1.1)':'none';}
+  $('veExport').onclick=async()=>{
+    const visuals=visualClips();if(!visuals.length){say('Add at least one video or photo clip before exporting.');return;}
+    if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){say('This browser does not support local video export. Try the latest Chrome or Edge.');return;}
+    const btn=$('veExport');btn.disabled=true;btn.textContent='Preparing…';state.playing=false;
+    const ratio=$('veAspect').value;const quality=Number($('vePreviewQuality').value);const dims=ratio==='9:16'?[Math.round(quality*9/16),quality]:ratio==='1:1'?[quality,quality]:[Math.round(quality*16/9),quality];
+    const canvas=document.createElement('canvas');canvas.width=dims[0];canvas.height=dims[1];const ctx=canvas.getContext('2d');
+    const stream=canvas.captureStream(30);let audioCtx=null,recorder=null,chunks=[];
+    try{
+      const audioClips=state.clips.filter(c=>c.track==='audio'||c.track==='voice');
+      if(audioClips.length&&window.AudioContext){audioCtx=new AudioContext();await audioCtx.resume();const dest=audioCtx.createMediaStreamDestination();audioClips.forEach(c=>{const a=assetFor(c.assetId);if(!a)return;const el=new Audio(a.url);el.crossOrigin='anonymous';el.volume=Math.min(1,c.volume??1);const src=audioCtx.createMediaElementSource(el);src.connect(dest);el.play().catch(()=>{});});dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));}
+      const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+      recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+      const stopped=new Promise(resolve=>recorder.onstop=resolve);recorder.start(250);
+      ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
+      for(let i=0;i<visuals.length;i++){
+        const c=visuals[i],a=assetFor(c.assetId);if(!a)continue;
+        say(`Exporting clip ${i+1} of ${visuals.length}: ${c.name}`);
+        if(c.track==='image'){
+          const img=new Image();img.src=a.url;await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;});
+          const end=performance.now()+durationOf(c)*1000/(c.speed||1);
+          while(performance.now()<end){state.playhead=c.start+(performance.now()-(end-durationOf(c)*1000/(c.speed||1)))/1000*(c.speed||1);drawFrame(img,c);await new Promise(r=>setTimeout(r,33));}
+        }else{
+          const v=document.createElement('video');v.src=a.url;v.muted=false;v.playsInline=true;v.preload='auto';await new Promise((res,rej)=>{v.onloadedmetadata=res;v.onerror=rej;});
+          v.currentTime=Math.min(c.in,Math.max(0,v.duration-.05));await new Promise(r=>{v.onseeked=r;});
+          v.playbackRate=c.speed||1;await v.play();
+          const endAt=Math.min(c.out,v.duration);
+          while(v.currentTime<endAt&&!v.ended){state.playhead=c.start+(v.currentTime-c.in)/(c.speed||1);drawFrame(v,c);await new Promise(r=>setTimeout(r,33));}
+          v.pause();v.removeAttribute('src');v.load();
+        }
+      }
+      const tail=500;await new Promise(r=>setTimeout(r,tail));recorder.stop();await stopped;
+      const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});const url=URL.createObjectURL(blob);state.objectUrls.add(url);
+      const link=document.createElement('a');link.href=url;link.download=($('veProjectName').value.trim().replace(/[^a-z0-9-_]+/gi,'-')||'veaflow-video')+'.webm';link.click();
+      say(`Export complete (${(blob.size/1024/1024).toFixed(1)} MB). Download started. Browser export currently produces WebM.`);
+      function drawFrame(source,c){
+        ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.save();ctx.filter=canvasFilter(c.filter);const sw=source.videoWidth||source.naturalWidth||source.width,sh=source.videoHeight||source.naturalHeight||source.height;
+        const scale=c.fit==='cover'?Math.max(canvas.width/sw,canvas.height/sh):Math.min(canvas.width/sw,canvas.height/sh);
+        const w=sw*scale,h=sh*scale;ctx.drawImage(source,(canvas.width-w)/2,(canvas.height-h)/2,w,h);ctx.restore();
+        const title=state.clips.find(t=>t.track==='text'&&state.playhead>=t.start&&state.playhead<t.start+durationOf(t));
+        if(title){ctx.font=`bold ${title.fontSize||54}px Arial`;ctx.textAlign='center';ctx.fillStyle=title.color||'#fff';ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.fillText(title.text||'',canvas.width/2,canvas.height*.86);}
+      }
+    }catch(err){if(recorder&&recorder.state!=='inactive')recorder.stop();say('Export failed: '+(err.message||err));}
+    finally{if(audioCtx)await audioCtx.close().catch(()=>{});btn.disabled=false;btn.textContent='Export video ↗';}
+  };
+  renderAssets();renderTimeline();renderInspector();restoreProject();
+})();
 </script>
 
 	<script>
