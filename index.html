@@ -680,6 +680,8 @@ footer{
 .video-hub-card{position:relative;min-height:150px;padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(150,59,255,.13),rgba(243,38,80,.08)),var(--panel);text-align:left;color:var(--text)}
 .video-hub-card.active{border-color:var(--purple);box-shadow:0 0 22px rgba(150,59,255,.16)}
 .video-hub-card:disabled{opacity:.62;cursor:not-allowed}
+.video-hub-card:not(:disabled){cursor:pointer}
+.video-hub-card:not(:disabled):hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:0 10px 26px rgba(150,59,255,.14)}
 .video-hub-card .hub-icon{font-size:25px;display:block;margin-bottom:12px}
 .video-hub-card strong{display:block;font-size:15px;margin-bottom:7px}
 .video-hub-card small{color:var(--muted);line-height:1.4}
@@ -1063,7 +1065,7 @@ footer{
   <div class="dashboard-heading">
     <div><span class="eyebrow">MAKE SOMETHING AMAZING</span><h2>Your AI Studios</h2>
     <p class="muted">Choose a creative tool and bring your next idea to life.</p></div>
-    <span class="status">✦ 5 CREATIVE STUDIOS</span>
+    <span class="status">✦ 8 VIDEO STUDIOS</span>
   </div>
 
   <div class="studio-grid" id="studioGrid">
@@ -1145,16 +1147,16 @@ footer{
   <p class="muted">Transform your ideas into cinematic videos and stories.</p>
 
   <h3>Video Creation Hub</h3>
-  <p class="sub">Choose the creative workspace you want to use. Film Studio is available now; more studios will be introduced gradually.</p>
+  <p class="sub">Choose a dedicated production workspace. Each studio has its own creative brief and uses the shared VEAFLOW video engine.</p>
   <div class="video-hub-grid" aria-label="Video creation studios">
-    <button class="video-hub-card active" type="button" id="openFilmStudio"><span class="hub-icon">🎬</span><strong>Film Studio</strong><small>Plan a complete film, organize scenes and build cinematic shot prompts.</small><span class="hub-status">AVAILABLE NOW</span></button>
-    <button class="video-hub-card" type="button" disabled><span class="hub-icon">🎨</span><strong>Animation Creator</strong><small>Create animated stories and visual worlds.</small><span class="hub-status">COMING SOON</span></button>
-    <button class="video-hub-card" type="button" disabled><span class="hub-icon">📱</span><strong>Short Videos Creator</strong><small>Plan vertical videos for Shorts and social platforms.</small><span class="hub-status">COMING SOON</span></button>
-    <button class="video-hub-card" type="button" disabled><span class="hub-icon">📢</span><strong>Ad Creator</strong><small>Build product advertisements and promotional scenes.</small><span class="hub-status">COMING SOON</span></button>
-    <button class="video-hub-card" type="button" disabled><span class="hub-icon">🎭</span><strong>Drama Creator</strong><small>Develop episodic drama and character-driven stories.</small><span class="hub-status">COMING SOON</span></button>
-    <button class="video-hub-card" type="button" disabled><span class="hub-icon">🎵</span><strong>Music Video Creator</strong><small>Plan music-led visuals and performance sequences.</small><span class="hub-status">COMING SOON</span></button>
-    <button class="video-hub-card" type="button" disabled><span class="hub-icon">🧑‍💼</span><strong>AI Presenter</strong><small>Prepare presenter-led videos and explainers.</small><span class="hub-status">COMING SOON</span></button>
-    <button class="video-hub-card" type="button" disabled><span class="hub-icon">🎥</span><strong>Documentary Creator</strong><small>Structure factual films, interviews and narration.</small><span class="hub-status">COMING SOON</span></button>
+    <button class="video-hub-card active" type="button" id="openFilmStudio"><span class="hub-icon">🎬</span><strong>Film Studio</strong><small>Develop films, plan scenes and generate cinematic footage.</small><span class="hub-status">OPEN STUDIO</span></button>
+    <button class="video-hub-card" type="button" data-video-studio="animation"><span class="hub-icon">🎨</span><strong>Animation Creator</strong><small>Create animated stories, characters, motion and visual worlds.</small><span class="hub-status">OPEN STUDIO</span></button>
+    <button class="video-hub-card" type="button" data-video-studio="shorts"><span class="hub-icon">📱</span><strong>Short Videos Creator</strong><small>Create hooks, vertical clips, captions and social-ready videos.</small><span class="hub-status">OPEN STUDIO</span></button>
+    <button class="video-hub-card" type="button" data-video-studio="ads"><span class="hub-icon">📢</span><strong>Ad Creator</strong><small>Build product campaigns, promotional scenes and calls to action.</small><span class="hub-status">OPEN STUDIO</span></button>
+    <button class="video-hub-card" type="button" data-video-studio="drama"><span class="hub-icon">🎭</span><strong>Drama Creator</strong><small>Develop episodes, dialogue, emotional beats and connected scenes.</small><span class="hub-status">OPEN STUDIO</span></button>
+    <button class="video-hub-card" type="button" data-video-studio="music"><span class="hub-icon">🎵</span><strong>Music Video Creator</strong><small>Build music-led visuals, performance shots and story sequences.</small><span class="hub-status">OPEN STUDIO</span></button>
+    <button class="video-hub-card" type="button" data-video-studio="presenter"><span class="hub-icon">🧑‍💼</span><strong>AI Presenter</strong><small>Prepare presenter scripts, delivery style and explainer videos.</small><span class="hub-status">OPEN STUDIO</span></button>
+    <button class="video-hub-card" type="button" data-video-studio="documentary"><span class="hub-icon">🎥</span><strong>Documentary Creator</strong><small>Structure factual films, narration, interviews and B-roll.</small><span class="hub-status">OPEN STUDIO</span></button>
   </div>
   </div><!-- /videoHubView -->
 
@@ -1209,10 +1211,9 @@ footer{
         <div class="film-generation-controls">
      <div class="film-field">
   <label for="videoProvider">Video engine</label>
-  <select id="videoProvider">
-    <option value="runway" selected>VEAFLOW Auto — Automatic</option>
-  </select>
+  <select id="videoProvider"><option value="auto" selected>VEAFLOW Auto — Automatic selection</option></select>
 </div>
+<div class="film-field"><label for="filmModel">Model preference</label><select id="filmModel"><option value="auto" selected>VEAFLOW Auto — Film Studio router selects an eligible model</option></select><p class="film-note">The server-side Film Studio router controls the eligible model pool and selects the model for each scene.</p></div>
           <div class="film-field"><label for="videoCreationMode">Generation mode</label><select id="videoCreationMode"><option value="text-to-video">Text to Video</option></select><p class="film-note">Image-to-video and full scene automation will appear when their upload and production connections are ready.</p></div>
           <div class="film-field"><label for="videoCharacter">Character reference</label><select id="videoCharacter"><option value="">No character selected</option></select></div>
           <img id="videoCharacterPreview" alt="Selected video character" style="display:none;width:132px;height:150px;object-fit:cover;border-radius:12px;border:1px solid #49304F;margin:8px 0;">
@@ -1244,6 +1245,15 @@ footer{
       <button class="btn secondary" type="button" data-page="editor">Open Video Editor →</button>
       <p class="film-note">Your existing Video Editor and Voice Studio remain separate tools. Film Studio project saving is local to this browser. AI footage generation uses your connected video service and may consume credits.</p>
     </div>
+  </div>
+  <div class="card film-studio film-studio-pro video-subview-hidden" id="videoStudioWorkspace">
+    <div class="film-studio-heading"><div><button class="btn secondary" type="button" id="backFromSpecialStudio" style="margin-bottom:14px">← Back to Video Creation Hub</button><span class="film-eyebrow">VEAFLOW AI • CREATIVE PRODUCTION</span><h3 id="videoStudioTitle">Studio Workspace</h3><p class="sub" id="videoStudioDescription">Create with a dedicated workflow.</p></div><span class="film-status-pill">SHARED VIDEO ENGINE</span></div>
+    <div id="videoStudioBrief" class="film-grid"></div>
+    <div class="film-section-block"><div class="film-section-title"><span class="film-step-number">01</span><div><h4>Production settings</h4><p>Choose output format, duration and model preference.</p></div></div><div class="film-grid">
+      <div class="film-field"><label for="vsModel">Video model</label><select id="vsModel"><option value="auto" selected>VEAFLOW Auto — this studio router selects an eligible model</option></select></div>
+      <div class="film-field"><label for="vsDuration">Clip duration</label><select id="vsDuration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div><div class="film-field"><label for="vsAspect">Aspect ratio</label><select id="vsAspect"><option value="9:16">9:16 — Vertical</option><option value="16:9">16:9 — Landscape</option><option value="1:1">1:1 — Square</option></select></div><div class="film-field"><label for="vsResolution">Resolution</label><select id="vsResolution"><option value="480p">480p</option><option value="720p">720p</option><option value="1080p">1080p</option></select></div></div></div>
+    <div class="film-section-block"><div class="film-section-title"><span class="film-step-number">02</span><div><h4>Scene prompt</h4><p>Review the brief and describe the footage to generate.</p></div></div><div class="film-field"><label for="vsPrompt">Generation prompt</label><textarea id="vsPrompt" placeholder="Describe the scene, subject, action, camera, lighting, style and atmosphere..."></textarea></div><div class="film-actions"><button class="btn" id="vsGenerate" type="button">✦ Estimate & Generate Video</button><button class="btn secondary" id="vsClear" type="button">Clear prompt</button></div><p id="vsStatus" class="notice" aria-live="polite">The server calculates the price before asking you to confirm.</p></div>
+    <div class="film-output-panel"><div class="film-output-icon">▶</div><h4>Generated video</h4><video id="vsVideo" controls playsinline style="display:none;width:100%;max-width:700px;border-radius:12px"></video><a id="vsDownload" class="btn" download="veaflow-studio-video.mp4" style="display:none">Download video</a></div>
   </div>
 </section>
 
@@ -1904,8 +1914,10 @@ function toggleQuickMenu(){
 function showVideoHub(){
   const hub = document.getElementById('videoHubView');
   const film = document.getElementById('filmStudioWorkspace');
+  const specialist = document.getElementById('videoStudioWorkspace');
   if (hub) hub.classList.remove('video-subview-hidden');
   if (film) film.classList.add('video-subview-hidden');
+  if (specialist) specialist.classList.add('video-subview-hidden');
   const crumb = document.getElementById('crumb');
   if (crumb) crumb.textContent = 'AI Video Studio';
 }
@@ -1913,8 +1925,10 @@ function showVideoHub(){
 function showFilmStudio(){
   const hub = document.getElementById('videoHubView');
   const film = document.getElementById('filmStudioWorkspace');
+  const specialist = document.getElementById('videoStudioWorkspace');
   if (hub) hub.classList.add('video-subview-hidden');
   if (film) film.classList.remove('video-subview-hidden');
+  if (specialist) specialist.classList.add('video-subview-hidden');
   const crumb = document.getElementById('crumb');
   if (crumb) crumb.textContent = 'Film Studio';
   window.scrollTo({top:0,behavior:'smooth'});
@@ -3377,526 +3391,41 @@ document.getElementById('videoCharacter').addEventListener('change', function() 
 </script>
 
 <script>
-document.getElementById("generateAIVideo").addEventListener("click", async () => {
-  const button = document.getElementById("generateAIVideo");
-  const status = document.getElementById("videoGenerationStatus");
-  const result = document.getElementById("generatedVideoResult");
-  const video = document.getElementById("generatedAIVideo");
-  const download = document.getElementById("downloadAIVideo");
-  const API = "https://veaflow-ai-api.ovarcon.workers.dev";
-	
-  const prompt = document.getElementById("newVideoPrompt").value.trim();
-  const mode = document.getElementById("videoCreationMode").value;
-  const duration = Number(document.getElementById("videoDuration").value);
-  const aspectRatio = document.getElementById("videoAspectRatio").value;
-  const resolution = document.getElementById("videoResolution").value;
-
-  if (!prompt) {
-    status.textContent = "Please describe the video scene first.";
-    return;
-  }
-  if (mode !== "text-to-video") {
-    status.textContent = "Please select Text to Video. Other generation modes will be connected later.";
-    return;
-  }
-
-  button.disabled = true;
-  result.style.display = "none";
-  status.textContent = "VEAFLOW Auto is preparing your video...";
-  async function readResponse(response) {
-    let data;
-    try { data = await response.json(); }
-    catch { throw new Error("The VEAFLOW server returned an unreadable response."); }
-    if (!response.ok) {
-      const message = typeof data.error === "string" ? data.error :
-        typeof data.error?.message === "string" ? data.error.message :
-        typeof data.message === "string" ? data.message : "The VEAFLOW video request failed.";
-      throw new Error(message);
-    }
-    return data;
-  }
-
-  function findTaskId(data) {
-    if (!data || typeof data !== "object") return "";
-    if (typeof data.id === "string") return data.id;
-    if (typeof data.taskId === "string") return data.taskId;
-    for (const value of Object.values(data)) {
-      if (value && typeof value === "object") {
-        const found = findTaskId(value);
-        if (found) return found;
-      }
-    }
-    return "";
-  }
-
-  function findOutputUrl(data) {
-    let found = "";
-    function scan(value) {
-      if (found || value == null) return;
-      if (typeof value === "string") {
-        if (value.startsWith("https://")) found = value;
-        return;
-      }
-      if (Array.isArray(value)) {
-        value.forEach(scan);
-        return;
-      }
-      if (typeof value === "object") {
-        for (const key of ["output", "url", "uri", "video_url", "videoUrl"]) {
-          if (key in value) scan(value[key]);
-          if (found) return;
-        }
-        Object.values(value).forEach(scan);
-      }
-    }
-    scan(data);
-    return found;
-  }
-
-  function estimateText(data) {
-    const cost = data?.routing?.estimatedCost ?? data?.estimatedCost ?? data?.estimated_cost;
-    if (typeof cost === "number" || typeof cost === "string") return String(cost) + (typeof cost === "number" ? " VEAFLOW credits" : "");
-if (cost && typeof cost === "object") {
-  const credits = cost.credits ?? cost.totalCredits ?? cost.total_credits;
-  if (typeof credits === "number" || typeof credits === "string") return String(credits) + " VEAFLOW credits";
-      return JSON.stringify(cost);
-    }
-    return "";
-  }
-
-  try {
-	  const token = await window.veaflowGetApiToken();
-const headers = {
-  "Authorization": "Bearer " + token,
-  "Content-Type": "application/json"
-};
-    const generationInput = { promptText: prompt, duration, aspectRatio, resolution };
-    const estimateResponse = await fetch(API + "/runway/generate-video", {
-      method: "POST", headers,
-      body: JSON.stringify({ ...generationInput, dryRun: true })
-    });
-    const estimateData = await readResponse(estimateResponse);
-    const estimate = estimateText(estimateData);
-    const model = estimateData?.routing?.model || estimateData?.model || "VEAFLOW Auto";
-if (!estimate) {
-  throw new Error("VEAFLOW could not calculate the estimated video cost. No video was generated or charged.");
+// One shared paid-submission client for all eight studios.
+async function veaflowSubmitVideoJob(input) {
+  const API="https://veaflow-ai-api.ovarcon.workers.dev";
+  const token=await window.veaflowGetApiToken();
+  if(!token) throw new Error("Please sign in again before generating a video.");
+  const headers={Authorization:"Bearer "+token,"Content-Type":"application/json"};
+  const idempotencyKey=(window.crypto&&typeof window.crypto.randomUUID==="function")?window.crypto.randomUUID():("vf-"+Date.now()+"-"+Math.random().toString(36).slice(2));
+  const read=async response=>{let data;try{data=await response.json();}catch(_){throw new Error("VEAFLOW returned an unreadable server response.");}if(!response.ok){let message=typeof data.error==="string"?data.error:data.error?.message||data.message||"The video request was rejected.";if(data.message&&data.message!==message)message+=" "+data.message;if(data.refunded)message+=" VEAFLOW returned "+(data.walletRefund||0)+" credits to your wallet.";if(data.refundPending)message+=" The refund needs support review; do not retry yet.";if(data.wallet)message+=" Wallet balance: "+data.wallet.credits+" credits; required: "+data.wallet.required+".";if(data.reconciliationRequired)message+=" Do not retry until this request is reconciled.";throw new Error(message);}return data;};
+  const estimate=await read(await fetch(API+"/runway/generate-video",{method:"POST",headers,body:JSON.stringify({...input,dryRun:true})}));
+  const providerCredits=estimate?.veaflowCost?.providerCredits??estimate?.routing?.estimatedCost?.credits;
+  const walletCredits=estimate?.veaflowCost?.credits;
+  if(!Number.isFinite(providerCredits)||!Number.isInteger(walletCredits)||walletCredits<1)throw new Error("The server did not return a verified VEAFLOW wallet estimate. No generation was submitted.");
+  const model=estimate?.routing?.model||"Runway Model Router";
+  const ok=window.confirm("VEAFLOW AI — Paid video generation\n\nStudio: "+input.studioId+"\nSelected model: "+model+"\nDuration: "+input.duration+" seconds\nResolution: "+input.resolution+"\nEstimated charge: "+walletCredits+" VEAFLOW credits\n\nContinue and submit this paid generation?");
+  if(!ok)return {cancelled:true};
+  const submitted=await read(await fetch(API+"/runway/generate-video",{method:"POST",headers,body:JSON.stringify({...input,confirmCharge:true,idempotencyKey,expectedProviderCredits:providerCredits,expectedModel:model})}));
+  const taskId=submitted.id||submitted.taskId||submitted.task_id||submitted.data?.id||submitted.data?.taskId;
+  if(!taskId)throw new Error("The server did not return a confirmed task ID. Check generation history before retrying.");
+  let finalUrl="";
+  const findUrl=value=>{if(!value)return"";if(typeof value==="string")return /^https:\/\//.test(value)?value:"";if(Array.isArray(value)){for(const v of value){const found=findUrl(v);if(found)return found;}}else if(typeof value==="object"){for(const k of ["output","url","uri","video_url","videoUrl","result"]){const found=findUrl(value[k]);if(found)return found;}for(const v of Object.values(value)){const found=findUrl(v);if(found)return found;}}return"";};
+  for(let i=0;i<120;i++){await new Promise(resolve=>setTimeout(resolve,5000));const task=await read(await fetch(API+"/runway/video-status/"+encodeURIComponent(taskId),{headers:{Authorization:"Bearer "+token}}));const state=String(task.status||task.taskStatus||task.data?.status||"").toUpperCase();if(["FAILED","CANCELLED","ERROR"].includes(state)){const failure=task.error||task.message||"Provider generation failed.";throw new Error(failure+(task.billing?.refunded?" VEAFLOW refunded "+task.billing.creditsCharged+" credits to your wallet.":" Check generation history for billing status."));}if(["SUCCEEDED","COMPLETED"].includes(state)){finalUrl=findUrl(task);if(finalUrl)break;}input.onProgress?.("Generation in progress — check "+(i+1)+"/120");}
+  if(!finalUrl)throw new Error("The task has not returned a finished video yet. Check generation history before retrying.");
+  return {taskId,finalUrl,model,credits};
 }
 
-    const approved = window.confirm(
-  "VEAFLOW AI video generation\n\nEngine: VEAFLOW Auto" +
-  "\nDuration: " + duration + " seconds" +
-  "\nResolution: " + resolution +
-  "\nEstimated cost: " + estimate +
-  "\n\nContinue with this generation?"
-);
-if (!approved) {
-  status.textContent = "Generation cancelled. No credits were spent.";
-  return;
-}
-
-    status.textContent = "VEAFLOW Auto is creating your video...";
-    const submitResponse = await fetch(API + "/runway/generate-video", {
-      method: "POST", headers,
-      body: JSON.stringify({ ...generationInput, confirmCharge: true })
-    });
-    const submitted = await readResponse(submitResponse);
-    const taskId = findTaskId(submitted);
-    if (!taskId) throw new Error("VEAFLOW could not confirm the video-generation task. Check your generation history before retrying.");
-
-    let finalVideoUrl = "";
-    for (let attempt = 0; attempt < 120; attempt++) {
-      await new Promise(resolve => setTimeout(resolve, 5000));
-      const pollResponse = await fetch(API + "/runway/video-status/" + encodeURIComponent(taskId), {
-        headers: { "Authorization": "Bearer " + token }
-      });
-      const task = await readResponse(pollResponse);
-      const taskStatus = String(task.status || task.taskStatus || "").toUpperCase();
-      if (["FAILED", "CANCELLED"].includes(taskStatus)) {
-        throw new Error("VEAFLOW Auto could not complete this video. Please check your generation history.");
-      }
-      if (taskStatus === "SUCCEEDED") {
-        finalVideoUrl = findOutputUrl(task);
-        break;
-      }
-      status.textContent = "VEAFLOW Auto is creating your video... Check " + (attempt + 1) + "/120";
-    }
-
-    if (!finalVideoUrl) throw new Error("Your video is not ready yet. Please check your VEAFLOW generation history before retrying.");
-
-    video.src = finalVideoUrl;
-    video.load();
-    download.href = finalVideoUrl;
-    download.download = "veaflow-ai-video.mp4";
-    result.style.display = "block";
-    status.textContent = "Your VEAFLOW AI video is ready!";
-
-    try {
-      const videoResponse = await fetch(finalVideoUrl);
-      if (!videoResponse.ok) throw new Error("Could not download the generated video.");
-      const videoBlob = await videoResponse.blob();
-      await veaflowSaveCreation("video", prompt, videoBlob, { prompt, duration, resolution, aspectRatio });
-    } catch (saveError) {
-      console.warn("Video generated but could not be saved to My Creations:", saveError);
-    }
-  } catch (error) {
-    status.textContent = error.message || "An unexpected VEAFLOW video-generation error occurred.";
-  } finally {
-    button.disabled = false;
-  }
+document.getElementById("generateAIVideo")?.addEventListener("click",async()=>{
+  const button=document.getElementById("generateAIVideo"),status=document.getElementById("videoGenerationStatus"),result=document.getElementById("generatedVideoResult"),video=document.getElementById("generatedAIVideo"),download=document.getElementById("downloadAIVideo");
+  const prompt=document.getElementById("newVideoPrompt").value.trim();if(!prompt){status.textContent="Please describe the scene first.";return;}
+  const input={studioId:"film",modelId:document.getElementById("filmModel")?.value||"auto",promptText:prompt,duration:Number(document.getElementById("videoDuration").value),aspectRatio:document.getElementById("videoAspectRatio").value,resolution:document.getElementById("videoResolution").value,generationMode:document.getElementById("videoCreationMode").value,style:document.getElementById("videoStyle").value,characterIndex:document.getElementById("videoCharacter").value||null,projectTitle:document.getElementById("filmProjectTitle").value.trim()};
+  button.disabled=true;result.style.display="none";status.textContent="Requesting a server-side cost estimate…";
+  try{const out=await veaflowSubmitVideoJob({...input,onProgress:m=>status.textContent=m});if(out.cancelled){status.textContent="Cancelled. No generation was submitted.";return;}video.src=out.finalUrl;video.load();download.href=out.finalUrl;result.style.display="block";status.textContent="Video completed. Model: "+out.model+".";try{const r=await fetch(out.finalUrl);if(!r.ok)throw new Error("download failed");const blob=await r.blob();if(typeof veaflowSaveCreation==="function")await veaflowSaveCreation("video",prompt,blob,{...input,taskId:out.taskId,model:out.model});}catch(e){console.warn("Video completed but local saving failed:",e);}}
+  catch(e){status.textContent=e.message||"Video generation failed.";}finally{button.disabled=false;}
 });
-</script>
-	
-<script>
-function veaflowOpenCreationsDB() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open('VEAFLOWCreations', 1);
 
-    request.onupgradeneeded = () => {
-      const db = request.result;
-
-      if (!db.objectStoreNames.contains('creations')) {
-        db.createObjectStore('creations', {
-          keyPath: 'id'
-        });
-      }
-    };
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-}
-
-async function veaflowSaveCreation(type, name, file, metadata = {}) {
-  const db = await veaflowOpenCreationsDB();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction('creations', 'readwrite');
-
-    transaction.objectStore('creations').put({
-      id: Date.now() + '-' + Math.random().toString(16).slice(2),
-      type,
-      name,
-      file,
-      metadata,
-      createdAt: new Date().toISOString()
-    });
-
-    transaction.oncomplete = () => {
-      db.close();
-      resolve(true);
-    };
-
-    transaction.onerror = () => {
-      db.close();
-      reject(transaction.error);
-    };
-
-    transaction.onabort = () => {
-      db.close();
-      reject(transaction.error);
-    };
-  });
-}
-
-async function veaflowGetCreations(type) {
-  const db = await veaflowOpenCreationsDB();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction('creations', 'readonly');
-    const request = transaction.objectStore('creations').getAll();
-
-    request.onsuccess = () => {
-      const items = request.result.filter(item => item.type === type);
-      resolve(items);
-      db.close();
-    };
-
-    request.onerror = () => {
-      db.close();
-      reject(request.error);
-    };
-  });
-}
-
-async function veaflowDeleteCreation(id) {
-  const db = await veaflowOpenCreationsDB();
-
-  return new Promise((resolve, reject) => {
-    const transaction = db.transaction('creations', 'readwrite');
-
-    transaction.objectStore('creations').delete(id);
-
-    transaction.oncomplete = () => {
-      db.close();
-      resolve(true);
-    };
-
-    transaction.onerror = () => {
-      db.close();
-      reject(transaction.error);
-    };
-  });
-}
-	async function veaflowRenderCreationsImages() {
-  const container = document.getElementById('myCreationsImages');
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  try {
-    const images = await veaflowGetCreations('image');
-
-    if (!images.length) {
-      container.textContent = 'No saved images yet.';
-      return;
-    }
-
-    container.className = 'workspace';
-
-    images.forEach((item) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      const image = document.createElement('img');
-      const imageUrl = URL.createObjectURL(item.file);
-      image.src = imageUrl;
-      image.alt = item.name || 'Saved image';
-      image.style.cssText =
-        'width:100%;max-height:220px;object-fit:contain;border-radius:10px;';
-
-      const name = document.createElement('p');
-      name.textContent = item.name || 'Saved image';
-
-      const deleteButton = document.createElement('button');
-      deleteButton.className = 'btn';
-      deleteButton.textContent = 'Delete';
-
-      deleteButton.addEventListener('click', async () => {
-        await veaflowDeleteCreation(item.id);
-        image.removeAttribute('src');
-        URL.revokeObjectURL(imageUrl);
-        await veaflowRenderCreationsImages();
-      });
-
-      card.append(image, name, deleteButton);
-      container.appendChild(card);
-    });
-  } catch (error) {
-    container.textContent = 'Could not load saved images.';
-    console.error('My Images error:', error);
-  }
-}
-async function veaflowRenderCreationsVideos() {
-  const container = document.getElementById('myCreationsVideos');
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  try {
-    const videos = await veaflowGetCreations('video');
-
-    if (!videos.length) {
-      container.textContent = 'No saved videos yet.';
-      return;
-    }
-
-    container.className = 'workspace';
-
-    videos.forEach((item) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      const video = document.createElement('video');
-      const videoUrl = URL.createObjectURL(item.file);
-
-      video.src = videoUrl;
-      video.controls = true;
-      video.style.cssText =
-        'width:100%;max-height:240px;border-radius:10px;';
-
-      const name = document.createElement('p');
-      name.textContent = item.name || 'Saved video';
-
-      const deleteButton = document.createElement('button');
-      deleteButton.className = 'btn';
-      deleteButton.textContent = 'Delete';
-
-      deleteButton.addEventListener('click', async () => {
-        await veaflowDeleteCreation(item.id);
-        video.removeAttribute('src');
-        video.load();
-        URL.revokeObjectURL(videoUrl);
-        await veaflowRenderCreationsVideos();
-      });
-
-      card.append(video, name, deleteButton);
-      container.appendChild(card);
-    });
-  } catch (error) {
-    container.textContent = 'Could not load saved videos.';
-    console.error('My Videos error:', error);
-  }
-}
-async function veaflowRenderCreationsVoiceovers() {
-  const container = document.getElementById('myCreationsVoiceovers');
-
-  if (!container) return;
-
-  container.replaceChildren();
-
-  try {
-    const voiceovers = await veaflowGetCreations('voice');
-
-    if (!voiceovers.length) {
-      container.textContent = 'No saved voiceovers yet.';
-      return;
-    }
-
-    container.className = 'workspace';
-
-    voiceovers.forEach((item) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      const audio = document.createElement('audio');
-      const audioUrl = URL.createObjectURL(item.file);
-
-      audio.src = audioUrl;
-      audio.controls = true;
-      audio.style.width = '100%';
-
-      const name = document.createElement('p');
-      name.textContent = item.name || 'Saved voiceover';
-
-      const deleteButton = document.createElement('button');
-      deleteButton.className = 'btn';
-      deleteButton.textContent = 'Delete';
-
-      deleteButton.addEventListener('click', async () => {
-        await veaflowDeleteCreation(item.id);
-        audio.removeAttribute('src');
-        audio.load();
-        URL.revokeObjectURL(audioUrl);
-        await veaflowRenderCreationsVoiceovers();
-      });
-
-      card.append(audio, name, deleteButton);
-      container.appendChild(card);
-    });
-  } catch (error) {
-    container.textContent = 'Could not load saved voiceovers.';
-    console.error('My Voiceovers error:', error);
-  }
-}
-
-
-
-veaflowRenderCreationsVoiceovers();
-veaflowRenderCreationsVideos();
-veaflowRenderCreationsImages();
-</script>
-
-<script>
-// VEAFLOW AI PROFILE MANAGEMENT
-(function () {
-  const accountName = document.getElementById("accountName");
-  const accountEmail = document.getElementById("accountEmail");
-  const accountStatus = document.getElementById("accountStatus");
-  const saveButton = document.getElementById("saveAccount");
-
-  if (!accountName || !accountEmail || !accountStatus || !saveButton) {
-    return;
-  }
-
-  function loadSavedProfile() {
-    const savedAccount = JSON.parse(
-      localStorage.getItem("veaflowAccount") || "{}"
-    );
-
-    accountName.value = savedAccount.name || "";
-    accountEmail.value = savedAccount.email || "";
-    
-    window.veaflowUpdateCustomerProfile();
-  }
-
-  // Update the account profile and dashboard identity.
-  window.veaflowUpdateCustomerProfile = function () {
-    const savedAccount = JSON.parse(
-      localStorage.getItem("veaflowAccount") || "{}"
-    );
-
-    accountName.value = savedAccount.name || "";
-    accountEmail.value = savedAccount.email || "";
-
-    const dashboardName = document.getElementById("dashboardCustomerName");
-
-    if (dashboardName) {
-      dashboardName.textContent = savedAccount.name
-        ? "Welcome, " + savedAccount.name
-        : "Welcome to VEAFLOW AI";
-    }
-  };
-
-  saveButton.addEventListener("click", () => {
-    const account = {
-      name: accountName.value.trim(),
-      email: accountEmail.value.trim()
-    };
-
-    localStorage.setItem("veaflowAccount", JSON.stringify(account));
-
-    window.veaflowUpdateCustomerProfile();
-
-    accountStatus.textContent = "Profile saved successfully!";
-  });
-
-  loadSavedProfile();
-})();
-</script>
-
-	<script>
-const themeSelect = document.getElementById('themeSelect');
-const themeStatus = document.getElementById('themeStatus');
-
-const savedTheme = localStorage.getItem('veaflowTheme') || 'dark';
-
-document.body.classList.toggle('light-theme', savedTheme === 'light');
-
-if (themeSelect) {
-  themeSelect.value = savedTheme;
-
-  themeSelect.addEventListener('change', () => {
-    const selectedTheme = themeSelect.value;
-
-    document.body.classList.toggle(
-      'light-theme',
-      selectedTheme === 'light'
-    );
-
-    localStorage.setItem('veaflowTheme', selectedTheme);
-        themeStatus.textContent = 'Appearance preference saved!';
-  });
-}
-
-// LANGUAGE PREFERENCE
-const languageSelect = document.getElementById('languageSelect');
-const languageStatus = document.getElementById('languageStatus');
-
-const savedLanguage = localStorage.getItem('veaflowLanguage') || 'en';
-
-if (languageSelect) {
-  languageSelect.value = savedLanguage;
-
-  languageSelect.addEventListener('change', () => {
-    localStorage.setItem('veaflowLanguage', languageSelect.value);
-    languageStatus.textContent = 'Language preference saved!';
-  });
-}
-</script>
-	<script>
-document.getElementById('supportSubmit').addEventListener('click', () => {
+document.getElementById('supportSubmit')?.addEventListener('click', () => {
   const message = document.getElementById('supportMessage').value.trim();
 
   if (!message) {
@@ -3916,7 +3445,29 @@ window.open(gmailURL, '_blank');
 </script>
 
 <script>
-// VEAFLOW Film Studio: local project planning only; never submits paid generation jobs.
+// Seven dedicated creative briefs; each delegates paid generation to the shared VEAFLOW engine.
+(function(){
+ const $=id=>document.getElementById(id);
+ const profiles={
+ animation:{title:"🎨 Animation Creator",desc:"Design animated worlds, characters, motion and visual sequences.",fields:[["style","Animation style","select","3D animation|2D animation|Anime|Stop motion|Stylized family animation|Photoreal CGI"],["world","World and setting","text","Describe the animated world"],["characters","Characters and motion","textarea","Describe character design, movement and expressions"],["sequence","Action sequence","textarea","Describe action, timing and progression"]],prefix:"Animated production. Preserve character design, proportions, materials and visual style across frames. "},
+ shorts:{title:"📱 Short Videos Creator",desc:"Create vertical short-form videos with a strong hook and payoff.",fields:[["platform","Target platform","select","YouTube Shorts|TikTok|Instagram Reels|Facebook Reels"],["hook","Opening hook","text","What grabs attention immediately?"],["audience","Target audience","text","Who is this short for?"],["cta","Captions, message and CTA","textarea","Write captions, key message and call to action"]],prefix:"Short-form social video. Establish the hook immediately, maintain visual clarity and finish with the intended payoff. "},
+ ads:{title:"📢 Ad Creator",desc:"Build product and service advertisements with an audience, offer and call to action.",fields:[["product","Product or service","text","What are you advertising?"],["audience","Target customer","text","Who should this ad reach?"],["objective","Campaign objective","select","Brand awareness|Product launch|Sales conversion|App installs|Event promotion"],["offer","Offer, benefits and CTA","textarea","Describe offer, proof points and call to action"]],prefix:"Commercial advertising video. Show the product clearly, communicate its benefit and finish with a strong brand-safe call to action. "},
+ drama:{title:"🎭 Drama Creator",desc:"Develop character-led scenes with dialogue, emotion and continuity.",fields:[["episode","Series or episode title","text","Name this episode or scene"],["characters","Characters and relationships","textarea","Who is in the scene and how are they connected?"],["emotion","Emotional beat","select","Suspense|Conflict|Romance|Betrayal|Comedy|Reconciliation|Action"],["dialogue","Dialogue and outcome","textarea","Write dialogue or summarize the emotional turn"]],prefix:"Dramatic narrative scene. Maintain character identity, wardrobe, location continuity and emotional progression. "},
+ music:{title:"🎵 Music Video Creator",desc:"Create music-led visuals, performance shots and narrative sequences.",fields:[["track","Song title and artist","text","Identify the track and artist"],["genre","Music genre and mood","text","Describe rhythm, genre and emotional tone"],["concept","Visual concept","textarea","Describe locations, performance, styling and story"],["sync","Beat and movement notes","textarea","Describe moments, transitions and movement to match music"]],prefix:"Music video sequence. Create visually rhythmic movement and intentional performance imagery that matches the supplied visual concept. "},
+ presenter:{title:"🧑‍💼 AI Presenter",desc:"Prepare presenter-led explainers, training videos and announcements.",fields:[["presenter","Presenter and delivery","textarea","Describe presenter, framing, tone and delivery"],["language","Spoken language","select","English|Swahili|French|Spanish|Arabic|Portuguese|Hindi"],["topic","Presentation topic","text","What is being explained?"],["script","Presenter script","textarea","Write narration or speaking points"]],prefix:"Presenter-led explainer. Use a clear presenter composition, professional lighting and direct audience communication. Lip sync and voice output require a verified provider capability. "},
+ documentary:{title:"🎥 Documentary Creator",desc:"Structure factual films with narration, interviews and supporting B-roll.",fields:[["subject","Documentary subject","text","What is the documentary about?"],["angle","Editorial angle","textarea","What question or perspective guides the film?"],["evidence","Verified facts and source notes","textarea","Enter verified facts, sources and claims to avoid inventing"],["narration","Narration and B-roll","textarea","Write narration and describe supporting visuals"]],prefix:"Documentary visual sequence. Use grounded observational imagery. Treat the supplied factual brief as the source of truth; do not invent factual claims. "}
+ };
+ let active="";
+ function open(id){const p=profiles[id];if(!p)return;active=id;$('videoHubView').classList.add('video-subview-hidden');$('filmStudioWorkspace').classList.add('video-subview-hidden');$('videoStudioWorkspace').classList.remove('video-subview-hidden');$('videoStudioTitle').textContent=p.title;$('videoStudioDescription').textContent=p.desc;const root=$('videoStudioBrief');root.replaceChildren();p.fields.forEach(f=>{const wrap=document.createElement('div');wrap.className='film-field';const label=document.createElement('label');label.htmlFor='vsField_'+f[0];label.textContent=f[1];let el;if(f[2]==='select'){el=document.createElement('select');f[3].split('|').forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});}else if(f[2]==='textarea'){el=document.createElement('textarea');el.placeholder=f[3];}else{el=document.createElement('input');el.type='text';el.placeholder=f[3];}el.id='vsField_'+f[0];wrap.append(label,el);root.appendChild(wrap);});$('vsPrompt').value='';$('vsStatus').textContent='Complete this studio brief, then describe the footage.';$('vsVideo').style.display='none';$('vsDownload').style.display='none';$('crumb').textContent=p.title.replace(/^\S+ /,'');window.scrollTo({top:0,behavior:'smooth'});}
+ document.querySelectorAll('[data-video-studio]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.videoStudio)));
+ $('backFromSpecialStudio')?.addEventListener('click',()=>{ $('videoStudioWorkspace').classList.add('video-subview-hidden');showVideoHub();});
+ $('vsClear')?.addEventListener('click',()=>{$('vsPrompt').value='';$('vsStatus').textContent='Prompt cleared.';});
+ $('vsGenerate')?.addEventListener('click',async()=>{const button=$('vsGenerate'),status=$('vsStatus'),prompt=$('vsPrompt').value.trim();if(!active){status.textContent='Choose a studio first.';return;}if(!prompt){status.textContent='Write a generation prompt first.';return;}const p=profiles[active],brief={};p.fields.forEach(f=>brief[f[0]]=$('vsField_'+f[0])?.value.trim()||'');const briefText=p.fields.map(f=>f[1]+': '+(brief[f[0]]||'Not supplied')).join('. ');const fullPrompt=p.prefix+briefText+'. Production direction: '+prompt;const input={studioId:active,modelId:$('vsModel').value,promptText:fullPrompt,duration:Number($('vsDuration').value),aspectRatio:$('vsAspect').value,resolution:$('vsResolution').value,studioBrief:brief};button.disabled=true;status.textContent='Requesting a server-side cost estimate…';try{const out=await veaflowSubmitVideoJob({...input,onProgress:m=>status.textContent=m});if(out.cancelled){status.textContent='Cancelled. No generation was submitted.';return;}const video=$('vsVideo'),download=$('vsDownload');video.src=out.finalUrl;video.load();video.style.display='block';download.href=out.finalUrl;download.style.display='inline-flex';status.textContent='Video completed with '+out.model+'.';try{const r=await fetch(out.finalUrl);if(!r.ok)throw new Error('download failed');const blob=await r.blob();if(typeof veaflowSaveCreation==='function')await veaflowSaveCreation('video',fullPrompt,blob,{...input,taskId:out.taskId,model:out.model});}catch(e){console.warn('Video completed but local saving failed:',e);}}catch(e){status.textContent=e.message||'Video generation failed.';}finally{button.disabled=false;}});
+})();
+</script>
+
+<script>
+// VEAFLOW Film Studio: project planning and scene management.
 (function () {
   const $ = (id) => document.getElementById(id);
   const scenesEl = $('filmScenes');
@@ -4023,7 +3574,7 @@ window.open(gmailURL, '_blank');
     if (!project.title) { status('Please enter a film or project title before saving.'); $('filmProjectTitle').focus(); return; }
     try {
       localStorage.setItem('veaflowFilmStudioProject', JSON.stringify(project));
-      status('Film project saved in this browser. No AI generation was started and no provider credits were used.');
+      status('Film project saved in this browser. Saving a project does not submit a generation or use provider credits.');
     } catch (error) { status('Could not save this project in browser storage: ' + error.message); }
   });
   $('loadFilmProject').addEventListener('click', () => {
