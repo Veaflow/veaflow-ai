@@ -415,6 +415,8 @@ footer{
 .studio-card:after{content:"";position:absolute;z-index:-1;inset:22% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(7,9,25,.88) 37%,#090d20 100%)}
 .image-studio .studio-photo{background-image:url('assets/ai-image.jpg')}
 .video-studio .studio-photo{background-image:url('assets/ai-video.jpg')}
+.video-studio .studio-video{display:block;width:100%;height:63%;object-fit:cover;object-position:center;pointer-events:none}
+.video-studio:hover .studio-video{transform:scale(1.06)}
 .voice-studio .studio-photo{background-image:url('assets/ai-voice.jpg')}
 .character-studio .studio-photo{background-image:url('assets/character-studio.jpg')}
 .creator-studio .studio-photo{background-image:url('assets/ai-creator.jpg')}
@@ -1074,7 +1076,9 @@ footer{
       <span class="studio-content"><span class="studio-kicker">IN DEVELOPMENT</span><strong>AI Image Studio</strong><small>Create beautiful images from your imagination.</small><span class="studio-open">Open Studio →</span></span>
     </button>
     <button class="studio-card video-studio" onclick="openQuickPage('video-ai')">
-      <span class="studio-photo"></span><span class="studio-icon">▷</span>
+      <video class="studio-photo studio-video" autoplay muted loop playsinline preload="metadata" poster="assets/ai-video.jpg" aria-hidden="true">
+        <source src="assets/ai-video-home.mp4" type="video/mp4">
+      </video><span class="studio-icon">▷</span>
       <span class="studio-content"><span class="studio-kicker">IN DEVELOPMENT</span><strong>AI Video Studio</strong><small>Turn ideas into cinematic videos and stories.</small><span class="studio-open">Open Studio →</span></span>
     </button>
 	  <button class="studio-card editor-studio" onclick="openQuickPage('editor')">
