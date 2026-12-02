@@ -2379,7 +2379,7 @@ function veaflowOpenCreationsDB() {
       reject(new Error('This browser does not support local media storage.'));
       return;
     }
-    const request = indexedDB.open(VEFLOW_CREATIONS_DB, 1);
+    const request = indexedDB.open(VEAFLOW_CREATIONS_DB, 1);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains(VEFLOW_CREATIONS_STORE)) {
@@ -4535,16 +4535,52 @@ if (accountSaveButton) {
   if (!selector) return;
   const translations = {
     sw: {
-      'WORKSPACE':'ENEO KAZI','AI Dashboard':'Dashibodi ya AI','AI Image Studio':'Studio ya Picha za AI','AI Video Studio':'Studio ya Video za AI','Video Editor':'Kihariri Video','Character Studio':'Studio ya Wahusika','AI Voice Studio':'Studio ya Sauti za AI','My Creations':'Ubunifu Wangu','ACCOUNT':'AKAUNTI','My Account':'Akaunti Yangu','Settings':'Mipangilio','Payments & Plans':'Malipo na Mipango','Help & Support':'Msaada na Usaidizi','Home':'Nyumbani','Image':'Picha','Video':'Video','Voice':'Sauti','Creations':'Ubunifu','Appearance':'Mwonekano','Dark Theme':'Mandhari Meusi','Light Theme':'Mandhari Meupe','Workspace Language':'Lugha ya Eneo la Kazi','Workspace preferences':'Mapendeleo ya Eneo la Kazi','Customize how your VEAFLOW AI workspace looks.':'Badilisha mwonekano wa eneo lako la kazi la VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Dhibiti eneo lako la kazi la VEAFLOW AI.','Verify Your Email':'Thibitisha Barua Pepe Yako','Six-digit verification code':'Nambari ya uthibitisho yenye tarakimu sita','Verify Email':'Thibitisha Barua Pepe','Resend Code':'Tuma Nambari Tena','Settings':'Mipangilio','Please describe your idea first.':'Tafadhali eleza wazo lako kwanza.','Build a prompt first.':'Tengeneza prompt kwanza.','Prompt copied!':'Prompt imenakiliwa!','Generate AI Image':'Tengeneza Picha ya AI','Import Video':'Ingiza Video','Export Video':'Hamisha Video','Save Project':'Hifadhi Mradi','Trim':'Punguza','Split':'Gawanya','Merge':'Unganisha'
+      'WORKSPACE':'ENEO KAZI','AI Dashboard':'Dashibodi ya AI','AI Image Studio':'Studio ya Picha za AI','AI Video Studio':'Studio ya Video za AI','Video Editor':'Kihariri Video','Character Studio':'Studio ya Wahusika','AI Voice Studio':'Studio ya Sauti za AI','My Creations':'Ubunifu Wangu','ACCOUNT':'AKAUNTI','My Account':'Akaunti Yangu','Settings':'Mipangilio','Payments & Plans':'Malipo na Mipango','Help & Support':'Msaada na Usaidizi','Home':'Nyumbani','Image':'Picha','Video':'Video','Voice':'Sauti','Creations':'Ubunifu','Appearance':'Mwonekano','Dark Theme':'Mandhari Meusi','Light Theme':'Mandhari Meupe','Workspace Language':'Lugha ya Eneo la Kazi','Workspace preferences':'Mapendeleo ya Eneo la Kazi','Customize how your VEAFLOW AI workspace looks.':'Badilisha mwonekano wa eneo lako la kazi la VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Dhibiti eneo lako la kazi la VEAFLOW AI.','Verify Your Email':'Thibitisha Barua Pepe Yako','Six-digit verification code':'Nambari ya uthibitisho yenye tarakimu sita','Verify Email':'Thibitisha Barua Pepe','Resend Code':'Tuma Nambari Tena','Settings':'Mipangilio','Please describe your idea first.':'Tafadhali eleza wazo lako kwanza.','Build a prompt first.':'Tengeneza prompt kwanza.','Prompt copied!':'Prompt imenakiliwa!','Generate AI Image':'Tengeneza Picha ya AI','Import Video':'Ingiza Video','Export Video':'Hamisha Video','Save Project':'Hifadhi Mradi','Trim':'Punguza','Split':'Gawanya','Merge':'Unganisha',
+      'No saved images yet.':'Bado hakuna picha zilizohifadhiwa.',
+      'No saved videos yet.':'Bado hakuna video zilizohifadhiwa.',
+      'No saved voiceovers yet.':'Bado hakuna sauti zilizohifadhiwa.',
+      '↓ Download':'↓ Pakua',
+      'Delete':'Futa',
+      'Voiceover':'Sauti ya usimulizi',
+      'Saved VEAFLOW image':'Picha iliyohifadhiwa ya VEAFLOW',
+      'Delete this saved creation from this browser?':'Ufute kazi hii iliyohifadhiwa kwenye kivinjari hiki?',
+      'Could not delete this creation.':'Haikuwezekana kufuta kazi hii.',
     },
     fr: {
-      'WORKSPACE':'ESPACE DE TRAVAIL','AI Dashboard':'Tableau de bord IA','AI Image Studio':'Studio d’images IA','AI Video Studio':'Studio vidéo IA','Video Editor':'Éditeur vidéo','Character Studio':'Studio de personnages','AI Voice Studio':'Studio vocal IA','My Creations':'Mes créations','ACCOUNT':'COMPTE','My Account':'Mon compte','Settings':'Paramètres','Payments & Plans':'Paiements et forfaits','Help & Support':'Aide et assistance','Home':'Accueil','Image':'Image','Video':'Vidéo','Voice':'Voix','Creations':'Créations','Appearance':'Apparence','Dark Theme':'Thème sombre','Light Theme':'Thème clair','Workspace Language':'Langue de l’espace de travail','Workspace preferences':'Préférences de l’espace de travail','Customize how your VEAFLOW AI workspace looks.':'Personnalisez l’apparence de votre espace VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Gérez votre espace VEAFLOW AI.','Verify Your Email':'Vérifiez votre adresse e-mail','Six-digit verification code':'Code de vérification à six chiffres','Verify Email':'Vérifier l’e-mail','Resend Code':'Renvoyer le code','Please describe your idea first.':'Veuillez d’abord décrire votre idée.','Build a prompt first.':'Créez d’abord un prompt.','Prompt copied!':'Prompt copié !','Generate AI Image':'Générer une image IA','Import Video':'Importer une vidéo','Export Video':'Exporter la vidéo','Save Project':'Enregistrer le projet','Trim':'Rogner','Split':'Scinder','Merge':'Fusionner'
+      'WORKSPACE':'ESPACE DE TRAVAIL','AI Dashboard':'Tableau de bord IA','AI Image Studio':'Studio d’images IA','AI Video Studio':'Studio vidéo IA','Video Editor':'Éditeur vidéo','Character Studio':'Studio de personnages','AI Voice Studio':'Studio vocal IA','My Creations':'Mes créations','ACCOUNT':'COMPTE','My Account':'Mon compte','Settings':'Paramètres','Payments & Plans':'Paiements et forfaits','Help & Support':'Aide et assistance','Home':'Accueil','Image':'Image','Video':'Vidéo','Voice':'Voix','Creations':'Créations','Appearance':'Apparence','Dark Theme':'Thème sombre','Light Theme':'Thème clair','Workspace Language':'Langue de l’espace de travail','Workspace preferences':'Préférences de l’espace de travail','Customize how your VEAFLOW AI workspace looks.':'Personnalisez l’apparence de votre espace VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Gérez votre espace VEAFLOW AI.','Verify Your Email':'Vérifiez votre adresse e-mail','Six-digit verification code':'Code de vérification à six chiffres','Verify Email':'Vérifier l’e-mail','Resend Code':'Renvoyer le code','Please describe your idea first.':'Veuillez d’abord décrire votre idée.','Build a prompt first.':'Créez d’abord un prompt.','Prompt copied!':'Prompt copié !','Generate AI Image':'Générer une image IA','Import Video':'Importer une vidéo','Export Video':'Exporter la vidéo','Save Project':'Enregistrer le projet','Trim':'Rogner','Split':'Scinder','Merge':'Fusionner',
+      'No saved images yet.':'Aucune image enregistrée pour le moment.',
+      'No saved videos yet.':'Aucune vidéo enregistrée pour le moment.',
+      'No saved voiceovers yet.':'Aucun fichier audio enregistré pour le moment.',
+      '↓ Download':'↓ Télécharger',
+      'Delete':'Supprimer',
+      'Voiceover':'Voix off',
+      'Saved VEAFLOW image':'Image VEAFLOW enregistrée',
+      'Delete this saved creation from this browser?':'Supprimer cette création enregistrée de ce navigateur ?',
+      'Could not delete this creation.':'Impossible de supprimer cette création.',
     },
     es: {
-      'WORKSPACE':'ESPACIO DE TRABAJO','AI Dashboard':'Panel de IA','AI Image Studio':'Estudio de imágenes IA','AI Video Studio':'Estudio de vídeo IA','Video Editor':'Editor de vídeo','Character Studio':'Estudio de personajes','AI Voice Studio':'Estudio de voz IA','My Creations':'Mis creaciones','ACCOUNT':'CUENTA','My Account':'Mi cuenta','Settings':'Configuración','Payments & Plans':'Pagos y planes','Help & Support':'Ayuda y soporte','Home':'Inicio','Image':'Imagen','Video':'Vídeo','Voice':'Voz','Creations':'Creaciones','Appearance':'Apariencia','Dark Theme':'Tema oscuro','Light Theme':'Tema claro','Workspace Language':'Idioma del espacio de trabajo','Workspace preferences':'Preferencias del espacio de trabajo','Customize how your VEAFLOW AI workspace looks.':'Personaliza el aspecto de tu espacio de VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Administra tu espacio de VEAFLOW AI.','Verify Your Email':'Verifica tu correo electrónico','Six-digit verification code':'Código de verificación de seis dígitos','Verify Email':'Verificar correo','Resend Code':'Reenviar código','Please describe your idea first.':'Describe tu idea primero.','Build a prompt first.':'Crea un prompt primero.','Prompt copied!':'¡Prompt copiado!','Generate AI Image':'Generar imagen IA','Import Video':'Importar vídeo','Export Video':'Exportar vídeo','Save Project':'Guardar proyecto','Trim':'Recortar','Split':'Dividir','Merge':'Unir'
+      'WORKSPACE':'ESPACIO DE TRABAJO','AI Dashboard':'Panel de IA','AI Image Studio':'Estudio de imágenes IA','AI Video Studio':'Estudio de vídeo IA','Video Editor':'Editor de vídeo','Character Studio':'Estudio de personajes','AI Voice Studio':'Estudio de voz IA','My Creations':'Mis creaciones','ACCOUNT':'CUENTA','My Account':'Mi cuenta','Settings':'Configuración','Payments & Plans':'Pagos y planes','Help & Support':'Ayuda y soporte','Home':'Inicio','Image':'Imagen','Video':'Vídeo','Voice':'Voz','Creations':'Creaciones','Appearance':'Apariencia','Dark Theme':'Tema oscuro','Light Theme':'Tema claro','Workspace Language':'Idioma del espacio de trabajo','Workspace preferences':'Preferencias del espacio de trabajo','Customize how your VEAFLOW AI workspace looks.':'Personaliza el aspecto de tu espacio de VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Administra tu espacio de VEAFLOW AI.','Verify Your Email':'Verifica tu correo electrónico','Six-digit verification code':'Código de verificación de seis dígitos','Verify Email':'Verificar correo','Resend Code':'Reenviar código','Please describe your idea first.':'Describe tu idea primero.','Build a prompt first.':'Crea un prompt primero.','Prompt copied!':'¡Prompt copiado!','Generate AI Image':'Generar imagen IA','Import Video':'Importar vídeo','Export Video':'Exportar vídeo','Save Project':'Guardar proyecto','Trim':'Recortar','Split':'Dividir','Merge':'Unir',
+      'No saved images yet.':'Aún no hay imágenes guardadas.',
+      'No saved videos yet.':'Aún no hay vídeos guardados.',
+      'No saved voiceovers yet.':'Aún no hay locuciones guardadas.',
+      '↓ Download':'↓ Descargar',
+      'Delete':'Eliminar',
+      'Voiceover':'Locución',
+      'Saved VEAFLOW image':'Imagen de VEAFLOW guardada',
+      'Delete this saved creation from this browser?':'¿Eliminar esta creación guardada de este navegador?',
+      'Could not delete this creation.':'No se pudo eliminar esta creación.',
     },
     ar: {
-      'WORKSPACE':'مساحة العمل','AI Dashboard':'لوحة تحكم الذكاء الاصطناعي','AI Image Studio':'استوديو الصور بالذكاء الاصطناعي','AI Video Studio':'استوديو الفيديو بالذكاء الاصطناعي','Video Editor':'محرر الفيديو','Character Studio':'استوديو الشخصيات','AI Voice Studio':'استوديو الصوت بالذكاء الاصطناعي','My Creations':'إبداعاتي','ACCOUNT':'الحساب','My Account':'حسابي','Settings':'الإعدادات','Payments & Plans':'المدفوعات والخطط','Help & Support':'المساعدة والدعم','Home':'الرئيسية','Image':'صورة','Video':'فيديو','Voice':'الصوت','Creations':'الإبداعات','Appearance':'المظهر','Dark Theme':'الوضع الداكن','Light Theme':'الوضع الفاتح','Workspace Language':'لغة مساحة العمل','Workspace preferences':'تفضيلات مساحة العمل','Customize how your VEAFLOW AI workspace looks.':'خصص مظهر مساحة عمل VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'إدارة مساحة عمل VEAFLOW AI.','Verify Your Email':'تحقق من بريدك الإلكتروني','Six-digit verification code':'رمز تحقق مكون من ستة أرقام','Verify Email':'تحقق من البريد الإلكتروني','Resend Code':'إعادة إرسال الرمز','Please describe your idea first.':'يرجى وصف فكرتك أولاً.','Build a prompt first.':'أنشئ مطالبة أولاً.','Prompt copied!':'تم نسخ المطالبة!','Generate AI Image':'إنشاء صورة بالذكاء الاصطناعي','Import Video':'استيراد فيديو','Export Video':'تصدير الفيديو','Save Project':'حفظ المشروع','Trim':'قص','Split':'تقسيم','Merge':'دمج'
+      'WORKSPACE':'مساحة العمل','AI Dashboard':'لوحة تحكم الذكاء الاصطناعي','AI Image Studio':'استوديو الصور بالذكاء الاصطناعي','AI Video Studio':'استوديو الفيديو بالذكاء الاصطناعي','Video Editor':'محرر الفيديو','Character Studio':'استوديو الشخصيات','AI Voice Studio':'استوديو الصوت بالذكاء الاصطناعي','My Creations':'إبداعاتي','ACCOUNT':'الحساب','My Account':'حسابي','Settings':'الإعدادات','Payments & Plans':'المدفوعات والخطط','Help & Support':'المساعدة والدعم','Home':'الرئيسية','Image':'صورة','Video':'فيديو','Voice':'الصوت','Creations':'الإبداعات','Appearance':'المظهر','Dark Theme':'الوضع الداكن','Light Theme':'الوضع الفاتح','Workspace Language':'لغة مساحة العمل','Workspace preferences':'تفضيلات مساحة العمل','Customize how your VEAFLOW AI workspace looks.':'خصص مظهر مساحة عمل VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'إدارة مساحة عمل VEAFLOW AI.','Verify Your Email':'تحقق من بريدك الإلكتروني','Six-digit verification code':'رمز تحقق مكون من ستة أرقام','Verify Email':'تحقق من البريد الإلكتروني','Resend Code':'إعادة إرسال الرمز','Please describe your idea first.':'يرجى وصف فكرتك أولاً.','Build a prompt first.':'أنشئ مطالبة أولاً.','Prompt copied!':'تم نسخ المطالبة!','Generate AI Image':'إنشاء صورة بالذكاء الاصطناعي','Import Video':'استيراد فيديو','Export Video':'تصدير الفيديو','Save Project':'حفظ المشروع','Trim':'قص','Split':'تقسيم','Merge':'دمج',
+      'No saved images yet.':'لا توجد صور محفوظة بعد.',
+      'No saved videos yet.':'لا توجد مقاطع فيديو محفوظة بعد.',
+      'No saved voiceovers yet.':'لا توجد تسجيلات صوتية محفوظة بعد.',
+      '↓ Download':'↓ تنزيل',
+      'Delete':'حذف',
+      'Voiceover':'تعليق صوتي',
+      'Saved VEAFLOW image':'صورة VEAFLOW محفوظة',
+      'Delete this saved creation from this browser?':'هل تريد حذف هذا الإبداع المحفوظ من هذا المتصفح؟',
+      'Could not delete this creation.':'تعذر حذف هذا الإبداع.',
     }
   };
   const originals = new WeakMap();
@@ -4561,13 +4597,13 @@ if (accountSaveButton) {
   }
   function translateTree(root, lang){
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
-      if(!n.nodeValue.trim() || n.parentElement?.closest('script,style,textarea,input,select,option,code,pre')) return NodeFilter.FILTER_REJECT;
+      if(!n.nodeValue.trim() || n.parentElement?.closest('script,style,textarea,input,select,code,pre')) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }});
     let node; while((node=walker.nextNode())) translateNode(node,lang);
-    root.querySelectorAll?.('[placeholder],[title],[aria-label]').forEach(el=>{
-      if(!attrOriginals.has(el)) attrOriginals.set(el,{placeholder:el.getAttribute('placeholder'),title:el.getAttribute('title'),aria:el.getAttribute('aria-label')});
-      const base=attrOriginals.get(el); for(const [key,prop] of [['placeholder','placeholder'],['title','title'],['aria-label','aria']]){
+    root.querySelectorAll?.('[placeholder],[title],[aria-label],[value]').forEach(el=>{
+      if(!attrOriginals.has(el)) attrOriginals.set(el,{placeholder:el.getAttribute('placeholder'),title:el.getAttribute('title'),aria:el.getAttribute('aria-label'),value:el.getAttribute('value')});
+      const base=attrOriginals.get(el); for(const [key,prop] of [['placeholder','placeholder'],['title','title'],['aria-label','aria'],['value','value']]){
         if(base[prop]===null) continue; el.setAttribute(key,translations[lang]?.[base[prop]] || base[prop]);
       }
     });
