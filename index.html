@@ -1072,6 +1072,74 @@ main{min-width:0}
     background-size:cover;
   }
 }
+
+/* VEAFLOW Film Studio — compact editorial refinement */
+#filmStudioWorkspace.film-studio-pro{
+  padding:clamp(12px,1.8vw,22px);
+  border-radius:16px;
+}
+#filmStudioWorkspace .film-studio-heading{gap:10px;margin-bottom:12px;align-items:center}
+#filmStudioWorkspace .film-studio-heading h3{font-size:clamp(22px,2.2vw,29px);margin:4px 0}
+#filmStudioWorkspace .film-studio-heading .sub{font-size:11px;line-height:1.45;margin:4px 0 0;max-width:680px}
+#filmStudioWorkspace .film-studio-heading button{margin:0 0 8px!important;padding:7px 11px;font-size:11px}
+#filmStudioWorkspace .film-eyebrow{font-size:9px;letter-spacing:1.45px}
+#filmStudioWorkspace .film-status-pill{font-size:8px;padding:6px 9px;white-space:nowrap}
+#filmStudioWorkspace .film-mode-bar{margin:8px 0 12px;padding:8px 10px;border-radius:10px;min-height:42px}
+#filmStudioWorkspace .film-mode-label{font-size:10px}
+#filmStudioWorkspace .film-mode-button{padding:7px 11px;font-size:10px}
+#filmStudioWorkspace .film-workflow-steps{gap:7px;margin:12px 0 16px}
+#filmStudioWorkspace .film-step{padding:8px 9px;gap:8px;border-radius:9px;font-size:10px}
+#filmStudioWorkspace .film-step b,#filmStudioWorkspace .film-step-number{width:25px;height:25px;flex-basis:25px;border-radius:7px;font-size:9px}
+#filmStudioWorkspace .film-section-block{padding:14px 0;border-top-color:rgba(255,255,255,.075)}
+#filmStudioWorkspace .film-section-title{gap:9px;margin-bottom:11px}
+#filmStudioWorkspace .film-section-title h4{font-size:14px;margin:0 0 2px}
+#filmStudioWorkspace .film-section-title p{font-size:10px;line-height:1.4}
+#filmStudioWorkspace .film-grid{gap:9px 12px}
+#filmStudioWorkspace .film-grid-compact{margin:8px 0}
+#filmStudioWorkspace .film-field{margin:0;min-width:0}
+#filmStudioWorkspace label{display:block;font-size:10px;line-height:1.35;margin:0 0 4px}
+#filmStudioWorkspace input,
+#filmStudioWorkspace select,
+#filmStudioWorkspace textarea{font-size:11px;padding:8px 10px;border-radius:8px;min-height:35px;margin:0 0 8px}
+#filmStudioWorkspace textarea{min-height:70px;line-height:1.45}
+#filmStudioWorkspace .film-field textarea{min-height:70px}
+#filmStudioWorkspace .film-note,
+#filmStudioWorkspace .notice{font-size:10px;line-height:1.45;margin:5px 0 0;padding:8px 10px}
+#filmStudioWorkspace .film-actions{gap:7px;margin:10px 0}
+#filmStudioWorkspace .film-actions .btn,
+#filmStudioWorkspace .film-generation-controls>.btn{padding:8px 12px;font-size:10px;min-height:34px}
+#filmStudioWorkspace .film-scenes{gap:8px;margin-top:8px}
+#filmStudioWorkspace .film-scene{padding:10px;border-radius:9px}
+#filmStudioWorkspace .film-scene-head{margin-bottom:5px}
+#filmStudioWorkspace .film-scene input,
+#filmStudioWorkspace .film-scene textarea{margin:4px 0;padding:8px 9px}
+#filmStudioWorkspace .film-generation-layout{grid-template-columns:minmax(0,1.15fr) minmax(210px,.85fr);gap:10px}
+#filmStudioWorkspace .film-generation-controls,
+#filmStudioWorkspace .film-output-panel{padding:12px;border-radius:10px}
+#filmStudioWorkspace .film-output-panel{min-height:220px}
+#filmStudioWorkspace .film-output-icon{width:48px;height:48px;border-radius:13px;font-size:20px}
+#filmStudioWorkspace .film-output-panel h4{font-size:13px;margin:8px 0 4px}
+#filmStudioWorkspace .film-output-panel p{font-size:10px;line-height:1.45}
+#filmStudioWorkspace .film-beginner-panel{margin:0 0 14px;padding:16px;border-radius:12px}
+#filmStudioWorkspace .film-beginner-intro{margin-bottom:12px}
+#filmStudioWorkspace .film-beginner-intro h4{font-size:20px;margin:5px 0}
+#filmStudioWorkspace .film-beginner-intro p{font-size:11px;line-height:1.5}
+#filmStudioWorkspace .film-beginner-form textarea{min-height:90px}
+#filmStudioWorkspace .film-help{font-size:10px;margin-top:2px}
+#filmStudioWorkspace .film-next-step{padding-bottom:0}
+#filmStudioWorkspace .film-next-step .film-note{max-width:850px}
+@media(max-width:760px){
+ #filmStudioWorkspace .film-generation-layout{grid-template-columns:1fr}
+ #filmStudioWorkspace .film-workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ #filmStudioWorkspace.film-studio-pro{padding:12px}
+ #filmStudioWorkspace .film-grid{grid-template-columns:1fr}
+ #filmStudioWorkspace .film-mode-bar{align-items:center}
+ #filmStudioWorkspace .film-mode-options{width:auto}
+ #filmStudioWorkspace .film-mode-button{flex:1;padding:7px 8px}
+}
+
 </style>
 
 </head>
@@ -1241,16 +1309,16 @@ main{min-width:0}
   <div class="card film-studio film-studio-pro video-subview-hidden" id="filmStudioWorkspace">
     <div class="film-studio-heading">
       <div>
-        <button class="btn secondary" type="button" id="backToVideoHub" style="margin-bottom:14px">← Back to Video Studio</button>
-        <span class="film-eyebrow">VEAFLOW AI • PRODUCTION WORKSPACE</span>
+        <button class="btn secondary" type="button" id="backToVideoHub" style="margin-bottom:14px">← Video Studio</button>
+        <span class="film-eyebrow">VEAFLOW AI  /  FILM PRODUCTION</span>
         <h3>🎬 Film Studio</h3>
-        <p class="sub">Develop your story, plan every scene, create footage and prepare your film for editing.</p>
+        <p class="sub">Plan your story, shape each scene and produce footage for your final edit.</p>
       </div>
-      <span class="film-status-pill">PROJECT WORKSPACE</span>
+      <span class="film-status-pill">FILM WORKSPACE</span>
     </div>
 
     <div class="film-mode-bar" role="group" aria-label="Film Studio experience level">
-      <span class="film-mode-label">Choose your workspace</span>
+      <span class="film-mode-label">WORKSPACE MODE</span>
       <div class="film-mode-options">
         <button type="button" class="film-mode-button active" data-film-mode="beginner" aria-pressed="true">Beginner</button>
         <button type="button" class="film-mode-button" data-film-mode="creator" aria-pressed="false">Creator</button>
@@ -1260,29 +1328,29 @@ main{min-width:0}
 
     <div class="film-beginner-panel" id="filmBeginnerPanel">
       <div class="film-beginner-intro">
-        <span class="film-eyebrow">YOUR FIRST FILM STARTS HERE</span>
-        <h4>Tell us the film you imagine.</h4>
-        <p>Don't worry about camera settings or technical terms. Describe your idea in your own words and VEAFLOW will prepare a project brief you can refine.</p>
+        <span class="film-eyebrow">GUIDED FILM SETUP</span>
+        <h4>Start with your story.</h4>
+        <p>Describe your idea in plain language. VEAFLOW will organise it into a film brief you can develop.</p>
       </div>
       <div class="film-beginner-form">
         <div class="film-field">
-          <label for="filmQuickTitle">What should we call your film? <span class="film-optional">(optional)</span></label>
+          <label for="filmQuickTitle">Project title <span class="film-optional">(optional)</span></label>
           <input id="filmQuickTitle" type="text" placeholder="e.g. The Last Journey">
         </div>
         <div class="film-field">
-          <label for="filmQuickIdea">Describe the story you want to create</label>
-          <textarea id="filmQuickIdea" placeholder="For example: A young woman returns to her village and discovers a secret that changes her family forever..."></textarea>
-          <small class="film-help">A few sentences are enough. You can improve the story later.</small>
+          <label for="filmQuickIdea">Story idea</label>
+          <textarea id="filmQuickIdea" placeholder="Example: A woman returns home and uncovers a secret that changes her family."></textarea>
+          <small class="film-help">A short description is enough. You can refine it at any time.</small>
         </div>
         <div class="film-grid">
           <div class="film-field">
-            <label for="filmQuickGenre">What kind of film is it?</label>
+            <label for="filmQuickGenre">Genre</label>
             <select id="filmQuickGenre">
               <option>Drama</option><option>Action thriller</option><option>Romance</option><option>Comedy</option><option>Crime / Mystery</option><option>Documentary</option><option>Fantasy</option>
             </select>
           </div>
           <div class="film-field">
-            <label for="filmQuickStyle">How should it look?</label>
+            <label for="filmQuickStyle">Visual direction</label>
             <select id="filmQuickStyle">
               <option value="Cinematic realism">Realistic and cinematic</option>
               <option value="Romantic drama">Romantic and emotional</option>
@@ -1293,7 +1361,7 @@ main{min-width:0}
             </select>
           </div>
           <div class="film-field">
-            <label for="filmQuickFormat">Where will people watch it?</label>
+            <label for="filmQuickFormat">Output format</label>
             <select id="filmQuickFormat">
               <option value="16:9">YouTube / TV — wide screen</option>
               <option value="9:16">TikTok / Shorts — vertical</option>
@@ -1302,73 +1370,73 @@ main{min-width:0}
           </div>
         </div>
         <div class="film-actions">
-          <button class="btn" type="button" id="filmPrepareProject">Prepare My Film Project →</button>
+          <button class="btn" type="button" id="filmPrepareProject">Create Project Brief →</button>
         </div>
-        <p class="film-note" id="filmBeginnerStatus" role="status" aria-live="polite">This step only prepares and saves your project brief. It does not generate footage or spend credits.</p>
+        <p class="film-note" id="filmBeginnerStatus" role="status" aria-live="polite">Creates and saves your brief only. No footage is generated and no credits are used.</p>
       </div>
     </div>
 
     <div class="film-workflow-steps" aria-label="Film production workflow">
-      <div class="film-step"><b>01</b><span>Develop story</span></div>
-      <div class="film-step"><b>02</b><span>Plan scenes</span></div>
-      <div class="film-step"><b>03</b><span>Generate footage</span></div>
-      <div class="film-step"><b>04</b><span>Edit & export</span></div>
+      <div class="film-step"><b>01</b><span>Story</span></div>
+      <div class="film-step"><b>02</b><span>Scenes</span></div>
+      <div class="film-step"><b>03</b><span>Production</span></div>
+      <div class="film-step"><b>04</b><span>Finish</span></div>
     </div>
 
     <div class="film-section-block film-advanced-section">
-      <div class="film-section-title"><span class="film-step-number">01</span><div><h4>Project foundation</h4><p>Set the creative direction for your film.</p></div></div>
+      <div class="film-section-title"><span class="film-step-number">01</span><div><h4>Project setup</h4><p>Define the title, genre, visual style and format.</p></div></div>
       <div class="film-grid">
-        <div class="film-field"><label for="filmProjectTitle">Film / project title</label><input id="filmProjectTitle" type="text" placeholder="e.g. The Millionaire’s Secret"></div>
+        <div class="film-field"><label for="filmProjectTitle">Project title</label><input id="filmProjectTitle" type="text" placeholder="e.g. The Millionaire’s Secret"></div>
         <div class="film-field"><label for="filmGenre">Genre</label><select id="filmGenre"><option>Drama</option><option>Romance</option><option>Action thriller</option><option>Comedy</option><option>Crime / Mystery</option><option>Documentary</option><option>Fantasy</option></select></div>
         <div class="film-field"><label for="filmStyle">Visual style</label><select id="filmStyle"><option>Cinematic realism</option><option>Romantic drama</option><option>Action thriller</option><option>Luxury lifestyle</option><option>Documentary realism</option><option>Animation</option></select></div>
         <div class="film-field"><label for="filmFormat">Film format</label><select id="filmFormat"><option value="16:9">16:9 — YouTube / Landscape</option><option value="9:16">9:16 — Vertical</option><option value="1:1">1:1 — Square</option></select></div>
-        <div class="film-field"><label for="filmDuration">Target film length</label><select id="filmDuration"><option>1 minute</option><option>3 minutes</option><option selected>5 minutes</option><option>10 minutes</option><option>20 minutes</option><option>30 minutes</option></select></div>
-        <div class="film-field"><label for="filmCharacter">Main character reference</label><select id="filmCharacter"><option value="">No saved character selected</option></select><p class="film-note">Choose a character saved in Character Studio.</p></div>
+        <div class="film-field"><label for="filmDuration">Target runtime</label><select id="filmDuration"><option>1 minute</option><option>3 minutes</option><option selected>5 minutes</option><option>10 minutes</option><option>20 minutes</option><option>30 minutes</option></select></div>
+        <div class="film-field"><label for="filmCharacter">Lead character</label><select id="filmCharacter"><option value="">No saved character selected</option></select><p class="film-note">Select a saved character from Character Studio.</p></div>
       </div>
-      <label for="filmPremise">Story premise</label>
-      <textarea id="filmPremise" placeholder="Describe the central idea, conflict, characters and what makes this story compelling..."></textarea>
-      <label for="filmCharacterNotes">Character and continuity notes</label>
-      <textarea id="filmCharacterNotes" placeholder="Describe appearance, clothing, personality and details that must remain consistent from scene to scene..."></textarea>
+      <label for="filmPremise">Story summary</label>
+      <textarea id="filmPremise" placeholder="Summarise the central idea, main conflict and key characters."></textarea>
+      <label for="filmCharacterNotes">Character & continuity</label>
+      <textarea id="filmCharacterNotes" placeholder="Record appearance, wardrobe, personality and details that must stay consistent across scenes."></textarea>
       <div class="film-actions">
-        <button class="btn" type="button" id="saveFilmProject">Save Film Project</button>
-        <button class="btn secondary" type="button" id="loadFilmProject">Load Saved Project</button>
-        <button class="btn secondary" type="button" id="exportFilmPlan">Export Film Plan</button>
+        <button class="btn" type="button" id="saveFilmProject">Save Project</button>
+        <button class="btn secondary" type="button" id="loadFilmProject">Load Project</button>
+        <button class="btn secondary" type="button" id="exportFilmPlan">Export Plan</button>
       </div>
-      <p class="notice" id="filmStudioStatus" aria-live="polite">Ready. Saving or planning a project does not start AI generation or use provider credits.</p>
+      <p class="notice" id="filmStudioStatus" aria-live="polite">Project ready. Saving and planning do not generate footage or use credits.</p>
     </div>
 
     <div class="film-section-block film-advanced-section">
-      <div class="film-section-title"><span class="film-step-number">02</span><div><h4>Scene and shot planning</h4><p>Break the film into individual scenes before creating footage.</p></div><button class="btn secondary" type="button" id="addFilmScene">+ Add Scene</button></div>
+      <div class="film-section-title"><span class="film-step-number">02</span><div><h4>Scene breakdown</h4><p>Build your film scene by scene before generating footage.</p></div><button class="btn secondary" type="button" id="addFilmScene">+ Add Scene</button></div>
       <div id="filmScenes" class="film-scenes"></div>
     </div>
 
     <div class="film-section-block film-generation-block">
-      <div class="film-section-title"><span class="film-step-number">03</span><div><h4>AI scene production</h4><p>Generate footage for a scene using the connected VEAFLOW video engine.</p></div></div>
+      <div class="film-section-title"><span class="film-step-number">03</span><div><h4>Scene generation</h4><p>Production for a scene using the connected VEAFLOW video engine.</p></div></div>
       <div class="film-generation-layout">
         <div class="film-generation-controls">
      <div class="film-field">
-  <label for="videoProvider">Video engine</label>
-  <select id="videoProvider"><option value="auto" selected>VEAFLOW Auto — Automatic selection</option></select>
+  <label for="videoProvider">Generation engine</label>
+  <select id="videoProvider"><option value="auto" selected>VEAFLOW Auto — Recommended engine</option></select>
 </div>
-<div class="film-field"><label for="filmModel">Model preference</label><select id="filmModel"><option value="auto" selected>VEAFLOW Auto — Film Studio router selects an eligible model</option></select><p class="film-note">The server-side Film Studio router controls the eligible model pool and selects the model for each scene.</p></div>
-          <div class="film-field"><label for="videoCreationMode">Generation mode</label><select id="videoCreationMode"><option value="text-to-video">Text to Video</option></select><p class="film-note">Image-to-video and full scene automation will appear when their upload and production connections are ready.</p></div>
+<div class="film-field"><label for="filmModel">Model selection</label><select id="filmModel"><option value="auto" selected>VEAFLOW Auto — Select the best available model</option></select><p class="film-note">VEAFLOW selects an eligible model for each scene based on availability and routing rules.</p></div>
+          <div class="film-field"><label for="videoCreationMode">Input mode</label><select id="videoCreationMode"><option value="text-to-video">Text to Video</option></select><p class="film-note">Text prompts are currently supported for scene generation.</p></div>
           <div class="film-field"><label for="videoCharacter">Character reference</label><select id="videoCharacter"><option value="">No character selected</option></select></div>
           <img id="videoCharacterPreview" alt="Selected video character" style="display:none;width:132px;height:150px;object-fit:cover;border-radius:12px;border:1px solid #49304F;margin:8px 0;">
-          <label for="newVideoPrompt">Scene prompt</label>
-          <textarea id="newVideoPrompt" placeholder="Describe the action, character, location, camera movement, lighting and atmosphere for this shot..."></textarea>
+          <label for="newVideoPrompt">Scene description</label>
+          <textarea id="newVideoPrompt" placeholder="Describe the action, setting, characters, camera movement and lighting."></textarea>
           <div class="film-grid film-grid-compact">
             <div class="film-field"><label for="videoStyle">Visual style</label><select id="videoStyle"><option value="Cinematic realism">Cinematic realism</option><option value="Romantic drama">Romantic drama</option><option value="Action thriller">Action thriller</option><option value="Luxury lifestyle">Luxury lifestyle</option><option value="Documentary">Documentary</option><option value="Animation">Animation</option><option value="Fantasy">Fantasy</option></select></div>
-            <div class="film-field"><label for="videoDuration">Clip duration</label><select id="videoDuration"><option value="5">5 seconds</option><option value="7">7 seconds</option><option value="10">10 seconds</option><option value="15" selected>15 seconds</option></select></div>
-            <div class="film-field"><label for="videoAspectRatio">Aspect ratio</label><select id="videoAspectRatio"><option value="16:9">16:9 — Landscape</option><option value="9:16">9:16 — Vertical</option><option value="1:1">1:1 — Square</option></select></div>
-            <div class="film-field"><label for="videoResolution">Resolution</label><select id="videoResolution"><option value="480p" selected>480p — Standard</option><option value="720p">720p — HD</option></select></div>
+            <div class="film-field"><label for="videoDuration">Clip length</label><select id="videoDuration"><option value="5">5 seconds</option><option value="7">7 seconds</option><option value="10">10 seconds</option><option value="15" selected>15 seconds</option></select></div>
+            <div class="film-field"><label for="videoAspectRatio">Frame format</label><select id="videoAspectRatio"><option value="16:9">16:9 — Landscape</option><option value="9:16">9:16 — Vertical</option><option value="1:1">1:1 — Square</option></select></div>
+            <div class="film-field"><label for="videoOutput resolution">Output resolution</label><select id="videoOutput resolution"><option value="480p" selected>480p — Standard</option><option value="720p">720p — HD</option></select></div>
           </div>
-          <button class="btn" id="generateAIVideo" type="button">✦ Generate Scene Footage</button>
-          <p id="videoGenerationStatus" class="notice" aria-live="polite">Ready. Review your prompt before starting a generation. Provider charges may apply.</p>
+          <button class="btn" id="generateAIVideo" type="button">✦ Generate Scene</button>
+          <p id="videoGenerationStatus" class="notice" aria-live="polite">Review your scene description before generating. Credit charges may apply.</p>
         </div>
         <div class="film-output-panel">
           <div class="film-output-icon">▶</div>
-          <h4>Scene output monitor</h4>
-          <p>Your generated clip will appear here when the video engine completes the request.</p>
+          <h4>Scene preview</h4>
+          <p>Your generated clip will appear here when processing is complete.</p>
           <div id="generatedVideoResult" style="display:none;">
             <video id="generatedAIVideo" controls style="width:100%;max-width:700px;border-radius:12px;"></video>
             <a id="downloadAIVideo" class="btn" download="veaflow-ai-video.mp4">Download Scene</a>
@@ -1378,9 +1446,9 @@ main{min-width:0}
     </div>
 
     <div class="film-section-block film-next-step">
-      <div class="film-section-title"><span class="film-step-number">04</span><div><h4>Finish your film</h4><p>Bring generated clips, images, narration and music into the Video Editor to assemble the final production.</p></div></div>
+      <div class="film-section-title"><span class="film-step-number">04</span><div><h4>Final edit</h4><p>Assemble your generated clips, images, narration and music in the Video Editor.</p></div></div>
       <button class="btn secondary" type="button" data-page="editor">Open Video Editor →</button>
-      <p class="film-note">Your existing Video Editor and Voice Studio remain separate tools. Film Studio project saving is local to this browser. AI footage generation uses your connected video service and may consume credits.</p>
+      <p class="film-note">The Video Editor and Voice Studio are separate tools. Film projects are saved in this browser. Video generation uses your connected service and may consume credits.</p>
     </div>
   </div>
   <div class="card film-studio film-studio-pro video-subview-hidden" id="videoStudioWorkspace">
