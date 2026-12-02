@@ -1140,6 +1140,64 @@ main{min-width:0}
  #filmStudioWorkspace .film-mode-button{flex:1;padding:7px 8px}
 }
 
+
+/* VEAFLOW EXPLORE — dashboard discovery feed */
+.top{
+  position:sticky;top:0;z-index:40;padding:10px 0;
+  background:rgba(9,7,15,.94);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(150,59,255,.16);
+}
+body.light-theme .top{background:rgba(244,246,252,.94)}
+.dashboard-hero{min-height:220px;margin:12px 0 17px;padding:24px 28px}
+.dashboard-heading{margin:2px 0 10px}
+.studio-card{min-height:220px}
+@media(min-width:1200px){.dashboard-hero{min-height:230px}.studio-card{min-height:225px}}
+@media(max-width:700px){.dashboard-hero{min-height:260px;margin:8px 0 15px;padding:18px 16px}.studio-card{min-height:205px}}
+.explore-section{margin:24px 0 12px;min-width:0}
+.explore-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.explore-intro h2{margin:2px 0 4px;font-size:23px}
+.explore-intro p{margin:0}
+.explore-category-nav{display:flex;gap:8px;overflow-x:auto;padding:3px 1px 12px;scrollbar-width:thin}
+.explore-category-nav button{
+  flex:0 0 auto;border:1px solid #493b67;border-radius:22px;
+  background:#171329;color:#e9e4f4;padding:8px 13px;font-size:11px;font-weight:750
+}
+.explore-category-nav button.active{background:linear-gradient(105deg,#f32650,#963bff);border-color:transparent;color:#fff}
+.explore-row{margin:5px 0 22px;scroll-margin-top:76px}
+.explore-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.explore-row-head h3{margin:0;font-size:16px}
+.explore-row-head button{border:0;background:transparent;color:#bd9aff;font-size:11px;font-weight:750;padding:7px}
+.explore-track{
+  display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;
+  scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#59417e transparent
+}
+.explore-empty-card{
+  flex:0 0 clamp(210px,24vw,270px);min-width:0;scroll-snap-align:start;
+  overflow:hidden;border:1px solid #40345d;border-radius:14px;
+  background:linear-gradient(145deg,#17152b,#101321);color:#f4f1f8
+}
+.explore-empty-thumb{
+  height:128px;display:grid;place-items:center;position:relative;
+  background:radial-gradient(ellipse at 25% 25%,#543080 0%,transparent 55%),
+             linear-gradient(135deg,#151d39,#21132d 70%,#32152b)
+}
+.explore-empty-thumb span{font-size:32px;filter:drop-shadow(0 5px 14px #0008)}
+.explore-empty-copy{padding:11px 12px 13px}
+.explore-empty-copy strong{display:block;font-size:12px;margin-bottom:5px}
+.explore-empty-copy p{font-size:10px;line-height:1.5;color:#aeb3ca;margin:0}
+.explore-empty-copy button{
+  margin-top:10px;padding:7px 10px;border:1px solid #65489a;border-radius:8px;
+  background:#2a1e43;color:#e9dcff;font-size:10px;font-weight:750
+}
+.explore-row-note{font-size:10px;color:var(--muted);margin:0 0 7px}
+.explore-profile-link{border:0;background:none;padding:0;color:#c6a4ff;font:inherit;font-weight:750;cursor:pointer}
+@media(max-width:700px){
+  .explore-intro{align-items:flex-start;flex-direction:column}
+  .explore-row{margin-bottom:17px}
+  .explore-empty-card{flex-basis:220px}
+  .explore-empty-thumb{height:116px}
+}
+
 </style>
 
 </head>
@@ -1246,6 +1304,87 @@ main{min-width:0}
       <span class="studio-content"><span class="studio-kicker">CREATIVE TOOLS</span><strong>AI Creator</strong><small>Shape ideas into detailed creative prompts.</small><span class="studio-open">Open Studio →</span></span>
     </button>
   </div>
+
+
+  <section class="explore-section" id="veaflowExplore" aria-labelledby="exploreTitle">
+    <div class="explore-intro">
+      <div>
+        <span class="eyebrow">WATCH · DISCOVER · GET INSPIRED</span>
+        <h2 id="exploreTitle">VEAFLOW Explore</h2>
+        <p class="muted">Discover creative work from VEAFLOW and its creator community.</p>
+      </div>
+      <button class="btn secondary" type="button" onclick="openQuickPage('video-ai')">Create a video →</button>
+    </div>
+
+    <nav class="explore-category-nav" aria-label="Explore video categories">
+      <button type="button" class="active" data-explore-category="for-you">For You</button>
+      <button type="button" data-explore-category="recommended">Recommended</button>
+      <button type="button" data-explore-category="shorts">Shorts</button>
+      <button type="button" data-explore-category="ads">Ads</button>
+      <button type="button" data-explore-category="movies">Movies</button>
+      <button type="button" data-explore-category="music">Music</button>
+      <button type="button" data-explore-category="animation">Animation</button>
+      <button type="button" data-explore-category="more">More</button>
+    </nav>
+
+    <div class="explore-row" id="explore-for-you">
+      <div class="explore-row-head"><h3>For You</h3><button type="button" data-explore-see="for-you">See all →</button></div>
+      <p class="explore-row-note">A mix of videos selected for discovery.</p>
+      <div class="explore-track">
+        <article class="explore-empty-card"><div class="explore-empty-thumb"><span>✦</span></div><div class="explore-empty-copy"><strong>Your next discovery starts here</strong><p>Published videos will appear in this feed.</p><button type="button" onclick="openQuickPage('video-ai')">Create a video</button></div></article>
+      </div>
+    </div>
+
+    <div class="explore-row" id="explore-recommended">
+      <div class="explore-row-head"><h3>Recommended</h3><button type="button" data-explore-see="recommended">See all →</button></div>
+      <p class="explore-row-note">More work worth discovering.</p>
+      <div class="explore-track">
+        <article class="explore-empty-card"><div class="explore-empty-thumb"><span>✧</span></div><div class="explore-empty-copy"><strong>Recommended for creators</strong><p>Recommended videos will appear here as the feed grows.</p><button type="button" onclick="openQuickPage('video-ai')">Make something</button></div></article>
+      </div>
+    </div>
+
+    <div class="explore-row" id="explore-shorts">
+      <div class="explore-row-head"><h3>Shorts</h3><button type="button" data-explore-see="shorts">See all →</button></div>
+      <div class="explore-track">
+        <article class="explore-empty-card"><div class="explore-empty-thumb"><span>▯</span></div><div class="explore-empty-copy"><strong>Short-form videos</strong><p>Vertical short videos will appear here.</p><button type="button" onclick="openQuickPage('video-ai')">Create a Short</button></div></article>
+      </div>
+    </div>
+
+    <div class="explore-row" id="explore-ads">
+      <div class="explore-row-head"><h3>Ads</h3><button type="button" data-explore-see="ads">See all →</button></div>
+      <div class="explore-track">
+        <article class="explore-empty-card"><div class="explore-empty-thumb"><span>▣</span></div><div class="explore-empty-copy"><strong>AI-powered advertisements</strong><p>Creator and brand advertisements will appear here.</p><button type="button" onclick="openQuickPage('video-ai')">Create an Ad</button></div></article>
+      </div>
+    </div>
+
+    <div class="explore-row" id="explore-movies">
+      <div class="explore-row-head"><h3>Movies</h3><button type="button" data-explore-see="movies">See all →</button></div>
+      <div class="explore-track">
+        <article class="explore-empty-card"><div class="explore-empty-thumb"><span>🎬</span></div><div class="explore-empty-copy"><strong>Films and cinematic stories</strong><p>VEAFLOW Originals and community films will appear here.</p><button type="button" onclick="openQuickPage('video-ai')">Start a film</button></div></article>
+      </div>
+    </div>
+
+    <div class="explore-row" id="explore-music">
+      <div class="explore-row-head"><h3>Music</h3><button type="button" data-explore-see="music">See all →</button></div>
+      <div class="explore-track">
+        <article class="explore-empty-card"><div class="explore-empty-thumb"><span>♫</span></div><div class="explore-empty-copy"><strong>Music videos and visualizers</strong><p>Music-led creations will appear here.</p><button type="button" onclick="openQuickPage('video-ai')">Create a music video</button></div></article>
+      </div>
+    </div>
+
+    <div class="explore-row" id="explore-animation">
+      <div class="explore-row-head"><h3>Animation</h3><button type="button" data-explore-see="animation">See all →</button></div>
+      <div class="explore-track">
+        <article class="explore-empty-card"><div class="explore-empty-thumb"><span>✺</span></div><div class="explore-empty-copy"><strong>Animated worlds</strong><p>Animated stories and character work will appear here.</p><button type="button" onclick="openQuickPage('video-ai')">Create animation</button></div></article>
+      </div>
+    </div>
+
+    <div class="explore-row" id="explore-more">
+      <div class="explore-row-head"><h3>More</h3><button type="button" data-explore-see="more">See all →</button></div>
+      <div class="explore-track">
+        <article class="explore-empty-card"><div class="explore-empty-thumb"><span>＋</span></div><div class="explore-empty-copy"><strong>More from the community</strong><p>Documentaries, experiments and new categories will appear here.</p><button type="button" onclick="openQuickPage('video-ai')">Explore studios</button></div></article>
+      </div>
+    </div>
+  </section>
 
   <div class="dashboard-lower">
     <button class="lower-card projects-card" onclick="openQuickPage('creations')"><span class="lower-icon">▤</span><span><strong>My Creations</strong><small>Revisit your images, videos and voiceovers.</small></span><span class="lower-arrow">→</span></button>
@@ -4138,6 +4277,29 @@ if (accountSaveButton) {
 })();
 </script>
 
-	</body>
+	<script>
+
+/* VEAFLOW Explore category navigation — every category remains visible on Home. */
+(function initVeaflowExplore(){
+  const categoryButtons = document.querySelectorAll('[data-explore-category]');
+  const seeButtons = document.querySelectorAll('[data-explore-see]');
+  function focusCategory(key){
+    const row = document.getElementById('explore-' + key);
+    if (!row) return;
+    categoryButtons.forEach(button => {
+      button.classList.toggle('active', button.dataset.exploreCategory === key);
+    });
+    row.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  categoryButtons.forEach(button => {
+    button.addEventListener('click', () => focusCategory(button.dataset.exploreCategory));
+  });
+  seeButtons.forEach(button => {
+    button.addEventListener('click', () => focusCategory(button.dataset.exploreSee));
+  });
+})();
+
+</script>
+</body>
 
 </html>
