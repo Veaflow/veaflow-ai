@@ -1009,6 +1009,47 @@ footer{
 .app.auth-verification #verifyEmail .card:after{
   display:none;
 }
+
+
+/* VEAFLOW AI — desktop startup and viewport clipping fix */
+html, body{min-height:100%;width:100%;overflow-x:hidden}
+body{min-width:320px}
+.app{min-height:100vh;min-height:100svh;align-items:stretch}
+main{min-width:0}
+.app.auth-required main,
+.app.auth-verification main{
+  height:auto;
+  min-height:100vh;
+  min-height:100svh;
+  max-height:none;
+  overflow-x:hidden;
+  overflow-y:auto;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(24px,4vh,56px) clamp(18px,4vw,64px);
+  overscroll-behavior-y:contain;
+}
+.app.auth-required #account,
+.app.auth-verification #verifyEmail{
+  flex:0 0 auto;
+  align-self:center;
+  width:min(100%,460px);
+  max-width:100%;
+  margin:auto;
+}
+.app.auth-required #veaflowAuthCard,
+.app.auth-verification #verifyEmail .card{
+  width:100%;
+  max-height:none;
+  box-sizing:border-box;
+}
+@media(min-width:701px){
+  .app.auth-required main,
+  .app.auth-verification main{
+    background-position:center center;
+    background-size:cover;
+  }
+}
 </style>
 
 </head>
