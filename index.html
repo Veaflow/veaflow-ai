@@ -2932,33 +2932,11 @@ if (stopVoiceBtn) stopVoiceBtn.addEventListener('click', () => {
 });
 </script>
 	<script src="./ffmpeg.js"></script>
-	<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const result = document.createElement('p');
-  result.style.cssText =
-    'background:#222;color:white;padding:12px;margin:12px;';
-
-  result.textContent =
-    typeof FFmpegWASM !== 'undefined' &&
-    typeof FFmpegWASM.FFmpeg !== 'undefined'
-      ? 'FFmpeg API is available.'
-      : 'FFmpeg API is missing.';
-
-  document.body.appendChild(result);
-});
-	</script>
 <script>
-	let ffmpeg;
+let ffmpeg;
 async function testFFmpeg() {
-  const status = document.createElement('p');
-  status.style.color = 'white';
-  status.style.padding = '12px';
-  status.style.background = '#222';
-  status.textContent = 'Loading video engine...';
-  document.body.appendChild(status);
-
   try {
-     ffmpeg = new FFmpegWASM.FFmpeg();
+    ffmpeg = new FFmpegWASM.FFmpeg();
     const baseURL =
       'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd';
 
@@ -2972,15 +2950,10 @@ async function testFFmpeg() {
       { type: 'application/wasm' })
     );
 
-    await ffmpeg.load({
-  coreURL,
-  wasmURL
-});
-
-    status.textContent = '✅ FFmpeg engine initialized successfully!';
+    await ffmpeg.load({ coreURL, wasmURL });
   } catch (error) {
-    console.error("Full FFmpeg error:", error);
-status.textContent = '❌ Loading failed: ' + String(error);
+    console.error('Video export initialization failed:', error);
+    ffmpeg = null;
   }
 }
 
@@ -2993,7 +2966,7 @@ if (exportButton) exportButton.addEventListener('click', async () => {
 
   if (!button || !message || !download) return;
   if (!ffmpeg || !ffmpeg.loaded) {
-    message.textContent = 'Video engine is not ready yet.';
+    message.textContent = 'Please try again in a moment.';
     return;
   }
 
@@ -3044,7 +3017,7 @@ if (exportButton) exportButton.addEventListener('click', async () => {
 
   } catch (error) {
     console.error('MP4 export error:', error);
-    message.textContent = 'Export failed: ' + error.message;
+    message.textContent = 'Export failed. Please try again.';
   } finally {
     button.disabled = false;
   }
@@ -4554,6 +4527,75 @@ if (accountSaveButton) {
 })();
 
 </script>
+
+<script>
+/* VEAFLOW workspace language layer: UI translations + persistent preference. */
+(function initVeaflowLanguages(){
+  const selector = document.getElementById('languageSelect');
+  if (!selector) return;
+  const translations = {
+    sw: {
+      'WORKSPACE':'ENEO KAZI','AI Dashboard':'Dashibodi ya AI','AI Image Studio':'Studio ya Picha za AI','AI Video Studio':'Studio ya Video za AI','Video Editor':'Kihariri Video','Character Studio':'Studio ya Wahusika','AI Voice Studio':'Studio ya Sauti za AI','My Creations':'Ubunifu Wangu','ACCOUNT':'AKAUNTI','My Account':'Akaunti Yangu','Settings':'Mipangilio','Payments & Plans':'Malipo na Mipango','Help & Support':'Msaada na Usaidizi','Home':'Nyumbani','Image':'Picha','Video':'Video','Voice':'Sauti','Creations':'Ubunifu','Appearance':'Mwonekano','Dark Theme':'Mandhari Meusi','Light Theme':'Mandhari Meupe','Workspace Language':'Lugha ya Eneo la Kazi','Workspace preferences':'Mapendeleo ya Eneo la Kazi','Customize how your VEAFLOW AI workspace looks.':'Badilisha mwonekano wa eneo lako la kazi la VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Dhibiti eneo lako la kazi la VEAFLOW AI.','Verify Your Email':'Thibitisha Barua Pepe Yako','Six-digit verification code':'Nambari ya uthibitisho yenye tarakimu sita','Verify Email':'Thibitisha Barua Pepe','Resend Code':'Tuma Nambari Tena','Settings':'Mipangilio','Please describe your idea first.':'Tafadhali eleza wazo lako kwanza.','Build a prompt first.':'Tengeneza prompt kwanza.','Prompt copied!':'Prompt imenakiliwa!','Generate AI Image':'Tengeneza Picha ya AI','Import Video':'Ingiza Video','Export Video':'Hamisha Video','Save Project':'Hifadhi Mradi','Trim':'Punguza','Split':'Gawanya','Merge':'Unganisha'
+    },
+    fr: {
+      'WORKSPACE':'ESPACE DE TRAVAIL','AI Dashboard':'Tableau de bord IA','AI Image Studio':'Studio d’images IA','AI Video Studio':'Studio vidéo IA','Video Editor':'Éditeur vidéo','Character Studio':'Studio de personnages','AI Voice Studio':'Studio vocal IA','My Creations':'Mes créations','ACCOUNT':'COMPTE','My Account':'Mon compte','Settings':'Paramètres','Payments & Plans':'Paiements et forfaits','Help & Support':'Aide et assistance','Home':'Accueil','Image':'Image','Video':'Vidéo','Voice':'Voix','Creations':'Créations','Appearance':'Apparence','Dark Theme':'Thème sombre','Light Theme':'Thème clair','Workspace Language':'Langue de l’espace de travail','Workspace preferences':'Préférences de l’espace de travail','Customize how your VEAFLOW AI workspace looks.':'Personnalisez l’apparence de votre espace VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Gérez votre espace VEAFLOW AI.','Verify Your Email':'Vérifiez votre adresse e-mail','Six-digit verification code':'Code de vérification à six chiffres','Verify Email':'Vérifier l’e-mail','Resend Code':'Renvoyer le code','Please describe your idea first.':'Veuillez d’abord décrire votre idée.','Build a prompt first.':'Créez d’abord un prompt.','Prompt copied!':'Prompt copié !','Generate AI Image':'Générer une image IA','Import Video':'Importer une vidéo','Export Video':'Exporter la vidéo','Save Project':'Enregistrer le projet','Trim':'Rogner','Split':'Scinder','Merge':'Fusionner'
+    },
+    es: {
+      'WORKSPACE':'ESPACIO DE TRABAJO','AI Dashboard':'Panel de IA','AI Image Studio':'Estudio de imágenes IA','AI Video Studio':'Estudio de vídeo IA','Video Editor':'Editor de vídeo','Character Studio':'Estudio de personajes','AI Voice Studio':'Estudio de voz IA','My Creations':'Mis creaciones','ACCOUNT':'CUENTA','My Account':'Mi cuenta','Settings':'Configuración','Payments & Plans':'Pagos y planes','Help & Support':'Ayuda y soporte','Home':'Inicio','Image':'Imagen','Video':'Vídeo','Voice':'Voz','Creations':'Creaciones','Appearance':'Apariencia','Dark Theme':'Tema oscuro','Light Theme':'Tema claro','Workspace Language':'Idioma del espacio de trabajo','Workspace preferences':'Preferencias del espacio de trabajo','Customize how your VEAFLOW AI workspace looks.':'Personaliza el aspecto de tu espacio de VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Administra tu espacio de VEAFLOW AI.','Verify Your Email':'Verifica tu correo electrónico','Six-digit verification code':'Código de verificación de seis dígitos','Verify Email':'Verificar correo','Resend Code':'Reenviar código','Please describe your idea first.':'Describe tu idea primero.','Build a prompt first.':'Crea un prompt primero.','Prompt copied!':'¡Prompt copiado!','Generate AI Image':'Generar imagen IA','Import Video':'Importar vídeo','Export Video':'Exportar vídeo','Save Project':'Guardar proyecto','Trim':'Recortar','Split':'Dividir','Merge':'Unir'
+    },
+    ar: {
+      'WORKSPACE':'مساحة العمل','AI Dashboard':'لوحة تحكم الذكاء الاصطناعي','AI Image Studio':'استوديو الصور بالذكاء الاصطناعي','AI Video Studio':'استوديو الفيديو بالذكاء الاصطناعي','Video Editor':'محرر الفيديو','Character Studio':'استوديو الشخصيات','AI Voice Studio':'استوديو الصوت بالذكاء الاصطناعي','My Creations':'إبداعاتي','ACCOUNT':'الحساب','My Account':'حسابي','Settings':'الإعدادات','Payments & Plans':'المدفوعات والخطط','Help & Support':'المساعدة والدعم','Home':'الرئيسية','Image':'صورة','Video':'فيديو','Voice':'الصوت','Creations':'الإبداعات','Appearance':'المظهر','Dark Theme':'الوضع الداكن','Light Theme':'الوضع الفاتح','Workspace Language':'لغة مساحة العمل','Workspace preferences':'تفضيلات مساحة العمل','Customize how your VEAFLOW AI workspace looks.':'خصص مظهر مساحة عمل VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'إدارة مساحة عمل VEAFLOW AI.','Verify Your Email':'تحقق من بريدك الإلكتروني','Six-digit verification code':'رمز تحقق مكون من ستة أرقام','Verify Email':'تحقق من البريد الإلكتروني','Resend Code':'إعادة إرسال الرمز','Please describe your idea first.':'يرجى وصف فكرتك أولاً.','Build a prompt first.':'أنشئ مطالبة أولاً.','Prompt copied!':'تم نسخ المطالبة!','Generate AI Image':'إنشاء صورة بالذكاء الاصطناعي','Import Video':'استيراد فيديو','Export Video':'تصدير الفيديو','Save Project':'حفظ المشروع','Trim':'قص','Split':'تقسيم','Merge':'دمج'
+    }
+  };
+  const originals = new WeakMap();
+  const attrOriginals = new WeakMap();
+  const supported = new Set(['en','sw','fr','es','ar']);
+  function translateNode(node, lang){
+    if (!originals.has(node)) originals.set(node,node.nodeValue);
+    const original=originals.get(node); const clean=original.trim();
+    const direct=translations[lang]?.[clean];
+    const prefixed=clean.match(/^(\S+\s+)(.+)$/);
+    const value=direct || (prefixed && translations[lang]?.[prefixed[2]] ? prefixed[1]+translations[lang][prefixed[2]] : null);
+    if (value) node.nodeValue=original.replace(clean,value);
+    else node.nodeValue=original;
+  }
+  function translateTree(root, lang){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+      if(!n.nodeValue.trim() || n.parentElement?.closest('script,style,textarea,input,select,option,code,pre')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    let node; while((node=walker.nextNode())) translateNode(node,lang);
+    root.querySelectorAll?.('[placeholder],[title],[aria-label]').forEach(el=>{
+      if(!attrOriginals.has(el)) attrOriginals.set(el,{placeholder:el.getAttribute('placeholder'),title:el.getAttribute('title'),aria:el.getAttribute('aria-label')});
+      const base=attrOriginals.get(el); for(const [key,prop] of [['placeholder','placeholder'],['title','title'],['aria-label','aria']]){
+        if(base[prop]===null) continue; el.setAttribute(key,translations[lang]?.[base[prop]] || base[prop]);
+      }
+    });
+  }
+  function applyLanguage(lang){
+    if(!supported.has(lang)) lang='en';
+    document.documentElement.lang=lang;
+    document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+    translateTree(document.body,lang);
+    localStorage.setItem('veaflowWorkspaceLanguage',lang);
+    const status=document.getElementById('languageStatus');
+    if(status) status.textContent='';
+  }
+  const saved=localStorage.getItem('veaflowWorkspaceLanguage')||'en';
+  selector.value=supported.has(saved)?saved:'en';
+  applyLanguage(selector.value);
+  selector.addEventListener('change',()=>applyLanguage(selector.value));
+  const observer=new MutationObserver(records=>{
+    const lang=selector.value;
+    for(const record of records) for(const added of record.addedNodes){
+      if(added.nodeType===Node.TEXT_NODE) translateNode(added,lang);
+      else if(added.nodeType===Node.ELEMENT_NODE) translateTree(added,lang);
+    }
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
 </body>
 
 </html>
