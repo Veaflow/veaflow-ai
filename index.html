@@ -1640,7 +1640,7 @@ body.light-theme .top{background:rgba(244,246,252,.96)}
             <div class="film-field"><label for="videoStyle">Visual style</label><select id="videoStyle"><option value="Cinematic realism">Cinematic realism</option><option value="Romantic drama">Romantic drama</option><option value="Action thriller">Action thriller</option><option value="Luxury lifestyle">Luxury lifestyle</option><option value="Documentary">Documentary</option><option value="Animation">Animation</option><option value="Fantasy">Fantasy</option></select></div>
             <div class="film-field"><label for="videoDuration">Clip length</label><select id="videoDuration"><option value="5">5 seconds</option><option value="7">7 seconds</option><option value="10">10 seconds</option><option value="15" selected>15 seconds</option></select></div>
             <div class="film-field"><label for="videoAspectRatio">Frame format</label><select id="videoAspectRatio"><option value="16:9">16:9 — Landscape</option><option value="9:16">9:16 — Vertical</option><option value="1:1">1:1 — Square</option></select></div>
-            <div class="film-field"><label for="videoOutput resolution">Output resolution</label><select id="videoOutput resolution"><option value="480p" selected>480p — Standard</option><option value="720p">720p — HD</option></select></div>
+            <div class="film-field"><label for="videoResolution">Output resolution</label><select id="videoResolution"><option value="480p" selected>480p — Standard</option><option value="720p">720p — HD</option></select></div>
           </div>
           <button class="btn" id="generateAIVideo" type="button">✦ Generate Scene</button>
           <p id="videoGenerationStatus" class="notice" aria-live="polite">Review your scene description before generating. Credit charges may apply.</p>
@@ -2321,6 +2321,7 @@ buttons.forEach(button=>button.addEventListener('click',()=>{
  buttons.forEach(b=>b.classList.toggle('active',b.dataset.page===button.dataset.page));
  document.getElementById('crumb').textContent=pageNames[button.dataset.page];
  if (button.dataset.page === 'video-ai') showVideoHub();
+ if (button.dataset.page === 'creations') veaflowRenderCreations();
  window.scrollTo({top:0,behavior:'smooth'});
 }));
 function toggleQuickMenu(){
@@ -2362,9 +2363,188 @@ function openQuickPage(id){
 
   document.getElementById('crumb').textContent=pageNames[id];
   if (id === 'video-ai') showVideoHub();
+  if (id === 'creations') veaflowRenderCreations();
   document.getElementById('quickMenu').style.display='none';
   window.scrollTo({top:0,behavior:'smooth'});
 }
+// Persistent local library for generated images, videos and voiceovers.
+// Uses IndexedDB so binary media is not stored in localStorage.
+const VEAFLOW_CREATIONS_DB = 'veaflow-creations';
+const VEAFLOW_CREATIONS_STORE = 'items';
+let veaflowCreationObjectUrls = [];
+
+function veaflowOpenCreationsDB() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) {
+      reject(new Error('This browser does not support local media storage.'));
+      return;
+    }
+    const request = indexedDB.open(VEFLOW_CREATIONS_DB, 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains(VEFLOW_CREATIONS_STORE)) {
+        const store = db.createObjectStore(VEFLOW_CREATIONS_STORE, { keyPath: 'id' });
+        store.createIndex('type', 'type', { unique: false });
+        store.createIndex('createdAt', 'createdAt', { unique: false });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Could not open My Creations storage.'));
+    request.onblocked = () => reject(new Error('My Creations storage is busy in another tab. Close other VEAFLOW tabs and try again.'));
+  });
+}
+
+async function veaflowSaveCreation(type, title, blob, metadata = {}) {
+  const allowedTypes = ['image', 'video', 'voice'];
+  if (!allowedTypes.includes(type)) throw new Error('Unsupported creation type.');
+  if (!(blob instanceof Blob) || blob.size === 0) throw new Error('The generated file is empty and cannot be saved.');
+  const db = await veaflowOpenCreationsDB();
+  const item = {
+    id: (window.crypto && typeof window.crypto.randomUUID === 'function') ? window.crypto.randomUUID() : 'vf-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+    type,
+    title: String(title || (type === 'voice' ? 'Voiceover' : type === 'video' ? 'Video' : 'Image')).slice(0, 180),
+    blob,
+    mimeType: blob.type || 'application/octet-stream',
+    size: blob.size,
+    metadata: metadata && typeof metadata === 'object' ? metadata : {},
+    createdAt: new Date().toISOString()
+  };
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(VEFLOW_CREATIONS_STORE, 'readwrite');
+      tx.objectStore(VEFLOW_CREATIONS_STORE).put(item);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error('Could not save this creation.'));
+      tx.onabort = () => reject(tx.error || new Error('Saving this creation was cancelled.'));
+    });
+  } finally {
+    db.close();
+  }
+  await veaflowRenderCreations();
+  return item.id;
+}
+
+async function veaflowGetCreations(type) {
+  const db = await veaflowOpenCreationsDB();
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(VEFLOW_CREATIONS_STORE, 'readonly');
+      const request = tx.objectStore(VEFLOW_CREATIONS_STORE).getAll();
+      request.onsuccess = () => {
+        let items = request.result || [];
+        if (type) items = items.filter(item => item.type === type);
+        items.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+        resolve(items);
+      };
+      request.onerror = () => reject(request.error || new Error('Could not read saved creations.'));
+    });
+  } finally {
+    db.close();
+  }
+}
+
+async function veaflowDeleteCreation(id) {
+  const db = await veaflowOpenCreationsDB();
+  try {
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(VEFLOW_CREATIONS_STORE, 'readwrite');
+      tx.objectStore(VEFLOW_CREATIONS_STORE).delete(id);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error || new Error('Could not delete this creation.'));
+      tx.onabort = () => reject(tx.error || new Error('Deletion was cancelled.'));
+    });
+  } finally {
+    db.close();
+  }
+  await veaflowRenderCreations();
+}
+
+function veaflowCreationCard(item) {
+  const card = document.createElement('article');
+  card.style.cssText = 'border:1px solid var(--line,#49304f);border-radius:12px;padding:12px;margin:10px 0;background:var(--panel,#17101f);min-width:0;';
+  const title = document.createElement('strong');
+  title.textContent = item.title || (item.type === 'voice' ? 'Voiceover' : item.type === 'video' ? 'Video' : 'Image');
+  title.style.cssText = 'display:block;overflow-wrap:anywhere;margin-bottom:7px;';
+  card.appendChild(title);
+  const url = URL.createObjectURL(item.blob);
+  veaflowCreationObjectUrls.push(url);
+  let media;
+  if (item.type === 'image') {
+    media = document.createElement('img');
+    media.alt = item.title || 'Saved VEAFLOW image';
+    media.style.cssText = 'display:block;width:100%;max-height:280px;object-fit:contain;border-radius:8px;background:#09070f;margin:7px 0;';
+    media.src = url;
+  } else if (item.type === 'video') {
+    media = document.createElement('video');
+    media.controls = true;
+    media.preload = 'metadata';
+    media.style.cssText = 'display:block;width:100%;max-height:280px;border-radius:8px;background:#09070f;margin:7px 0;';
+    media.src = url;
+  } else {
+    media = document.createElement('audio');
+    media.controls = true;
+    media.style.cssText = 'display:block;width:100%;margin:9px 0;';
+    media.src = url;
+  }
+  card.appendChild(media);
+  const date = document.createElement('p');
+  date.className = 'sub';
+  date.style.cssText = 'font-size:11px;margin:7px 0;';
+  date.textContent = new Date(item.createdAt).toLocaleString() + ' · ' + (item.size / 1024 / 1024).toFixed(2) + ' MB';
+  card.appendChild(date);
+  const actions = document.createElement('div');
+  actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;';
+  const download = document.createElement('a');
+  download.className = 'btn';
+  download.href = url;
+  const ext = item.type === 'voice' ? 'wav' : item.type === 'video' ? (item.mimeType.includes('webm') ? 'webm' : 'mp4') : (item.mimeType.includes('png') ? 'png' : item.mimeType.includes('webp') ? 'webp' : 'jpg');
+  download.download = 'veaflow-' + item.type + '-' + String(item.id).slice(0, 8) + '.' + ext;
+  download.textContent = '↓ Download';
+  actions.appendChild(download);
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.className = 'btn secondary';
+  remove.textContent = 'Delete';
+  remove.addEventListener('click', async () => {
+    if (!window.confirm('Delete this saved creation from this browser?')) return;
+    remove.disabled = true;
+    try { await veaflowDeleteCreation(item.id); }
+    catch (error) { remove.disabled = false; window.alert(error.message || 'Could not delete this creation.'); }
+  });
+  actions.appendChild(remove);
+  card.appendChild(actions);
+  return card;
+}
+
+async function veaflowRenderCreations() {
+  const targets = {
+    image: document.getElementById('myCreationsImages'),
+    video: document.getElementById('myCreationsVideos'),
+    voice: document.getElementById('myCreationsVoiceovers')
+  };
+  if (!targets.image && !targets.video && !targets.voice) return;
+  veaflowCreationObjectUrls.forEach(url => URL.revokeObjectURL(url));
+  veaflowCreationObjectUrls = [];
+  try {
+    const items = await veaflowGetCreations();
+    for (const [type, target] of Object.entries(targets)) {
+      if (!target) continue;
+      target.replaceChildren();
+      const matching = items.filter(item => item.type === type);
+      if (!matching.length) {
+        target.textContent = type === 'image' ? 'No saved images yet.' : type === 'video' ? 'No saved videos yet.' : 'No saved voiceovers yet.';
+        continue;
+      }
+      matching.forEach(item => target.appendChild(veaflowCreationCard(item)));
+    }
+  } catch (error) {
+    Object.values(targets).forEach(target => {
+      if (target) target.textContent = 'My Creations could not be loaded: ' + (error.message || 'Storage unavailable.');
+    });
+    console.error('VEAFLOW My Creations error:', error);
+  }
+}
+
 const photoFile=document.getElementById('photoFile');
 const photoPreview=document.getElementById('photoPreview');
 const filterIds=['brightness','contrast','saturation','blur'];
@@ -3654,6 +3834,7 @@ function veaflowLoadCreatorCharacters() {
 }
 
 veaflowLoadCreatorCharacters();
+if (document.getElementById('creations')) veaflowRenderCreations();
 </script>
 	<script>
 document.getElementById('creatorCharacter').addEventListener('change', function() {
@@ -3830,7 +4011,7 @@ async function veaflowSubmitVideoJob(input) {
   const findUrl=value=>{if(!value)return"";if(typeof value==="string")return /^https:\/\//.test(value)?value:"";if(Array.isArray(value)){for(const v of value){const found=findUrl(v);if(found)return found;}}else if(typeof value==="object"){for(const k of ["output","url","uri","video_url","videoUrl","result"]){const found=findUrl(value[k]);if(found)return found;}for(const v of Object.values(value)){const found=findUrl(v);if(found)return found;}}return"";};
   for(let i=0;i<120;i++){await new Promise(resolve=>setTimeout(resolve,5000));const task=await read(await fetch(API+"/runway/video-status/"+encodeURIComponent(taskId),{headers:{Authorization:"Bearer "+token}}));const state=String(task.status||task.taskStatus||task.data?.status||"").toUpperCase();if(["FAILED","CANCELLED","ERROR"].includes(state)){const failure=task.error||task.message||"Provider generation failed.";throw new Error(failure+(task.billing?.refunded?" VEAFLOW refunded "+task.billing.creditsCharged+" credits to your wallet.":" Check generation history for billing status."));}if(["SUCCEEDED","COMPLETED"].includes(state)){finalUrl=findUrl(task);if(finalUrl)break;}input.onProgress?.("Generation in progress — check "+(i+1)+"/120");}
   if(!finalUrl)throw new Error("The task has not returned a finished video yet. Check generation history before retrying.");
-  return {taskId,finalUrl,model,credits};
+  return {taskId,finalUrl,model,credits:walletCredits};
 }
 
 document.getElementById("generateAIVideo")?.addEventListener("click",async()=>{
