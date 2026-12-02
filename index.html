@@ -713,6 +713,28 @@ footer{
 @media(max-width:600px){.video-hub-grid,.film-grid{grid-template-columns:1fr}}
 
 
+/* VEAFLOW Film Studio — guided experience levels */
+.film-mode-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 0 20px;padding:12px 14px;border:1px solid rgba(150,59,255,.28);border-radius:14px;background:rgba(7,8,20,.42)}
+.film-mode-label{font-size:12px;font-weight:750;color:#d9c9f5}
+.film-mode-options{display:flex;gap:6px;flex-wrap:wrap}
+.film-mode-button{padding:9px 14px;border:1px solid rgba(190,165,230,.22);border-radius:9px;background:rgba(255,255,255,.045);color:#c9c1d8;font-size:11px;font-weight:750}
+.film-mode-button.active{background:linear-gradient(110deg,#963bff,#f32650);border-color:transparent;color:#fff;box-shadow:0 5px 18px rgba(150,59,255,.24)}
+.film-beginner-panel{display:none;margin:0 0 22px;padding:clamp(18px,3vw,28px);border:1px solid rgba(150,59,255,.34);border-radius:17px;background:linear-gradient(145deg,rgba(35,23,53,.96),rgba(13,12,26,.98))}
+#filmStudioWorkspace[data-film-mode="beginner"] .film-beginner-panel{display:block}
+#filmStudioWorkspace[data-film-mode="beginner"] .film-workflow-steps,
+#filmStudioWorkspace[data-film-mode="beginner"] .film-advanced-section{display:none}
+#filmStudioWorkspace[data-film-mode="creator"] .film-beginner-panel,
+#filmStudioWorkspace[data-film-mode="professional"] .film-beginner-panel{display:none}
+.film-beginner-intro{max-width:760px;margin-bottom:20px}
+.film-beginner-intro h4{font-size:clamp(21px,3vw,29px);margin:8px 0;color:#fff}
+.film-beginner-intro p{max-width:690px;color:#c7bfd4;font-size:13px;line-height:1.7;margin:0}
+.film-beginner-form{max-width:900px}
+.film-beginner-form textarea{min-height:135px}
+.film-help,.film-optional{display:block;color:#a99bb8;font-size:11px;line-height:1.5;margin-top:5px}
+.film-optional{display:inline}
+#filmStudioWorkspace[data-film-mode="professional"] .film-status-pill:after{content:" • ADVANCED CONTROLS"}
+@media(max-width:600px){.film-mode-bar{align-items:flex-start}.film-mode-options{width:100%}.film-mode-button{flex:1;padding:9px 7px}}
+
 /* Video Studio landing view and dedicated Film Studio view */
 .video-subview-hidden{display:none!important}
 
@@ -1227,6 +1249,65 @@ main{min-width:0}
       <span class="film-status-pill">PROJECT WORKSPACE</span>
     </div>
 
+    <div class="film-mode-bar" role="group" aria-label="Film Studio experience level">
+      <span class="film-mode-label">Choose your workspace</span>
+      <div class="film-mode-options">
+        <button type="button" class="film-mode-button active" data-film-mode="beginner" aria-pressed="true">Beginner</button>
+        <button type="button" class="film-mode-button" data-film-mode="creator" aria-pressed="false">Creator</button>
+        <button type="button" class="film-mode-button" data-film-mode="professional" aria-pressed="false">Professional</button>
+      </div>
+    </div>
+
+    <div class="film-beginner-panel" id="filmBeginnerPanel">
+      <div class="film-beginner-intro">
+        <span class="film-eyebrow">YOUR FIRST FILM STARTS HERE</span>
+        <h4>Tell us the film you imagine.</h4>
+        <p>Don't worry about camera settings or technical terms. Describe your idea in your own words and VEAFLOW will prepare a project brief you can refine.</p>
+      </div>
+      <div class="film-beginner-form">
+        <div class="film-field">
+          <label for="filmQuickTitle">What should we call your film? <span class="film-optional">(optional)</span></label>
+          <input id="filmQuickTitle" type="text" placeholder="e.g. The Last Journey">
+        </div>
+        <div class="film-field">
+          <label for="filmQuickIdea">Describe the story you want to create</label>
+          <textarea id="filmQuickIdea" placeholder="For example: A young woman returns to her village and discovers a secret that changes her family forever..."></textarea>
+          <small class="film-help">A few sentences are enough. You can improve the story later.</small>
+        </div>
+        <div class="film-grid">
+          <div class="film-field">
+            <label for="filmQuickGenre">What kind of film is it?</label>
+            <select id="filmQuickGenre">
+              <option>Drama</option><option>Action thriller</option><option>Romance</option><option>Comedy</option><option>Crime / Mystery</option><option>Documentary</option><option>Fantasy</option>
+            </select>
+          </div>
+          <div class="film-field">
+            <label for="filmQuickStyle">How should it look?</label>
+            <select id="filmQuickStyle">
+              <option value="Cinematic realism">Realistic and cinematic</option>
+              <option value="Romantic drama">Romantic and emotional</option>
+              <option value="Action thriller">Dramatic and action-packed</option>
+              <option value="Documentary realism">Natural documentary style</option>
+              <option value="Animation">Animated</option>
+              <option value="Fantasy">Fantasy and imaginative</option>
+            </select>
+          </div>
+          <div class="film-field">
+            <label for="filmQuickFormat">Where will people watch it?</label>
+            <select id="filmQuickFormat">
+              <option value="16:9">YouTube / TV — wide screen</option>
+              <option value="9:16">TikTok / Shorts — vertical</option>
+              <option value="1:1">Square video</option>
+            </select>
+          </div>
+        </div>
+        <div class="film-actions">
+          <button class="btn" type="button" id="filmPrepareProject">Prepare My Film Project →</button>
+        </div>
+        <p class="film-note" id="filmBeginnerStatus" role="status" aria-live="polite">This step only prepares and saves your project brief. It does not generate footage or spend credits.</p>
+      </div>
+    </div>
+
     <div class="film-workflow-steps" aria-label="Film production workflow">
       <div class="film-step"><b>01</b><span>Develop story</span></div>
       <div class="film-step"><b>02</b><span>Plan scenes</span></div>
@@ -1234,7 +1315,7 @@ main{min-width:0}
       <div class="film-step"><b>04</b><span>Edit & export</span></div>
     </div>
 
-    <div class="film-section-block">
+    <div class="film-section-block film-advanced-section">
       <div class="film-section-title"><span class="film-step-number">01</span><div><h4>Project foundation</h4><p>Set the creative direction for your film.</p></div></div>
       <div class="film-grid">
         <div class="film-field"><label for="filmProjectTitle">Film / project title</label><input id="filmProjectTitle" type="text" placeholder="e.g. The Millionaire’s Secret"></div>
@@ -1256,7 +1337,7 @@ main{min-width:0}
       <p class="notice" id="filmStudioStatus" aria-live="polite">Ready. Saving or planning a project does not start AI generation or use provider credits.</p>
     </div>
 
-    <div class="film-section-block">
+    <div class="film-section-block film-advanced-section">
       <div class="film-section-title"><span class="film-step-number">02</span><div><h4>Scene and shot planning</h4><p>Break the film into individual scenes before creating footage.</p></div><button class="btn secondary" type="button" id="addFilmScene">+ Add Scene</button></div>
       <div id="filmScenes" class="film-scenes"></div>
     </div>
@@ -3523,6 +3604,70 @@ window.open(gmailURL, '_blank');
 </script>
 
 <script>
+// VEAFLOW Film Studio — beginner-friendly project setup and mode switcher.
+(function () {
+  const workspace = document.getElementById("filmStudioWorkspace");
+  if (!workspace) return;
+  const modeButtons = [...workspace.querySelectorAll("[data-film-mode]")];
+  const beginnerStatus = document.getElementById("filmBeginnerStatus");
+
+  function setMode(mode, persist = true) {
+    if (!["beginner", "creator", "professional"].includes(mode)) mode = "beginner";
+    workspace.dataset.filmMode = mode;
+    modeButtons.forEach(button => {
+      const active = button.dataset.filmMode === mode;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if (persist) {
+      try { localStorage.setItem("veaflowFilmStudioMode", mode); } catch (_) {}
+    }
+  }
+
+  modeButtons.forEach(button => button.addEventListener("click", () => setMode(button.dataset.filmMode)));
+
+  const prepareButton = document.getElementById("filmPrepareProject");
+  if (prepareButton) prepareButton.addEventListener("click", () => {
+    const idea = document.getElementById("filmQuickIdea").value.trim();
+    if (!idea) {
+      beginnerStatus.textContent = "Please describe your film idea first. A few sentences are enough.";
+      document.getElementById("filmQuickIdea").focus();
+      return;
+    }
+    const title = document.getElementById("filmQuickTitle").value.trim() || "My VEAFLOW Film";
+    const genre = document.getElementById("filmQuickGenre").value;
+    const style = document.getElementById("filmQuickStyle").value;
+    const format = document.getElementById("filmQuickFormat").value;
+    document.getElementById("filmProjectTitle").value = title;
+    document.getElementById("filmGenre").value = genre;
+    document.getElementById("filmStyle").value = style;
+    document.getElementById("filmFormat").value = format;
+    document.getElementById("filmPremise").value = idea;
+    document.getElementById("videoStyle").value = style === "Documentary realism" ? "Documentary" : style;
+    document.getElementById("videoAspectRatio").value = format;
+    try {
+      localStorage.setItem("veaflowFilmStudioProject", JSON.stringify({
+        title, genre, style, format,
+        duration: document.getElementById("filmDuration").value,
+        character: "",
+        premise: idea,
+        characterNotes: "",
+        scenes: []
+      }));
+      beginnerStatus.textContent = "Your film brief is saved in this browser. Next, review your scenes and production settings in Creator Mode. No video has been generated and no credits have been spent.";
+    } catch (error) {
+      beginnerStatus.textContent = "Your brief is ready, but this browser could not save it: " + error.message;
+    }
+    setMode("creator");
+    const firstSection = workspace.querySelector(".film-advanced-section");
+    if (firstSection) firstSection.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  let savedMode = "beginner";
+  try { savedMode = localStorage.getItem("veaflowFilmStudioMode") || "beginner"; } catch (_) {}
+  setMode(savedMode, false);
+})();
+
 // VEAFLOW Film Studio: project planning and scene management.
 (function () {
   const $ = (id) => document.getElementById(id);
