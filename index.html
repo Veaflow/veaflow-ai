@@ -1300,6 +1300,28 @@ body.light-theme .top{background:rgba(244,246,252,.96)}
 @media(max-width:900px){.tutorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.tutorial-grid{gap:8px}.tutorial-thumb{height:88px}.tutorial-copy{padding:9px;min-height:100px}.tutorial-copy strong{font-size:10px}.tutorial-copy small{font-size:8px}.legal-policy p{font-size:9px}}
 
+
+/* VEAFLOW in-app support form */
+.veaflow-support-card .support-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.veaflow-support-card .support-field{min-width:0}
+.veaflow-support-card label{display:block;margin-top:10px}
+.veaflow-support-card input[type="text"],
+.veaflow-support-card input[type="file"]{width:100%;max-width:100%;background:#140D1C;border:1px solid #59345F;border-radius:11px;padding:12px;color:#F4F1F8;margin:8px 0 15px}
+.veaflow-support-card input[readonly]{opacity:.8}
+.veaflow-support-card textarea{min-height:74px}
+.veaflow-support-card #supportMessage{min-height:125px}
+.support-required{color:#ff7189}
+.support-optional{color:var(--muted);font-size:11px;font-weight:400}
+.support-privacy-note,.support-secure-note{font-size:11px;line-height:1.5;color:var(--muted)}
+.support-submit-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.support-confirmation{margin-top:14px;padding:14px;border:1px solid #3b9b78;border-radius:12px;background:rgba(31,130,91,.12);display:grid;gap:7px}
+.support-confirmation[hidden]{display:none}
+.support-confirmation code{font-size:15px;font-weight:800;letter-spacing:1px;color:var(--text)}
+.support-confirmation p{margin:0;font-size:12px;color:var(--muted)}
+body.light-theme .veaflow-support-card input[type="text"],
+body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:#20243A;border-color:#DCE1EF}
+@media(max-width:700px){.veaflow-support-card .support-grid{grid-template-columns:1fr}.support-submit-row .btn{width:100%}}
+
 </style>
 
 </head>
@@ -2325,19 +2347,64 @@ body.light-theme .top{background:rgba(244,246,252,.96)}
     <p class="sub">Not yet. Payment features are still being prepared.</p>
   </div>
 
-  <div class="card" style="margin-top:17px;">
+  <div class="card veaflow-support-card" style="margin-top:17px;">
     <h3>Report a Problem</h3>
-    <p class="sub">If something is not working, describe the problem so our support team can investigate.</p>
+    <p class="sub">Send a report directly to VEAFLOW Support. Your signed-in account will be attached automatically.</p>
 
-    <label for="supportMessage">Describe your problem</label>
-    <textarea id="supportMessage" rows="4"
-      placeholder="Tell us what happened..."></textarea>
+    <div class="support-grid">
+      <div class="support-field">
+        <label for="supportCategory">Problem category</label>
+        <select id="supportCategory" required>
+          <option value="">Choose a category</option>
+          <option value="Account & Sign-in">Account & Sign-in</option>
+          <option value="AI Image Studio">AI Image Studio</option>
+          <option value="AI Video Studio">AI Video Studio</option>
+          <option value="Video Editor">Video Editor</option>
+          <option value="Character Studio">Character Studio</option>
+          <option value="AI Voice Studio">AI Voice Studio</option>
+          <option value="My Creations">My Creations</option>
+          <option value="Payments & Credits">Payments & Credits</option>
+          <option value="Settings & Language">Settings & Language</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="support-field">
+        <label for="supportPage">Where did it happen?</label>
+        <input id="supportPage" type="text" readonly value="Help & Support">
+      </div>
+    </div>
 
-    <button class="btn" id="supportSubmit" type="button">
-      Prepare Support Message
-    </button>
+    <label for="supportMessage">Describe your problem <span class="support-required">*</span></label>
+    <textarea id="supportMessage" rows="4" maxlength="5000" required
+      placeholder="Tell us what happened. Include what you were trying to do and what went wrong..."></textarea>
 
-    <p id="supportStatus" class="sub"></p>
+    <label for="supportExpected">What did you expect to happen? <span class="support-optional">(Optional)</span></label>
+    <textarea id="supportExpected" rows="2" maxlength="2000"
+      placeholder="Describe what you expected VEAFLOW AI to do..."></textarea>
+
+    <label for="supportSteps">Steps to reproduce the problem <span class="support-optional">(Optional)</span></label>
+    <textarea id="supportSteps" rows="3" maxlength="3000"
+      placeholder="1. Open...&#10;2. Select...&#10;3. Click..."></textarea>
+
+    <label for="supportError">Error message <span class="support-optional">(Optional)</span></label>
+    <input id="supportError" type="text" maxlength="1000"
+      placeholder="Paste the exact error message, if one appeared">
+
+    <label for="supportScreenshot">Screenshot <span class="support-optional">(Optional · PNG, JPG or WebP, max 500 KB)</span></label>
+    <input id="supportScreenshot" type="file" accept="image/png,image/jpeg,image/webp">
+    <p class="support-privacy-note">Please hide passwords, verification codes, payment details and other sensitive information before attaching a screenshot.</p>
+
+    <div class="support-submit-row">
+      <button class="btn" id="supportSubmit" type="button">Submit Support Request</button>
+      <span class="support-secure-note">🔒 Sent securely through VEAFLOW AI</span>
+    </div>
+    <p id="supportStatus" class="sub" role="status" aria-live="polite"></p>
+    <div id="supportConfirmation" class="support-confirmation" hidden>
+      <strong>Support request received</strong>
+      <span>Your reference number:</span>
+      <code id="supportReference"></code>
+      <p>Keep this reference number if you need to follow up.</p>
+    </div>
   </div>
 </section>
 
@@ -4058,22 +4125,104 @@ document.getElementById("generateAIVideo")?.addEventListener("click",async()=>{
   catch(e){status.textContent=e.message||"Video generation failed.";}finally{button.disabled=false;}
 });
 
-document.getElementById('supportSubmit')?.addEventListener('click', () => {
-  const message = document.getElementById('supportMessage').value.trim();
+document.getElementById('supportSubmit')?.addEventListener('click', async () => {
+  const $ = id => document.getElementById(id);
+  const button = $('supportSubmit');
+  const status = $('supportStatus');
+  const confirmation = $('supportConfirmation');
+  const screenshot = $('supportScreenshot')?.files?.[0] || null;
+  const category = $('supportCategory').value;
+  const description = $('supportMessage').value.trim();
 
-  if (!message) {
-    document.getElementById('supportStatus').textContent =
-      'Please describe your problem first.';
+  if (!category) {
+    status.textContent = 'Please choose a problem category.';
+    $('supportCategory').focus();
     return;
   }
+  if (description.length < 10) {
+    status.textContent = 'Please describe the problem in at least 10 characters.';
+    $('supportMessage').focus();
+    return;
+  }
+  if (screenshot) {
+    const allowed = ['image/png', 'image/jpeg', 'image/webp'];
+    if (!allowed.includes(screenshot.type)) {
+      status.textContent = 'Please attach a PNG, JPG or WebP screenshot.';
+      return;
+    }
+    if (screenshot.size > 500 * 1024) {
+      status.textContent = 'The screenshot must be 500 KB or smaller.';
+      return;
+    }
+  }
 
-  const subject = encodeURIComponent('VEAFLOW AI Support Request');
-  const body = encodeURIComponent(message);
+  let attachment = null;
+  if (screenshot) {
+    try {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('The screenshot could not be read.'));
+        reader.readAsDataURL(screenshot);
+      });
+      attachment = {
+        name: screenshot.name.slice(0, 160),
+        mime: screenshot.type,
+        data: dataUrl.split(',')[1] || ''
+      };
+    } catch (error) {
+      status.textContent = error.message || 'The screenshot could not be read.';
+      return;
+    }
+  }
 
-  const gmailURL =
-  `https://mail.google.com/mail/?view=cm&fs=1&to=Ovarcon@gmail.com&su=${subject}&body=${body}`;
+  const pageLabel = ( $('crumb')?.textContent || 'Help & Support' ).trim().slice(0, 120);
+  const payload = {
+    category,
+    description,
+    expected: $('supportExpected').value.trim(),
+    steps: $('supportSteps').value.trim(),
+    errorMessage: $('supportError').value.trim(),
+    page: pageLabel,
+    attachment
+  };
 
-window.open(gmailURL, '_blank');
+  button.disabled = true;
+  confirmation.hidden = true;
+  status.textContent = 'Sending your report securely to VEAFLOW Support…';
+
+  try {
+    const token = await window.veaflowGetApiToken();
+    const response = await fetch('https://veaflow-ai-api.ovarcon.workers.dev/support/tickets', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(result.error || result.message || 'Your report could not be submitted. Please try again.');
+    }
+    if (!result.reference) {
+      throw new Error('The server did not return a support reference. Please contact support before submitting again.');
+    }
+
+    $('supportReference').textContent = result.reference;
+    confirmation.hidden = false;
+    status.textContent = 'Your support request has been submitted.';
+    $('supportMessage').value = '';
+    $('supportExpected').value = '';
+    $('supportSteps').value = '';
+    $('supportError').value = '';
+    $('supportScreenshot').value = '';
+    $('supportCategory').value = '';
+  } catch (error) {
+    status.textContent = error.message || 'Unable to submit your support request.';
+  } finally {
+    button.disabled = false;
+  }
 });
 </script>
 
