@@ -1397,25 +1397,53 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 @media(max-width:600px){.app.auth-prompt #account{padding:14px!important}.app.auth-prompt #veaflowAuthCard{max-height:calc(100dvh - 28px);border-radius:18px!important}}
 
 
-/* VEAFLOW mobile editor interaction refinement */
-.ve-trim-grip{position:absolute;top:0;bottom:0;width:13px;z-index:4;background:linear-gradient(90deg,#fff7,#fff0);cursor:ew-resize;touch-action:none}
-.ve-trim-left{left:0;border-right:2px solid #fff9;border-radius:5px 0 0 5px}
-.ve-trim-right{right:0;border-left:2px solid #fff9;border-radius:0 5px 5px 0;transform:scaleX(-1)}
-.ve-timeline-clip{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+
+/* VEAFLOW approved mobile prototype — mobile-only presentation. Desktop rules are untouched. */
 @media(max-width:700px){
-  #videoEditor .ve-timeline-scroll{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-  #videoEditor .ve-timeline-clip{height:42px;top:4px;min-width:66px;padding:0 15px;font-size:10px}
-  #videoEditor .ve-track-row{min-height:54px}
-  #videoEditor .ve-track-lane{min-height:53px}
-  #videoEditor .ve-trim-grip{width:17px}
-  #videoEditor .ve-timeline-actions button{min-height:38px;min-width:38px;font-size:12px}
-  #videoEditor .ve-transport button{min-width:42px;min-height:42px}
+  body{background:radial-gradient(ellipse at 50% -10%,#3b1554 0%,transparent 42%),#09070f}
+  main{padding:8px 13px calc(104px + env(safe-area-inset-bottom));}
+  .top{height:0;min-height:0;overflow:visible;padding:0;margin:0;position:relative;z-index:6}
+  .top>span{display:none}
+  .top>.customer-profile,.top>div{display:none!important}
+  .mobile-home-intro{padding:13px 2px 12px;margin:0 0 7px;border:0;border-radius:0;background:none}
+  .mh-brand-row{display:flex;align-items:center;justify-content:space-between;margin:0 0 22px}
+  .mh-brand{display:flex;align-items:center;gap:9px;font-size:19px;letter-spacing:-.6px;color:#fff}
+  .mh-brand em{font-style:normal;color:#f32676}
+  .mh-logo{width:35px;height:35px;display:grid;place-items:center;border-radius:11px 4px 11px 4px;background:linear-gradient(135deg,#f32650,#963bff);font-weight:950;font-size:25px;color:white;box-shadow:0 4px 20px #963bff66;transform:skew(-7deg)}
+  .mh-profile{width:40px;height:40px;border-radius:50%;border:1px solid #75478e;background:linear-gradient(135deg,#3b1a56,#171020);color:#fff;font-size:20px}
+  .mobile-home-intro .mh-kicker{font-size:10px;letter-spacing:1.4px;color:#bda0d8}
+  .mobile-home-intro h2{font-size:28px;line-height:1.12;max-width:340px;margin:9px 0 0;color:#fff}
+  .mobile-home-intro h2 em,.mobile-home-intro h2 strong{color:#d94cff}
+  .mobile-home-intro p,.mobile-home-intro .mh-actions{display:none}
+  #dashboard .dashboard-hero{display:none!important}
+  #dashboard .dashboard-heading{display:none!important}
+  #dashboard .studio-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;margin:4px 0 12px}
+  #dashboard .studio-card{height:220px!important;min-height:220px!important;border-radius:17px!important;border:1px solid #773c91!important;overflow:hidden}
+  #dashboard .studio-card .studio-photo{height:100%;background-size:cover;background-position:center}
+  #dashboard .studio-card:after{inset:20% 0 0!important;background:linear-gradient(180deg,transparent 0%,rgba(8,5,17,.22) 28%,rgba(8,5,17,.96) 100%)!important}
+  #dashboard .studio-card .studio-content{z-index:2;left:12px;right:9px;bottom:12px}
+  #dashboard .studio-card .studio-content .studio-kicker,#dashboard .studio-card .studio-content small{display:none!important}
+  #dashboard .studio-card .studio-content strong{font-size:17px!important;line-height:1.2}
+  #dashboard .studio-card .studio-open{font-size:10px!important;margin-top:6px}
+  #dashboard .studio-card .studio-icon{left:12px;top:auto;bottom:65px;font-size:24px;z-index:3}
+  #dashboard .studio-card.image-studio{background:radial-gradient(circle at 55% 25%,#a24bff,#20104a 55%,#0d0a19)}
+  #dashboard .studio-card.video-studio{background:radial-gradient(circle at 55% 25%,#075bc4,#151044 58%,#0d0a19)}
+  #dashboard .studio-card.editor-studio,#dashboard .studio-card.voice-studio,#dashboard .studio-card.character-studio,#dashboard .studio-card.creator-studio{display:none!important}
+  .mh-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 19px}
+  .mh-shortcuts button{min-height:82px;border:1px solid #38234d;border-radius:15px;background:linear-gradient(145deg,#1b1128,#100c19);color:#f6f0fb;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+  .mh-shortcuts button span{font-size:25px;color:#d64cff;text-shadow:0 0 15px #963bff66}
+  .mh-credits{display:flex;align-items:center;gap:11px;padding:13px 12px;margin:0 0 20px;border:1px solid #5b286d;border-radius:16px;background:linear-gradient(105deg,#28103d,#140d20 72%);box-shadow:0 8px 25px #05030b66}
+  .mh-gem{font-size:27px;color:#d44bff;text-shadow:0 0 14px #963bff}
+  .mh-credits>span:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+  .mh-credits strong{font-size:13px}.mh-credits small{font-size:10px;color:#bcaec9}
+  .mh-credits button{border:0;border-radius:22px;padding:10px 13px;background:linear-gradient(100deg,#f32650,#963bff);color:white;font-size:11px;font-weight:800;white-space:nowrap}
+  #dashboard .tutorial-section,#dashboard .legal-section,#dashboard .dashboard-lower{display:none!important}
+  #create .mobile-create-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mobile{z-index:1000;background:rgba(10,6,17,.96);border-top:1px solid #39234c;backdrop-filter:blur(22px)}
+  .mobile button{min-height:54px}
 }
+@media(max-width:380px){#dashboard .studio-card{height:195px!important;min-height:195px!important}.mobile-home-intro h2{font-size:25px}}
 
-
-/* VEAFLOW editor finishing pass */
-.ve-trim-grip{position:absolute;top:0;bottom:0;width:10px;background:#ffffff33;z-index:3;cursor:ew-resize}.ve-trim-left{left:0;border-radius:6px 0 0 6px}.ve-trim-right{right:0;border-radius:0 6px 6px 0}.ve-field select,.ve-field input,.ve-field textarea{max-width:100%}.ve-editor-toolbar{overflow-x:auto;scrollbar-width:thin}.ve-tool,.ve-quiet-btn,.ve-export-btn,.ve-timeline-actions button{min-height:38px}
-@media(max-width:700px){#videoEditor .ve-editor-toolbar{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding:8px;gap:6px}#videoEditor .ve-editor-toolbar .ve-toolbar-spacer{display:none}#videoEditor .ve-aspect-label{flex:0 0 auto;font-size:9px}#videoEditor .ve-aspect-label select{min-height:36px}#videoEditor .ve-editor-topbar{position:relative}#videoEditor .ve-top-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;margin:8px 0 0}#videoEditor .ve-top-actions button{min-height:44px}#videoEditor .ve-preview-panel{padding:10px}#videoEditor .ve-monitor-wrap{min-height:210px}#videoEditor .ve-inspector{gap:9px}#videoEditor .ve-field input,#videoEditor .ve-field select,#videoEditor .ve-field textarea{min-height:40px;font-size:14px}#videoEditor .ve-timeline-panel{position:relative}#videoEditor .ve-timeline-heading{align-items:flex-start;flex-wrap:wrap}#videoEditor .ve-timeline-actions{flex-wrap:wrap}#videoEditor .ve-timeline-footer{line-height:1.5}}
 </style>
 
 </head>
@@ -1470,7 +1498,8 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 
 <section class="section active" id="dashboard">
   <div class="mobile-home-intro">
-    <span class="mh-kicker">✦ VEAFLOW AI CREATOR STUDIO</span>
+    <div class="mh-brand-row"><div class="mh-brand"><span class="mh-logo">V</span><strong>VEAFLOW <em>AI</em></strong></div><button class="mh-profile" type="button" onclick="openQuickPage('account')" aria-label="Open account">♙</button></div>
+    <span class="mh-kicker">✦ YOUR CREATIVE WORKSPACE</span>
     <h2>What would you like to create?</h2>
     <p>Your creative workspace for images, videos, voice and stories.</p>
     <div class="mh-actions"><button type="button" onclick="openQuickPage('create')">＋ Start creating</button><button type="button" class="secondary" onclick="openQuickPage('creations')">My creations</button></div>
@@ -1528,7 +1557,12 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
       <span class="studio-content"><span class="studio-kicker">CREATIVE TOOLS</span><strong>AI Creator</strong><small>Shape ideas into detailed creative prompts.</small><span class="studio-open">Open Studio →</span></span>
     </button>
   </div>
-
+  <div class="mh-shortcuts" aria-label="Quick tools">
+    <button type="button" onclick="openQuickPage('voice')"><span>♫</span>Voice</button>
+    <button type="button" onclick="openQuickPage('editor')"><span>✂</span>Editor</button>
+    <button type="button" onclick="openQuickPage('character')"><span>♙</span>Characters</button>
+  </div>
+  <div class="mh-credits"><span class="mh-gem">◆</span><span><strong>Your Credits</strong><small>Check your available balance</small></span><button type="button" onclick="openQuickPage('plans')">＋ Add Credits</button></div>
 
   <section class="tutorial-section" id="veaflowTutorials" aria-labelledby="tutorialTitle">
     <div class="tutorial-heading">
@@ -1888,9 +1922,8 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
         <select id="veAspect"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select>
       </label>
       <label class="ve-aspect-label">Preview
-        <select id="vePreviewQuality"><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option></select>
+        <select id="vePreviewQuality"><option value="720">720p</option><option value="1080">1080p</option></select>
       </label>
-      <label class="ve-aspect-label">Frame rate <select id="veFrameRate"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></label>
     </div>
 
     <div class="ve-editor-main">
@@ -3763,7 +3796,7 @@ document.getElementById("stopVoice").addEventListener("click", () => {
     if(track==='other')return;
     snapshot();const d=a.duration||5;
     const end=state.clips.filter(c=>c.track===track).reduce((m,c)=>Math.max(m,c.start+durationOf(c)),0);
-    const c={id:uid(),assetId:id,name:a.file.name,track,start:end,in:0,out:d,duration:d,speed:1,volume:1,fit:'contain',filter:'none',transitionIn:'none',transitionDuration:.5,order:Date.now()+Math.random()};
+    const c={id:uid(),assetId:id,name:a.file.name,track,start:end,in:0,out:d,duration:d,speed:1,volume:1,fit:'contain',filter:'none',order:Date.now()+Math.random()};
     state.clips.push(c);state.selected=c.id;renderTimeline();renderInspector();previewClip(c);updateClock();say(`Added ${a.file.name} to the ${track} track.`);
   }
   function addText(){
@@ -3778,33 +3811,14 @@ document.getElementById("stopVoice").addEventListener("click", () => {
       clips.forEach(c=>{
         const el=document.createElement('button');el.type='button';el.className='ve-timeline-clip '+track+(state.selected===c.id?' selected':'');
         el.style.left=(c.start*36*state.zoom)+'px';el.style.width=Math.max(62,durationOf(c)*36*state.zoom)+'px';el.textContent=(track==='text'?'T  ':'')+c.name;el.title=`${c.name} · ${fmt(durationOf(c))}`;
-        const leftGrip=document.createElement('span');leftGrip.className='ve-trim-grip ve-trim-left';leftGrip.setAttribute('aria-label','Trim clip start');
-        const rightGrip=document.createElement('span');rightGrip.className='ve-trim-grip ve-trim-right';rightGrip.setAttribute('aria-label','Trim clip end');
-        el.append(leftGrip,rightGrip);
         el.addEventListener('click',()=>{state.selected=c.id;state.playhead=c.start;renderTimeline();renderInspector();if(c.assetId)previewClip(c);updateClock();});
-        el.addEventListener('dragstart',e=>{if(e.target.closest('.ve-trim-grip')){e.preventDefault();return;}e.dataTransfer.setData('text/veaflow-clip',c.id);});
-        el.addEventListener('pointerdown',e=>{
-          if(e.button!==undefined&&e.button!==0)return;
-          e.preventDefault();e.stopPropagation();state.selected=c.id;snapshot();
-          const mode=e.target.closest('.ve-trim-left')?'trim-left':e.target.closest('.ve-trim-right')?'trim-right':'move';
-          const startX=e.clientX,original={start:c.start,in:c.in,out:c.out};const pxPerSec=36*state.zoom;
-          el.setPointerCapture?.(e.pointerId);
-          const move=ev=>{
-            const delta=(ev.clientX-startX)/pxPerSec;
-            if(mode==='move')c.start=Math.max(0,original.start+delta);
-            else if(mode==='trim-left'){const shift=Math.max(-original.start,Math.min(original.out-original.in-.1,delta));c.start=original.start+shift;c.in=original.in+shift;}
-            else c.out=Math.max(c.in+.1,original.out+delta);
-            el.style.left=(c.start*pxPerSec)+'px';el.style.width=Math.max(62,durationOf(c)*pxPerSec)+'px';updateClock();
-          };
-          const finish=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',finish);window.removeEventListener('pointercancel',finish);renderTimeline();renderInspector();say(mode==='move'?'Clip position updated.':'Clip trimmed.');};
-          window.addEventListener('pointermove',move);window.addEventListener('pointerup',finish,{once:true});window.addEventListener('pointercancel',finish,{once:true});
-        });
+        el.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/veaflow-clip',c.id);});
         lane.appendChild(el);
       });
       lane.ondragover=e=>e.preventDefault();
       lane.ondrop=e=>{e.preventDefault();const rect=lane.getBoundingClientRect();const dropAt=Math.max(0,(e.clientX-rect.left)/(36*state.zoom));const clipId=e.dataTransfer.getData('text/veaflow-clip');const assetId=e.dataTransfer.getData('text/veaflow-asset');if(clipId){const c=state.clips.find(x=>x.id===clipId);if(c){snapshot();c.track=track;c.start=dropAt;renderTimeline();renderInspector();}}else if(assetId){addAsset(assetId,track);const c=state.clips[state.clips.length-1];if(c)c.start=dropAt;renderTimeline();}};
     });
-    updateClock();scheduleAutosave();
+    updateClock();
   }
   function previewClip(c){
     if(!c.assetId){monitor.innerHTML=`<div class="ve-title-preview">${esc(c.text||'Title')}</div>`;$('vePreviewLabel').textContent=c.name;return;}
@@ -3827,9 +3841,7 @@ document.getElementById("stopVoice").addEventListener("click", () => {
       ${field('Source out (sec)','vePropOut',c.out,'number',`min="0.1" step="0.1"`)}
       ${field('Playback speed','vePropSpeed',c.speed||1,'number','min="0.25" max="4" step="0.05')}`;
     if(c.track==='video'||c.track==='image')html+=`<label class="ve-field">Fit mode<select id="vePropFit"><option value="contain" ${c.fit==='contain'?'selected':''}>Fit</option><option value="cover" ${c.fit==='cover'?'selected':''}>Fill / crop</option></select></label>
-      <label class="ve-field">Visual filter<select id="vePropFilter"><option value="none">Original</option><option value="grayscale">Black & white</option><option value="sepia">Sepia</option><option value="contrast">High contrast</option><option value="warm">Warm cinematic</option><option value="cool">Cool cinematic</option><option value="vintage">Vintage</option></select></label>
-      <label class="ve-field">Transition in<select id="vePropTransition"><option value="none">None</option><option value="fade">Fade in</option></select></label>
-      <label class="ve-field">Transition duration<select id="vePropTransitionDuration"><option value="0.25">0.25 sec</option><option value="0.5">0.5 sec</option><option value="1">1 sec</option><option value="1.5">1.5 sec</option></select></label>`;
+      <label class="ve-field">Visual filter<select id="vePropFilter"><option value="none">Original</option><option value="grayscale">Black & white</option><option value="sepia">Sepia</option><option value="contrast">High contrast</option></select></label>`;
     if(c.track==='audio'||c.track==='voice'||c.track==='video')html+=`<label class="ve-field">Volume <output id="veVolumeValue">${Math.round((c.volume??1)*100)}%</output><input id="vePropVolume" type="range" min="0" max="2" step="0.05" value="${c.volume??1}"></label>`;
     if(c.track==='text')html+=`<label class="ve-field">Title text<textarea id="vePropText" rows="3">${esc(c.text)}</textarea></label>${field('Font size','vePropFont',c.fontSize||54,'number','min="12" max="160"') }<label class="ve-field">Text colour<input id="vePropColor" type="color" value="${esc(c.color||'#ffffff')}"></label>`;
     html+=`<button class="ve-apply-btn" id="veApplyProps">Apply changes</button>`;
@@ -3837,7 +3849,7 @@ document.getElementById("stopVoice").addEventListener("click", () => {
     $('veApplyProps').onclick=()=>{
       snapshot();const num=(id,old)=>$(id)?Number($(id).value):old;
       c.start=Math.max(0,num('vePropStart',c.start));c.in=Math.max(0,num('vePropIn',c.in));c.out=Math.max(c.in+.1,num('vePropOut',c.out));c.speed=Math.max(.25,Math.min(4,num('vePropSpeed',c.speed||1)));
-      if($('vePropFit'))c.fit=$('vePropFit').value;if($('vePropFilter'))c.filter=$('vePropFilter').value;if($('vePropTransition'))c.transitionIn=$('vePropTransition').value;if($('vePropTransitionDuration'))c.transitionDuration=Number($('vePropTransitionDuration').value);
+      if($('vePropFit'))c.fit=$('vePropFit').value;if($('vePropFilter'))c.filter=$('vePropFilter').value;
       if($('vePropVolume'))c.volume=Number($('vePropVolume').value);
       if($('vePropText'))c.text=$('vePropText').value;if($('vePropFont'))c.fontSize=Math.max(12,Number($('vePropFont').value));if($('vePropColor'))c.color=$('vePropColor').value;
       c.name=c.track==='text'?(c.text.slice(0,24)||'Title'):c.name;
@@ -3853,7 +3865,7 @@ document.getElementById("stopVoice").addEventListener("click", () => {
       state.assets.push(a);
       if(type==='video'||type==='audio'){const probe=document.createElement(type);probe.preload='metadata';probe.src=url;probe.onloadedmetadata=()=>{a.duration=Number.isFinite(probe.duration)?probe.duration:0;renderAssets();};}
     });
-    renderAssets();scheduleAutosave();say(`${input.files.length} media file(s) imported. Select an asset to preview or add it to the timeline.`);input.value='';
+    renderAssets();say(`${input.files.length} media file(s) imported. Select an asset to preview or add it to the timeline.`);input.value='';
   });
   document.querySelectorAll('[data-ve-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-ve-filter]').forEach(x=>x.classList.toggle('active',x===b));state.filter=b.dataset.veFilter;renderAssets();}));
   $('veAddText').onclick=addText;
@@ -3873,17 +3885,13 @@ document.getElementById("stopVoice").addEventListener("click", () => {
   $('vePlay').onclick=()=>{if(state.playing){state.playing=false;cancelAnimationFrame(state.raf);const current=monitor.querySelector('video,audio');if(current)current.pause();$('vePlay').textContent='▶';return;}if(!visualClips().length){say('Add video or photo clips to the timeline to play the edit.');return;}state.playing=true;$('vePlay').textContent='Ⅱ';let lastClip='';let lastTick=performance.now();const tick=()=>{if(!state.playing)return;const now=performance.now();state.playhead+=(now-lastTick)/1000;lastTick=now;const active=visualClips().find(x=>state.playhead>=x.start&&state.playhead<x.start+durationOf(x));if(active&&active.id!==lastClip){lastClip=active.id;previewClip(active);const media=monitor.querySelector('video');if(media){media.currentTime=Math.min(active.out,active.in+state.playhead-active.start);media.play().catch(()=>{});}}if(!active){const media=monitor.querySelector('video,audio');if(media)media.pause();}else if(active.track==='video'){const media=monitor.querySelector('video');if(media&&media.paused)media.play().catch(()=>{});}if(state.playhead>=totalDuration()){state.playing=false;$('vePlay').textContent='▶';}updateClock();if(state.playing)state.raf=requestAnimationFrame(tick);};cancelAnimationFrame(state.raf);state.raf=requestAnimationFrame(tick);};
   $('vePlay').addEventListener('contextmenu',e=>e.preventDefault());
   $('veAspect').onchange=()=>{monitor.dataset.aspect=$('veAspect').value;};
-  $('veProjectName').addEventListener('input',scheduleAutosave);
-  document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select,[contenteditable=true]'))return;const mod=e.ctrlKey||e.metaKey;if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();$('veUndo').click();}else if(mod&&e.key.toLowerCase()==='y'){e.preventDefault();$('veRedo').click();}else if(e.code==='Space'&&document.activeElement?.closest('#videoEditor')){e.preventDefault();$('vePlay').click();}else if(e.key==='Delete'&&document.activeElement?.closest('#videoEditor'))$('veDelete').click();});
   function openEditorDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('veaflow-editor-projects',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('projects'))req.result.createObjectStore('projects',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
   async function persistProject(){
     const db=await openEditorDB();const data={id:'current',name:$('veProjectName').value,clips:state.clips,assets:state.assets.map(a=>({id:a.id,type:a.type,file:a.file,duration:a.duration}))};
     await new Promise((resolve,reject)=>{const tx=db.transaction('projects','readwrite');tx.objectStore('projects').put(data);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
     db.close();$('veProjectState').textContent='Saved in this browser';say('Project and imported media saved locally on this device.');
   }
-  let autosaveTimer=0;function scheduleAutosave(){clearTimeout(autosaveTimer);$('veProjectState').textContent='Changes not saved';autosaveTimer=setTimeout(()=>persistProject().catch(e=>say('Autosave unavailable: '+(e.message||e))),1200);}
-  $('veSaveProject').onclick=async()=>{try{clearTimeout(autosaveTimer);await persistProject();}catch(e){say('Could not save this project in browser storage: '+(e.message||e));}};
-  window.addEventListener('beforeunload',()=>{if(state.clips.length)try{localStorage.setItem('veaflow-editor-recovery',JSON.stringify({name:$('veProjectName').value,clips:state.clips}));}catch(e){}});
+  $('veSaveProject').onclick=async()=>{try{await persistProject();}catch(e){say('Could not save this project in browser storage: '+(e.message||e));}};
   async function restoreProject(){
     try{const db=await openEditorDB();const data=await new Promise((resolve,reject)=>{const tx=db.transaction('projects','readonly');const req=tx.objectStore('projects').get('current');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});db.close();if(!data)return;
       $('veProjectName').value=data.name||'Untitled project';state.clips=data.clips||[];
@@ -3891,14 +3899,14 @@ document.getElementById("stopVoice").addEventListener("click", () => {
       renderAssets();renderTimeline();renderInspector();$('veProjectState').textContent='Project restored';say('Your last saved project and its media have been restored.');
     }catch(e){say('A saved project could not be restored: '+(e.message||e));}
   }
-  function canvasFilter(name){return ({grayscale:'grayscale(1)',sepia:'sepia(1)',contrast:'contrast(1.35) saturate(1.1)',warm:'saturate(1.25) sepia(.18) contrast(1.05)',cool:'saturate(1.1) hue-rotate(12deg) contrast(1.08)',vintage:'sepia(.35) contrast(1.12) saturate(.8)'})[name]||'none';}
+  function canvasFilter(name){return name==='grayscale'?'grayscale(1)':name==='sepia'?'sepia(1)':name==='contrast'?'contrast(1.35) saturate(1.1)':'none';}
   $('veExport').onclick=async()=>{
     const visuals=visualClips();if(!visuals.length){say('Add at least one video or photo clip before exporting.');return;}
     if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){say('This browser does not support local video export. Try the latest Chrome or Edge.');return;}
     const btn=$('veExport');btn.disabled=true;btn.textContent='Preparing…';state.playing=false;
     const ratio=$('veAspect').value;const quality=Number($('vePreviewQuality').value);const dims=ratio==='9:16'?[Math.round(quality*9/16),quality]:ratio==='1:1'?[quality,quality]:[Math.round(quality*16/9),quality];
     const canvas=document.createElement('canvas');canvas.width=dims[0];canvas.height=dims[1];const ctx=canvas.getContext('2d');
-    const fps=Number($('veFrameRate')?.value||30);const stream=canvas.captureStream(fps);let audioCtx=null,recorder=null,chunks=[];
+    const stream=canvas.captureStream(30);let audioCtx=null,recorder=null,chunks=[];
     try{
       const audioClips=state.clips.filter(c=>c.track==='audio'||c.track==='voice');
       if(audioClips.length&&window.AudioContext){audioCtx=new AudioContext();await audioCtx.resume();const dest=audioCtx.createMediaStreamDestination();audioClips.forEach(c=>{const a=assetFor(c.assetId);if(!a)return;const el=new Audio(a.url);el.crossOrigin='anonymous';el.volume=Math.min(1,c.volume??1);const src=audioCtx.createMediaElementSource(el);src.connect(dest);el.play().catch(()=>{});});dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));}
@@ -3925,10 +3933,10 @@ document.getElementById("stopVoice").addEventListener("click", () => {
       const tail=500;await new Promise(r=>setTimeout(r,tail));recorder.stop();await stopped;
       const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});const url=URL.createObjectURL(blob);state.objectUrls.add(url);
       const link=document.createElement('a');link.href=url;link.download=($('veProjectName').value.trim().replace(/[^a-z0-9-_]+/gi,'-')||'veaflow-video')+'.webm';link.click();
-      say(`Export complete · ${(blob.size/1024/1024).toFixed(1)} MB · ${quality}p · ${fps} fps. Download started as WebM. MP4 export requires a server-side encoder.`);
+      say(`Export complete (${(blob.size/1024/1024).toFixed(1)} MB). Download started. Browser export currently produces WebM.`);
       function drawFrame(source,c){
         ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
-        ctx.save();ctx.filter=canvasFilter(c.filter);const clipElapsed=Math.max(0,(state.playhead||c.start)-c.start);const fadeDur=Math.max(.05,Number(c.transitionDuration)||.5);ctx.globalAlpha=c.transitionIn==='fade'?Math.min(1,clipElapsed/fadeDur):1;const sw=source.videoWidth||source.naturalWidth||source.width,sh=source.videoHeight||source.naturalHeight||source.height;
+        ctx.save();ctx.filter=canvasFilter(c.filter);const sw=source.videoWidth||source.naturalWidth||source.width,sh=source.videoHeight||source.naturalHeight||source.height;
         const scale=c.fit==='cover'?Math.max(canvas.width/sw,canvas.height/sh):Math.min(canvas.width/sw,canvas.height/sh);
         const w=sw*scale,h=sh*scale;ctx.drawImage(source,(canvas.width-w)/2,(canvas.height-h)/2,w,h);ctx.restore();
         const title=state.clips.find(t=>t.track==='text'&&state.playhead>=t.start&&state.playhead<t.start+durationOf(t));
