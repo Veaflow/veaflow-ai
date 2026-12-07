@@ -1322,11 +1322,31 @@ body.light-theme .veaflow-support-card input[type="text"],
 body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:#20243A;border-color:#DCE1EF}
 @media(max-width:700px){.veaflow-support-card .support-grid{grid-template-columns:1fr}.support-submit-row .btn{width:100%}}
 
+
+/* VEAFLOW shared authentication prompt: browse first, authenticate at protected actions. */
+.app.auth-prompt #account{
+  display:flex!important;position:fixed!important;inset:0!important;z-index:100000!important;
+  align-items:center!important;justify-content:center!important;overflow:auto!important;
+  width:100%!important;max-width:none!important;margin:0!important;padding:24px!important;
+  background:rgba(5,4,12,.88)!important;backdrop-filter:blur(14px)!important;
+}
+.app.auth-prompt #account> :not(#veaflowAuthCard){display:none!important}
+.app.auth-prompt #veaflowAuthCard{
+  display:block!important;width:min(100%,480px)!important;max-height:calc(100vh - 48px);overflow:auto;
+  margin:auto!important;padding:clamp(22px,5vw,36px)!important;
+  border:1px solid rgba(150,59,255,.5)!important;border-radius:22px!important;
+  background:linear-gradient(150deg,#21152e,#0d0a17)!important;
+  box-shadow:0 25px 90px rgba(0,0,0,.6)!important;
+}
+#authPromptClose{display:none}
+.app.auth-prompt #authPromptClose{display:inline-flex!important}
+@media(max-width:600px){.app.auth-prompt #account{padding:14px!important}.app.auth-prompt #veaflowAuthCard{max-height:calc(100dvh - 28px);border-radius:18px!important}}
+
 </style>
 
 </head>
 <body>
-<div class="app auth-required">
+<div class="app">
 <aside>
 <div class="logo">✦ veaflow <span>AI</span></div>
 <p class="tag">The future flows through us.</p>
@@ -2138,6 +2158,7 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 <div class="card" id="veaflowAuthCard">
   <h3 id="authCardTitle">Welcome to VEAFLOW AI</h3>
   <p class="sub" id="authCardIntro">Sign in or create an account to enter your creative workspace.</p>
+  <button class="btn secondary" id="authPromptClose" type="button" style="width:100%;margin:0 0 12px;">Continue browsing</button>
 
   <div id="authRegisterFields">
     <label for="authName">Display name</label>
@@ -4527,11 +4548,41 @@ if (accountSaveButton) {
     if (typeof openQuickPage === "function") openQuickPage("verifyEmail");
   }
 
+  let authWaiter = null;
+  function openAuthPrompt() {
+    const appShell = document.querySelector(".app");
+    if (appShell) appShell.classList.add("auth-prompt");
+    registerFields.style.display = "block";
+    registerButton.style.display = "inline-block";
+    loginButton.style.display = "inline-block";
+    logoutButton.style.display = "none";
+    resendVerificationButton.style.display = "inline-block";
+    const authTitle = $("authCardTitle");
+    const authIntro = $("authCardIntro");
+    if (authTitle) authTitle.textContent = "Sign in to continue";
+    if (authIntro) authIntro.textContent = "Your work is being kept. Sign in or create an account to continue this action.";
+    if (emailInput.value) passwordInput.focus(); else emailInput.focus();
+  }
+  function waitForSignIn() {
+    if (authWaiter) return authWaiter.promise;
+    let resolve, reject;
+    const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+    authWaiter = { promise, resolve, reject };
+    openAuthPrompt();
+    return promise;
+  }
   window.veaflowGetApiToken = async function () {
-    const response = await fetch(AUTH + "/auth/api-token", { method: "POST", credentials: "include" });
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.token) throw new Error(data.error || "Please sign in to your VEAFLOW AI account.");
-    return data.token;
+    async function fetchToken() {
+      const response = await fetch(AUTH + "/auth/api-token", { method: "POST", credentials: "include" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.token) throw new Error(data.error || "Please sign in to your VEAFLOW AI account.");
+      return data.token;
+    }
+    try { return await fetchToken(); }
+    catch (_) {
+      await waitForSignIn();
+      return await fetchToken();
+    }
   };
 
   async function authRequest(path, options = {}) {
@@ -4547,7 +4598,7 @@ if (accountSaveButton) {
 
   function showSignedIn(user) {
     const appShell = document.querySelector(".app");
-    if (appShell) appShell.classList.remove("auth-required", "auth-verification");
+    if (appShell) appShell.classList.remove("auth-required", "auth-verification", "auth-prompt");
     registerButton.style.display = "none";
     loginButton.style.display = "none";
     logoutButton.style.display = "inline-block";
@@ -4560,12 +4611,12 @@ if (accountSaveButton) {
     userInfo.textContent = "Signed in as " + (user.email || "");
     showStatus("Account session active.");
     if (verificationSection) verificationSection.style.display = "none";
-    if (typeof openQuickPage === "function") openQuickPage("dashboard");
+    if (authWaiter) { const waiter = authWaiter; authWaiter = null; waiter.resolve(true); }
   }
 
   function showSignedOut() {
     const appShell = document.querySelector(".app");
-    if (appShell) appShell.classList.add("auth-required");
+    if (appShell) appShell.classList.remove("auth-required", "auth-prompt");
     if (appShell) appShell.classList.remove("auth-verification");
     registerButton.style.display = "inline-block";
     loginButton.style.display = "inline-block";
@@ -4579,7 +4630,6 @@ if (accountSaveButton) {
     userInfo.textContent = "";
     const dashboardName = $("dashboardCustomerName");
     if (dashboardName) dashboardName.textContent = "Welcome to VEAFLOW AI";
-    if (typeof openQuickPage === "function") openQuickPage("account");
   }
 
   async function resendCode(email) {
@@ -4670,7 +4720,7 @@ if (accountSaveButton) {
       showStatus("Email verified successfully. Please sign in to continue.");
       if (verificationSection) verificationSection.style.display = "none";
       const appShell = document.querySelector(".app");
-      if (appShell) appShell.classList.remove("auth-verification");
+      if (appShell) appShell.classList.remove("auth-required", "auth-verification", "auth-prompt");
       if (typeof openQuickPage === "function") openQuickPage("account");
       emailInput.value = email;
       passwordInput.focus();
@@ -4679,6 +4729,13 @@ if (accountSaveButton) {
     } finally {
       verifyEmailButton.disabled = false;
     }
+  });
+
+  const promptCloseButton = $("authPromptClose");
+  if (promptCloseButton) promptCloseButton.addEventListener("click", () => {
+    const appShell = document.querySelector(".app");
+    if (appShell) appShell.classList.remove("auth-prompt");
+    if (authWaiter) { const waiter = authWaiter; authWaiter = null; waiter.reject(new Error("Sign-in was cancelled. Your action was not submitted.")); }
   });
 
   logoutButton.addEventListener("click", async () => {
@@ -4693,6 +4750,43 @@ if (accountSaveButton) {
       logoutButton.disabled = false;
     }
   });
+
+  // Local-only editing actions do not call the server, so gate their first
+  // meaningful interaction here as well. File selection is retained and its
+  // original change handler is replayed after authentication.
+  const guardedFileInputs = new Set(["photoFile", "editorMediaInput", "videoFile"]);
+  document.addEventListener("change", async (event) => {
+    const target = event.target;
+    if (!target || !guardedFileInputs.has(target.id) || target.dataset.veaflowAuthReplay === "1") return;
+    if (!target.files || !target.files.length) return;
+    event.stopImmediatePropagation();
+    event.preventDefault();
+    try {
+      await window.veaflowGetApiToken();
+      target.dataset.veaflowAuthReplay = "1";
+      target.dispatchEvent(new Event("change", { bubbles: true }));
+      delete target.dataset.veaflowAuthReplay;
+    } catch (error) {
+      const message = $("authStatus");
+      if (message) message.textContent = error.message;
+    }
+  }, true);
+
+  document.addEventListener("click", async (event) => {
+    const target = event.target && event.target.closest ? event.target.closest("#generateVoice, #saveCharacter, #saveAccount") : null;
+    if (!target || target.dataset.veaflowAuthReplay === "1") return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    try {
+      await window.veaflowGetApiToken();
+      target.dataset.veaflowAuthReplay = "1";
+      target.click();
+      delete target.dataset.veaflowAuthReplay;
+    } catch (error) {
+      const message = $("authStatus");
+      if (message) message.textContent = error.message;
+    }
+  }, true);
 
   async function checkSession() {
     try {
