@@ -331,6 +331,60 @@ footer{
   .stat{padding:11px}
   .stat strong{font-size:19px}
 }
+
+/* VEAFLOW MOBILE CREATOR EXPERIENCE */
+.mobile-home-intro{display:none}
+.mobile-create-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.mobile-create-card{min-height:126px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:16px;border:1px solid #49304F;border-radius:17px;background:linear-gradient(145deg,#21152f,#100d19);color:#F4F1F8;cursor:pointer}
+.mobile-create-card .mc-icon{font-size:25px;color:#d8a8ff}
+.mobile-create-card strong{font-size:14px}
+.mobile-create-card small{font-size:11px;line-height:1.45;color:#bdb3c8}
+.mobile-create-card.primary{background:linear-gradient(135deg,#9b174f,#5820a0);border-color:#b34bcb}
+.mobile-create-heading{margin:8px 0 4px}
+.mobile-create-heading h2{font-size:22px}
+.mobile-create-heading p{color:#bdb3c8;font-size:12px;margin:4px 0}
+@media(max-width:700px){
+  .mobile-home-intro{display:block;padding:17px 16px;margin:12px 0 18px;border:1px solid #49304F;border-radius:19px;background:radial-gradient(circle at 95% 0%,#60208055,transparent 42%),linear-gradient(135deg,#21142d,#100c18)}
+  .mobile-home-intro .mh-kicker{font-size:10px;letter-spacing:1.5px;color:#d5a9ff;font-weight:800}
+  .mobile-home-intro h2{font-size:25px;line-height:1.12;margin:9px 0 7px}
+  .mobile-home-intro p{font-size:12px;color:#c8bdd2;line-height:1.55;margin:0}
+  .mobile-home-intro .mh-actions{display:flex;gap:9px;margin-top:14px}
+  .mobile-home-intro .mh-actions button{min-height:44px;flex:1;border:0;border-radius:12px;padding:10px;background:linear-gradient(100deg,#f32650,#963bff);color:white;font-weight:800}
+  .mobile-home-intro .mh-actions button.secondary{background:#241b31;border:1px solid #65457d}
+  .dashboard-hero{padding:12px 0 18px}
+  .dashboard-hero .hero-art{display:none}
+  .dashboard-hero h1{font-size:30px;letter-spacing:-1px}
+  .dashboard-hero .hero-copy>p{font-size:13px;line-height:1.55}
+  .dashboard-heading{align-items:flex-start;gap:8px}
+  .dashboard-heading .status{font-size:9px;padding:6px 8px}
+  #create.section.active{padding-bottom:18px}
+  #create .mobile-create-grid{margin-bottom:22px}
+  .mobile{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));}
+  .mobile button{min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:11px;font-size:10px;padding:5px 2px;white-space:nowrap}
+  .mobile button .nav-icon{font-size:18px;line-height:1}
+  .mobile button.active{background:#28152f;color:#ff5b91;text-shadow:none}
+  .mobile button:focus-visible,.mobile-create-card:focus-visible{outline:2px solid #c18aff;outline-offset:2px}
+  #videoEditor .ve-editor-toolbar{display:flex;overflow-x:auto;flex-wrap:nowrap;padding:8px 6px;scrollbar-width:thin}
+  #videoEditor .ve-tool{flex:0 0 auto;min-width:44px;min-height:44px;font-size:16px}
+  #videoEditor .ve-tool span{display:inline;font-size:10px}
+  #videoEditor .ve-editor-topbar{gap:8px}
+  #videoEditor .ve-top-actions{display:flex;gap:6px;width:100%}
+  #videoEditor .ve-top-actions button{flex:1;min-height:42px}
+  #videoEditor .ve-project-name{flex-basis:100%;order:2}
+  #videoEditor .ve-editor-main{display:flex;flex-direction:column;gap:0}
+  #videoEditor .ve-preview-panel{order:1}
+  #videoEditor .ve-media-panel{order:2}
+  #videoEditor .ve-properties-panel{order:3}
+  #videoEditor .ve-monitor-wrap{min-height:190px}
+  #videoEditor .ve-monitor{max-height:42vh;min-height:190px}
+  #videoEditor .ve-transport button{min-width:42px;min-height:42px}
+  #videoEditor .ve-media-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px}
+  #videoEditor .ve-asset{min-height:54px}
+  #videoEditor .ve-timeline-panel{margin-top:8px;border-radius:12px}
+  #videoEditor .ve-timeline-actions button{min-width:38px;min-height:38px}
+  #videoEditor .ve-timeline-footer{font-size:10px}
+}
+
 	/* VEAFLOW VIDEO EDITOR THEME */
 #videoEditor {
   color: #F4F1F8;
@@ -1395,6 +1449,12 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 
 
 <section class="section active" id="dashboard">
+  <div class="mobile-home-intro">
+    <span class="mh-kicker">✦ VEAFLOW AI CREATOR STUDIO</span>
+    <h2>What would you like to create?</h2>
+    <p>Your creative workspace for images, videos, voice and stories.</p>
+    <div class="mh-actions"><button type="button" onclick="openQuickPage('create')">＋ Start creating</button><button type="button" class="secondary" onclick="openQuickPage('creations')">My creations</button></div>
+  </div>
   <div class="dashboard-hero">
     <div class="hero-copy">
       <span class="eyebrow">✦ YOUR CREATIVE UNIVERSE</span>
@@ -1562,6 +1622,18 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   <div class="dashboard-lower">
     <button class="lower-card projects-card" onclick="openQuickPage('creations')"><span class="lower-icon">▤</span><span><strong>My Creations</strong><small>Revisit your images, videos and voiceovers.</small></span><span class="lower-arrow">→</span></button>
     <div class="lower-card workspace-card"><span class="lower-icon">✧</span><span><strong>Your creative workspace</strong><small>Your ideas. Your tools. One VEAFLOW experience.</small></span></div>
+  </div>
+</section>
+
+<section class="section" id="create">
+  <div class="mobile-create-heading"><span class="eyebrow">VEAFLOW CREATOR WORKSPACE</span><h2>Choose your creation</h2><p>Pick a studio and bring your idea to life.</p></div>
+  <div class="mobile-create-grid">
+    <button class="mobile-create-card primary" type="button" onclick="openQuickPage('image')"><span class="mc-icon">▧</span><strong>AI Image</strong><small>Create images from a prompt or reference.</small></button>
+    <button class="mobile-create-card" type="button" onclick="openQuickPage('video-ai')"><span class="mc-icon">▷</span><strong>AI Video</strong><small>Generate cinematic video clips.</small></button>
+    <button class="mobile-create-card" type="button" onclick="openQuickPage('editor')"><span class="mc-icon">✂</span><strong>Video Editor</strong><small>Edit clips, music, titles and effects.</small></button>
+    <button class="mobile-create-card" type="button" onclick="openQuickPage('voice')"><span class="mc-icon">♫</span><strong>AI Voice</strong><small>Create narration and voiceovers.</small></button>
+    <button class="mobile-create-card" type="button" onclick="openQuickPage('character')"><span class="mc-icon">♙</span><strong>Characters</strong><small>Build reusable story characters.</small></button>
+    <button class="mobile-create-card" type="button" onclick="openQuickPage('creations')"><span class="mc-icon">▤</span><strong>My Creations</strong><small>Return to your saved creative work.</small></button>
   </div>
 </section>
 	<section class="section" id="image">
@@ -2433,19 +2505,19 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 <footer>VEAFLOW AI · Built for imagination.</footer>
 </main>
 </div>
-<nav class="mobile">
-<button class="active" data-page="dashboard">⌂ Home</button>
-<button data-page="image">▧ Image</button>
-<button data-page="video-ai">▷ Video</button>
-	<button data-page="editor">✂ Video Editor</button>
-<button data-page="voice">♫ Voice</button>
-<button data-page="creations">▤ Creations</button>
-  </nav>
+<nav class="mobile" aria-label="Mobile main navigation">
+  <button class="active" data-page="dashboard" aria-label="Home"><span class="nav-icon">⌂</span><span>Home</span></button>
+  <button data-page="create" aria-label="Create"><span class="nav-icon">＋</span><span>Create</span></button>
+  <button data-page="creations" aria-label="Creations"><span class="nav-icon">▤</span><span>Creations</span></button>
+  <button data-page="character" aria-label="Characters"><span class="nav-icon">♙</span><span>Characters</span></button>
+  <button data-page="account" aria-label="Account"><span class="nav-icon">◎</span><span>Account</span></button>
+</nav>
 <script>
 const buttons=document.querySelectorAll('[data-page]');
 const pages=document.querySelectorAll('.section');
 const pageNames={
   dashboard:'AI Dashboard',
+  create:'Create',
 	  account:'My Account',
   image:'AI Image Studio',
   'video-ai':'AI Video Studio',
