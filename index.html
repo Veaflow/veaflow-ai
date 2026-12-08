@@ -1061,6 +1061,22 @@ footer{
 .ve-inspector{display:grid;gap:10px}.ve-inspector-title{padding:9px;border-radius:8px;background:#1a1e30}.ve-inspector-title strong,.ve-inspector-title small{display:block;overflow-wrap:anywhere}.ve-inspector-title strong{font-size:11px}.ve-inspector-title small{font-size:8px;color:#a78be0;margin-top:4px;letter-spacing:1px}.ve-field{display:grid;gap:5px;color:#aeb3c8;font-size:9px}.ve-field input,.ve-field select,.ve-field textarea{width:100%;margin:0;padding:8px;border:1px solid #34384f;border-radius:7px;background:#191d2d;color:#f3f0fb;font-size:10px}.ve-field input[type=range]{padding:0;accent-color:#a36af3}.ve-field input[type=color]{height:34px;padding:3px}.ve-field output{color:#c8a9ff}.ve-apply-btn{padding:9px;border:0;border-radius:8px;background:linear-gradient(100deg,#963bff,#f32650);color:white;font-size:10px;font-weight:800}
 .ve-timeline-panel{padding:14px;background:#0d101c;border-top:1px solid #292b3c}.ve-timeline-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.ve-timeline-actions{display:flex;align-items:center;gap:6px}.ve-timeline-actions button{padding:6px 9px;border:1px solid #34384f;border-radius:6px;background:#1b2032;color:#dfe0ec;font-size:10px}.ve-timeline-actions span{font-size:9px;color:#a6abc0;min-width:36px;text-align:center}.ve-timeline-actions .ve-danger-btn{color:#ff9eae;border-color:#713747}.ve-ruler-scroll,.ve-timeline-scroll{overflow-x:auto;scrollbar-color:#4a3b66 #171a29;scrollbar-width:thin}.ve-ruler{height:25px;position:relative;min-width:900px;margin-left:112px;border-bottom:1px solid #33374b}.ve-ruler span{position:absolute;bottom:4px;color:#7f859f;font-size:8px}.ve-timeline-content{position:relative;min-width:900px;padding-bottom:8px}.ve-track-row{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:49px;border-bottom:1px solid #25293b}.ve-track-name{display:flex;align-items:center;gap:8px;padding:0 9px;background:#141827;color:#aeb4ca;font-size:9px}.ve-track-name b{color:#bd9aff;font-size:13px}.ve-track-lane{position:relative;min-height:48px;background:repeating-linear-gradient(90deg,#151a29 0,#151a29 35px,#1c2030 36px);overflow:visible}.ve-track-empty{position:absolute;left:12px;top:17px;color:#626a83;font-size:8px;pointer-events:none}.ve-timeline-clip{position:absolute;top:6px;height:35px;min-width:55px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;padding:0 9px;border:1px solid #8e7bd1;border-radius:6px;background:linear-gradient(100deg,#345ec0,#7250b9);color:white;font-size:9px;cursor:grab}.ve-timeline-clip.image{background:linear-gradient(100deg,#963bff,#b34f9b)}.ve-timeline-clip.audio,.ve-timeline-clip.voice{background:linear-gradient(100deg,#087f72,#149e8c);border-color:#50c6ae}.ve-timeline-clip.text{background:linear-gradient(100deg,#a35b16,#c58a2e);border-color:#e2b65f}.ve-timeline-clip.selected{outline:2px solid #fff;box-shadow:0 0 14px #a16cff;z-index:2}.ve-playhead{position:absolute;top:0;bottom:0;left:112px;width:2px;background:#ff456a;z-index:5;pointer-events:none}.ve-playhead i{position:absolute;top:0;left:-5px;width:12px;height:12px;background:#ff456a;clip-path:polygon(0 0,100% 0,50% 100%)}.ve-timeline-footer{display:flex;justify-content:space-between;gap:10px;padding-top:9px;color:#737b95;font-size:8px}.ve-editor-status{padding:9px 14px;background:#111321;border-top:1px solid #292b3c;color:#9da3ba;font-size:9px}
 @media(max-width:1050px){.ve-editor-main{grid-template-columns:minmax(180px,.8fr) minmax(260px,1.4fr)}.ve-properties-panel{grid-column:1/-1}.ve-inspector{grid-template-columns:repeat(3,minmax(0,1fr))}.ve-inspector-title{grid-column:1/-1}.ve-apply-btn{align-self:end}}
+/* Mobile-only VEAFLOW Color Studio. Desktop editor styling remains unchanged. */
+@media(max-width:700px){
+  #videoEditor .ve-color-studio{display:block;grid-column:1/-1;margin-top:10px;padding:12px;border:1px solid #49304f;border-radius:13px;background:linear-gradient(145deg,#1b1027,#100d19)}
+  #videoEditor .ve-color-studio h4{margin:0;font-size:14px;color:#fff}
+  #videoEditor .ve-color-studio .ve-color-sub{margin:4px 0 12px;color:#a99ab9;font-size:10px}
+  #videoEditor .ve-color-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:13px}
+  #videoEditor .ve-color-preset{min-height:44px;padding:7px 5px;border:1px solid #49304f;border-radius:9px;background:#191322;color:#eee5f7;font-size:9px;line-height:1.25}
+  #videoEditor .ve-color-preset.active{border-color:#c45bff;background:linear-gradient(135deg,#48205f,#281333);box-shadow:0 0 12px #963bff33}
+  #videoEditor .ve-color-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+  #videoEditor .ve-color-controls .ve-field{font-size:10px}
+  #videoEditor .ve-color-controls input[type=range]{min-height:24px;accent-color:#c34cff}
+  #videoEditor .ve-color-actions{display:flex;gap:8px;margin-top:12px}
+  #videoEditor .ve-color-actions button{flex:1;min-height:40px;border:1px solid #57366e;border-radius:9px;background:#21152e;color:#eee;font-weight:700;font-size:11px}
+  #videoEditor .ve-color-actions .primary{border:0;background:linear-gradient(100deg,#f32650,#963bff)}
+}
+@media(min-width:701px){#videoEditor .ve-color-studio{display:none!important}}
 @media(max-width:700px){.ve-editor-shell{margin:0 -7px;border-radius:12px}.ve-editor-topbar{flex-wrap:wrap;padding:10px}.ve-editor-brand{min-width:0}.ve-project-name{order:3;flex-basis:100%}.ve-top-actions{margin-left:auto}.ve-editor-toolbar{gap:3px}.ve-tool{padding:7px}.ve-tool span{display:none}.ve-aspect-label{font-size:0}.ve-aspect-label select{font-size:9px}.ve-editor-main{grid-template-columns:1fr}.ve-media-panel{order:2}.ve-preview-panel{order:1}.ve-properties-panel{order:3;grid-column:auto}.ve-monitor-wrap{min-height:220px}.ve-monitor{max-height:260px}.ve-inspector{grid-template-columns:1fr 1fr}.ve-inspector-title,.ve-apply-btn{grid-column:1/-1}.ve-timeline-panel{padding:10px 7px}.ve-track-row{grid-template-columns:82px minmax(0,1fr)}.ve-ruler{margin-left:82px}.ve-playhead{left:82px}.ve-track-name{font-size:8px;padding:0 5px}.ve-timeline-actions{gap:3px}.ve-timeline-actions button{padding:6px}.ve-timeline-footer{flex-direction:column}}
 
 
@@ -1444,6 +1460,63 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 }
 @media(max-width:380px){#dashboard .studio-card{height:195px!important;min-height:195px!important}.mobile-home-intro h2{font-size:25px}}
 
+
+/* VEAFLOW MOBILE HOME — visual polish pass (mobile only) */
+.mh-recent{display:none}
+@media(max-width:760px){
+  body{background:#09070f!important}
+  main{padding:12px 14px calc(104px + env(safe-area-inset-bottom))!important}
+  #dashboard .mobile-home-intro{margin:5px 0 18px!important;padding:15px 4px 8px!important;border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 75% 0%,rgba(112,36,160,.22),transparent 58%)!important}
+  #dashboard .mh-brand-row{margin-bottom:25px!important}
+  #dashboard .mh-logo{width:39px;height:39px;border-radius:12px 5px 12px 5px;box-shadow:0 5px 22px rgba(150,59,255,.28)}
+  #dashboard .mh-profile{width:44px;height:44px;border-color:rgba(181,116,221,.45);background:linear-gradient(145deg,#28143a,#110b19)}
+  #dashboard .mobile-home-intro .mh-kicker{font-size:10px;letter-spacing:1.65px;color:#c5a0e7}
+  #dashboard .mobile-home-intro h2{font-size:clamp(29px,7.5vw,35px)!important;line-height:1.12!important;letter-spacing:-1.1px!important;max-width:370px;margin-top:12px!important}
+  #dashboard .dashboard-hero{display:none!important}
+  #dashboard .dashboard-heading{margin:4px 0 12px!important;align-items:center!important}
+  #dashboard .dashboard-heading .eyebrow{font-size:9px;letter-spacing:1.4px;color:#c09adf}
+  #dashboard .dashboard-heading h2{font-size:19px!important;letter-spacing:-.35px}
+  #dashboard .dashboard-heading p{font-size:11px!important;line-height:1.45}
+  #dashboard .dashboard-heading .status{display:none!important}
+  #dashboard .studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+  #dashboard .studio-card{height:auto!important;min-height:0!important;aspect-ratio:.78;max-height:270px;border-radius:19px!important;border:1px solid rgba(169,105,211,.35)!important;background:#120c1d!important;box-shadow:0 12px 28px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.05)!important}
+  #dashboard .studio-card:after{inset:26% 0 0!important;background:linear-gradient(180deg,rgba(9,7,15,.02) 0%,rgba(9,7,15,.20) 25%,rgba(9,7,15,.91) 68%,#09070f 100%)!important}
+  #dashboard .studio-photo{inset:0!important;height:100%!important;background-size:cover!important;background-position:center 35%!important;filter:saturate(1.12) contrast(1.04)!important}
+  #dashboard .studio-video{height:100%!important;max-height:none!important;object-fit:cover!important;object-position:center 30%!important;filter:saturate(1.08) contrast(1.04)!important}
+  #dashboard .studio-icon{top:11px!important;left:11px!important;width:35px!important;height:35px!important;border-radius:12px!important;background:rgba(13,8,24,.76)!important;border-color:rgba(198,137,255,.65)!important;backdrop-filter:blur(12px)}
+  #dashboard .studio-content{padding:12px!important;gap:6px!important}
+  #dashboard .studio-kicker{display:none!important}
+  #dashboard .studio-content strong{font-size:clamp(13px,3.5vw,16px)!important;line-height:1.18!important;text-shadow:0 2px 12px #000}
+  #dashboard .studio-content small{display:none!important}
+  #dashboard .studio-open{min-height:40px;display:flex;align-items:center;justify-content:center;width:100%;padding:9px 7px!important;margin-top:2px!important;border-radius:11px!important;font-size:11px!important;letter-spacing:.1px;box-shadow:0 5px 16px rgba(102,55,245,.2)!important}
+  #dashboard .mh-shortcuts{gap:9px!important;margin:13px 0 17px!important}
+  #dashboard .mh-shortcuts button{min-height:78px!important;border-radius:16px!important;border-color:rgba(153,99,184,.22)!important;background:linear-gradient(145deg,#1b1227,#100b18)!important;box-shadow:inset 0 1px rgba(255,255,255,.035)}
+  #dashboard .mh-shortcuts button span{font-size:24px!important;color:#c85aff!important;text-shadow:0 0 13px rgba(150,59,255,.32)!important}
+  #dashboard .mh-shortcuts button{font-size:12px!important}
+  #dashboard .mh-recent{display:block!important;margin:5px 0 18px;padding:0}
+  #dashboard .mh-recent-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 1px 11px}
+  #dashboard .mh-recent-head .mh-kicker{font-size:9px;letter-spacing:1.25px;color:#bd96da;font-weight:800}
+  #dashboard .mh-recent-head h3{font-size:19px;line-height:1.2;margin:5px 0 0;color:#f7f2fb;letter-spacing:-.4px}
+  #dashboard .mh-recent-head>button{border:0;background:none;color:#d85aff;font-size:11px;font-weight:800;padding:8px 0 3px;white-space:nowrap}
+  #dashboard .mh-recent-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(112px,36%);gap:10px;overflow-x:auto;padding:1px 1px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  #dashboard .mh-recent-list::-webkit-scrollbar{display:none}
+  #dashboard .mh-recent-item{appearance:none;padding:0;text-align:left;position:relative;min-width:0;aspect-ratio:1/1.08;overflow:hidden;border:1px solid rgba(166,108,199,.3);border-radius:15px;background:linear-gradient(145deg,#21142d,#100b18);scroll-snap-align:start;cursor:pointer}
+  #dashboard .mh-recent-item img,#dashboard .mh-recent-item video{width:100%;height:100%;display:block;object-fit:cover;background:#100b18}
+  #dashboard .mh-recent-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(7,5,13,.88));pointer-events:none}
+  #dashboard .mh-recent-item span{position:absolute;z-index:1;left:8px;right:8px;bottom:8px;font-size:10px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 5px #000}
+  #dashboard .mh-recent-empty{grid-column:1/-1;min-height:86px;display:flex;align-items:center;padding:15px;border:1px dashed rgba(160,111,187,.38);border-radius:15px;background:linear-gradient(120deg,rgba(40,22,55,.65),rgba(17,11,25,.8));font-size:11px;line-height:1.5;color:#bfb1ca}
+  #dashboard .mh-credits{margin:0 0 17px!important;padding:14px!important;border-radius:17px!important;border-color:rgba(156,85,191,.38)!important;background:linear-gradient(110deg,#281238,#140d20 75%)!important;box-shadow:0 9px 24px rgba(0,0,0,.24)!important}
+  #dashboard .mh-credits button{min-height:42px;padding:10px 14px!important;font-size:11px!important}
+  #dashboard .stats{display:none!important}
+  #dashboard .tutorial-section,#dashboard .legal-section,#dashboard .dashboard-lower{display:none!important}
+  .mobile{padding:7px 5px calc(7px + env(safe-area-inset-bottom))!important;border-top:1px solid rgba(150,91,178,.25)!important}
+  .mobile button{min-height:55px!important;border-radius:13px!important;font-size:10px!important}
+}
+@media(max-width:390px){
+  #dashboard .studio-card{aspect-ratio:.74!important}
+  #dashboard .mh-recent-list{grid-auto-columns:42%!important}
+  #dashboard .mobile-home-intro h2{font-size:28px!important}
+}
 </style>
 
 </head>
@@ -1562,6 +1635,10 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
     <button type="button" onclick="openQuickPage('editor')"><span>✂</span>Editor</button>
     <button type="button" onclick="openQuickPage('character')"><span>♙</span>Characters</button>
   </div>
+  <section class="mh-recent" id="mobileRecentCreations" aria-labelledby="mobileRecentTitle">
+    <div class="mh-recent-head"><div><span class="mh-kicker">YOUR CREATIVE LIBRARY</span><h3 id="mobileRecentTitle">Recent Creations</h3></div><button type="button" onclick="openQuickPage('creations')">See all <span aria-hidden="true">→</span></button></div>
+    <div class="mh-recent-list" id="mobileRecentList" aria-live="polite"><div class="mh-recent-empty">Your latest images, videos and voiceovers will appear here.</div></div>
+  </section>
   <div class="mh-credits"><span class="mh-gem">◆</span><span><strong>Your Credits</strong><small>Check your available balance</small></span><button type="button" onclick="openQuickPage('plans')">＋ Add Credits</button></div>
 
   <section class="tutorial-section" id="veaflowTutorials" aria-labelledby="tutorialTitle">
@@ -3827,11 +3904,23 @@ document.getElementById("stopVoice").addEventListener("click", () => {
     else if(a.type==='image'){el=document.createElement('img');el.alt=a.file.name;}
     else{el=document.createElement('audio');el.controls=true;}
     el.src=a.url;el.className='ve-preview-media';el.style.maxWidth='100%';el.style.maxHeight='100%';monitor.appendChild(el);
+    el.style.filter=`${gradeCss(c.grade)} ${canvasFilter(c.filter)}`;
     $('vePreviewLabel').textContent=c.name;
   }
   function field(label,id,value,type='number',attrs=''){
     return `<label class="ve-field">${label}<input id="${id}" type="${type}" value="${esc(value)}" ${attrs}></label>`;
   }
+  function gradeField(label,key,value,min,max){return `<label class="ve-field">${label} <output id="veGradeOut_${key}">${Number(value)||0}</output><input type="range" id="veGrade_${key}" data-grade-key="${key}" min="${min}" max="${max}" value="${Number(value)||0}" step="1"></label>`;}
+  const gradeLooks={
+    teal:{exposure:2,contrast:18,saturation:12,temperature:-14,tint:-5,vibrance:20},
+    golden:{exposure:8,contrast:12,saturation:18,temperature:28,tint:4,vibrance:16},
+    neon:{exposure:3,contrast:24,saturation:35,temperature:-8,tint:18,vibrance:30},
+    dark:{exposure:-12,contrast:32,saturation:-12,temperature:-5,tint:3,vibrance:4},
+    vintage:{exposure:5,contrast:-12,saturation:-22,temperature:18,tint:7,vibrance:-8},
+    clean:{exposure:4,contrast:8,saturation:4,temperature:0,tint:0,vibrance:12}
+  };
+  function gradeCss(g){g=g||{};const brightness=Math.max(.5,Math.min(1.5,1+(Number(g.exposure)||0)/100));const contrast=Math.max(.5,Math.min(1.8,1+(Number(g.contrast)||0)/100));const saturation=Math.max(0,Math.min(2.2,1+(Number(g.saturation)||0)/100+(Number(g.vibrance)||0)/180));const sepia=Math.max(0,Math.min(.24,(Number(g.temperature)||0)/210));const hue=(Number(g.tint)||0)*.42;return `brightness(${brightness}) contrast(${contrast}) saturate(${saturation}) sepia(${sepia}) hue-rotate(${hue}deg)`;}
+  function updatePreviewGrade(c){const media=monitor.querySelector('.ve-preview-media');if(media)media.style.filter=`${gradeCss(c.grade)} ${canvasFilter(c.filter)}`;}
   function renderInspector(){
     const c=state.clips.find(x=>x.id===state.selected);
     if(!c){inspector.innerHTML='<div class="ve-empty">Select a clip on the timeline to edit its properties.</div>';return;}
@@ -3840,12 +3929,45 @@ document.getElementById("stopVoice").addEventListener("click", () => {
       ${field('Source in (sec)','vePropIn',c.in,'number','min="0" step="0.1"')}
       ${field('Source out (sec)','vePropOut',c.out,'number',`min="0.1" step="0.1"`)}
       ${field('Playback speed','vePropSpeed',c.speed||1,'number','min="0.25" max="4" step="0.05')}`;
-    if(c.track==='video'||c.track==='image')html+=`<label class="ve-field">Fit mode<select id="vePropFit"><option value="contain" ${c.fit==='contain'?'selected':''}>Fit</option><option value="cover" ${c.fit==='cover'?'selected':''}>Fill / crop</option></select></label>
-      <label class="ve-field">Visual filter<select id="vePropFilter"><option value="none">Original</option><option value="grayscale">Black & white</option><option value="sepia">Sepia</option><option value="contrast">High contrast</option></select></label>`;
+    if(c.track==='video'||c.track==='image'){
+      c.grade=c.grade||{exposure:0,contrast:0,saturation:0,temperature:0,tint:0,vibrance:0,preset:'Custom'};
+      const g=c.grade;
+      html+=`<label class="ve-field">Fit mode<select id="vePropFit"><option value="contain" ${c.fit==='contain'?'selected':''}>Fit</option><option value="cover" ${c.fit==='cover'?'selected':''}>Fill / crop</option></select></label>
+      <label class="ve-field">Visual filter<select id="vePropFilter"><option value="none">Original</option><option value="grayscale">Black & white</option><option value="sepia">Sepia</option><option value="contrast">High contrast</option></select></label>
+      <section class="ve-color-studio" aria-label="VEAFLOW Color Studio">
+        <h4>✦ VEAFLOW Color Studio</h4><p class="ve-color-sub">Cinematic looks and fine colour control · Mobile editor</p>
+        <div class="ve-color-presets">
+          <button type="button" class="ve-color-preset" data-grade-preset="teal">Teal & Ember</button>
+          <button type="button" class="ve-color-preset" data-grade-preset="golden">Golden Hour</button>
+          <button type="button" class="ve-color-preset" data-grade-preset="neon">Neon Dreams</button>
+          <button type="button" class="ve-color-preset" data-grade-preset="dark">Dark Cinema</button>
+          <button type="button" class="ve-color-preset" data-grade-preset="vintage">Vintage Film</button>
+          <button type="button" class="ve-color-preset" data-grade-preset="clean">Clean Studio</button>
+        </div>
+        <div class="ve-color-controls">
+          ${gradeField('Exposure','exposure',g.exposure,-50,50)}
+          ${gradeField('Contrast','contrast',g.contrast,-50,50)}
+          ${gradeField('Saturation','saturation',g.saturation,-100,100)}
+          ${gradeField('Temperature','temperature',g.temperature,-50,50)}
+          ${gradeField('Tint','tint',g.tint,-50,50)}
+          ${gradeField('Vibrance','vibrance',g.vibrance,-50,50)}
+        </div>
+        <div class="ve-color-actions"><button type="button" id="veGradeReset">Reset</button><button type="button" class="primary" id="veGradeApply">Apply colour grade</button></div>
+      </section>`;
+    }
     if(c.track==='audio'||c.track==='voice'||c.track==='video')html+=`<label class="ve-field">Volume <output id="veVolumeValue">${Math.round((c.volume??1)*100)}%</output><input id="vePropVolume" type="range" min="0" max="2" step="0.05" value="${c.volume??1}"></label>`;
     if(c.track==='text')html+=`<label class="ve-field">Title text<textarea id="vePropText" rows="3">${esc(c.text)}</textarea></label>${field('Font size','vePropFont',c.fontSize||54,'number','min="12" max="160"') }<label class="ve-field">Text colour<input id="vePropColor" type="color" value="${esc(c.color||'#ffffff')}"></label>`;
     html+=`<button class="ve-apply-btn" id="veApplyProps">Apply changes</button>`;
     inspector.innerHTML=html;
+    if(c.track==='video'||c.track==='image'){
+      const keys=['exposure','contrast','saturation','temperature','tint','vibrance'];
+      const readGrade=()=>{c.grade=c.grade||{};keys.forEach(k=>{const el=$(`veGrade_${k}`);if(el){c.grade[k]=Number(el.value);const out=$(`veGradeOut_${k}`);if(out)out.textContent=el.value;}});c.grade.preset='Custom';updatePreviewGrade(c);};
+      keys.forEach(k=>{const el=$(`veGrade_${k}`);if(el)el.addEventListener('input',readGrade);});
+      inspector.querySelectorAll('[data-grade-preset]').forEach(btn=>btn.addEventListener('click',()=>{const look=gradeLooks[btn.dataset.gradePreset];if(!look)return;c.grade={...look,preset:btn.textContent};keys.forEach(k=>{const el=$(`veGrade_${k}`);if(el){el.value=look[k];$(`veGradeOut_${k}`).textContent=look[k];}});inspector.querySelectorAll('[data-grade-preset]').forEach(b=>b.classList.toggle('active',b===btn));updatePreviewGrade(c);say(`${btn.textContent} look previewed. Apply the grade to keep it in your project.`);}));
+      $('veGradeReset').onclick=()=>{c.grade={exposure:0,contrast:0,saturation:0,temperature:0,tint:0,vibrance:0,preset:'Original'};keys.forEach(k=>{$(`veGrade_${k}`).value=0;$(`veGradeOut_${k}`).textContent='0';});inspector.querySelectorAll('[data-grade-preset]').forEach(b=>b.classList.remove('active'));updatePreviewGrade(c);};
+      $('veGradeApply').onclick=()=>{snapshot();readGrade();c.grade.preset=c.grade.preset||'Custom';say('Colour grade applied to the selected clip and included in export.');};
+      updatePreviewGrade(c);
+    }
     $('veApplyProps').onclick=()=>{
       snapshot();const num=(id,old)=>$(id)?Number($(id).value):old;
       c.start=Math.max(0,num('vePropStart',c.start));c.in=Math.max(0,num('vePropIn',c.in));c.out=Math.max(c.in+.1,num('vePropOut',c.out));c.speed=Math.max(.25,Math.min(4,num('vePropSpeed',c.speed||1)));
@@ -3900,6 +4022,7 @@ document.getElementById("stopVoice").addEventListener("click", () => {
     }catch(e){say('A saved project could not be restored: '+(e.message||e));}
   }
   function canvasFilter(name){return name==='grayscale'?'grayscale(1)':name==='sepia'?'sepia(1)':name==='contrast'?'contrast(1.35) saturate(1.1)':'none';}
+  function exportGradeFilter(g){return gradeCss(g);}
   $('veExport').onclick=async()=>{
     const visuals=visualClips();if(!visuals.length){say('Add at least one video or photo clip before exporting.');return;}
     if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){say('This browser does not support local video export. Try the latest Chrome or Edge.');return;}
@@ -3936,7 +4059,7 @@ document.getElementById("stopVoice").addEventListener("click", () => {
       say(`Export complete (${(blob.size/1024/1024).toFixed(1)} MB). Download started. Browser export currently produces WebM.`);
       function drawFrame(source,c){
         ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);
-        ctx.save();ctx.filter=canvasFilter(c.filter);const sw=source.videoWidth||source.naturalWidth||source.width,sh=source.videoHeight||source.naturalHeight||source.height;
+        ctx.save();ctx.filter=`${exportGradeFilter(c.grade)} ${canvasFilter(c.filter)}`;const sw=source.videoWidth||source.naturalWidth||source.width,sh=source.videoHeight||source.naturalHeight||source.height;
         const scale=c.fit==='cover'?Math.max(canvas.width/sw,canvas.height/sh):Math.min(canvas.width/sw,canvas.height/sh);
         const w=sw*scale,h=sh*scale;ctx.drawImage(source,(canvas.width-w)/2,(canvas.height-h)/2,w,h);ctx.restore();
         const title=state.clips.find(t=>t.track==='text'&&state.playhead>=t.start&&state.playhead<t.start+durationOf(t));
@@ -5063,6 +5186,52 @@ if (accountSaveButton) {
 })();
 </script>
 
+
+<script>
+/* Mobile dashboard recent creations: reads the existing My Creations IndexedDB store. */
+(async function veaflowLoadMobileRecent(){
+  const host=document.getElementById('mobileRecentList');
+  if(!host || typeof veaflowGetCreations!=='function') return;
+  try{
+    const items=await veaflowGetCreations();
+    const recent=(Array.isArray(items)?items:[]).slice().sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0)).slice(0,6);
+    host.replaceChildren();
+    if(!recent.length){
+      const empty=document.createElement('div');
+      empty.className='mh-recent-empty';
+      empty.textContent='Your saved images, videos and voiceovers will appear here.';
+      host.appendChild(empty);
+      return;
+    }
+    recent.forEach(item=>{
+      if(!(item.blob instanceof Blob) || !item.blob.size) return;
+      const tile=document.createElement('button');
+      tile.type='button';tile.className='mh-recent-item';
+      tile.setAttribute('aria-label','Open My Creations: '+(item.title||item.type));
+      const url=URL.createObjectURL(item.blob);
+      let media;
+      if(item.type==='image'){
+        media=document.createElement('img');media.alt=item.title||'Recent image';media.loading='lazy';media.src=url;
+      }else if(item.type==='video'){
+        media=document.createElement('video');media.muted=true;media.playsInline=true;media.preload='metadata';media.src=url;
+      }else{
+        media=document.createElement('div');media.style.cssText='width:100%;height:100%;display:grid;place-items:center;color:#d65cff;font-size:38px;background:radial-gradient(circle at 50% 35%,#49205f,#120b1b 72%)';media.textContent='♫';
+      }
+      const label=document.createElement('span');label.textContent=item.title||({image:'AI Image',video:'AI Video',voice:'Voiceover'}[item.type]||'Creation');
+      tile.append(media,label);
+      tile.addEventListener('click',()=>openQuickPage('creations'));
+      host.appendChild(tile);
+    });
+    if(!host.children.length){
+      const empty=document.createElement('div');empty.className='mh-recent-empty';empty.textContent='Your saved creations will appear here.';host.appendChild(empty);
+    }
+  }catch(error){
+    host.replaceChildren();
+    const empty=document.createElement('div');empty.className='mh-recent-empty';empty.textContent='Your recent creations will appear here when your library is available.';host.appendChild(empty);
+    console.warn('VEAFLOW mobile recent creations:',error);
+  }
+})();
+</script>
 </body>
 
 </html>
