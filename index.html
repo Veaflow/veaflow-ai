@@ -1598,6 +1598,7 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
       <button type="button" onclick="openQuickPage('voice')"><span>▥</span>Voice Studio</button>
       <button type="button" onclick="openQuickPage('character')"><span>♙</span>Characters</button>
       <button type="button" onclick="openQuickPage('photo')"><span>✧</span>Enhance</button>
+      <button type="button" onclick="openQuickPage('video-ai')"><span>▣</span>Video Studio</button>
     </section>
     <section class="vf-jump-section">
       <div class="vf-section-heading"><h2>Jump Back In</h2><button type="button" onclick="openQuickPage('creations')">View all →</button></div>
@@ -5289,14 +5290,14 @@ if (accountSaveButton) {
   #vfQuickPromptInput{display:block;width:100%;min-height:92px;resize:vertical;margin:11px 0 0;padding:13px;border-radius:12px;border:1px solid #3c314c;background:#100d18;color:#f8f3ff;font:inherit;font-size:13px;line-height:1.5;outline:none}#vfQuickPromptInput:focus{border-color:#a66aff;box-shadow:0 0 0 3px #963bff22}#vfQuickPromptInput::placeholder{color:#93899e}
   .vf-prompt-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}.vf-prompt-hint{font-size:10px;color:#a99bb8}.vf-prompt-bottom button{border:0;border-radius:11px;padding:10px 15px;min-height:40px;color:white;font-size:12px;font-weight:800;background:linear-gradient(105deg,#6550ff,#a52be2);box-shadow:0 5px 16px #7539df44}
   .vf-mode-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:13px}.vf-mode-pills button{min-width:0;min-height:37px;border:1px solid #40344f;border-radius:10px;background:#191522;color:#bdb2ca;font-size:10px;font-weight:650;padding:6px 3px;white-space:nowrap}.vf-mode-pills button.selected{background:linear-gradient(110deg,#6048e8,#922fe1);border-color:#a67bff;color:#fff;box-shadow:0 3px 12px #7544ef44}
-  .vf-tool-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:13px 0 21px}.vf-tool-shortcuts button{min-width:0;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(148,112,174,.2);border-radius:14px;background:linear-gradient(145deg,#1b1725,#13101b);color:#eee7f5;font-size:10px;font-weight:650;padding:7px 2px}.vf-tool-shortcuts button span{font-size:23px;line-height:1;color:#c57aff;text-shadow:0 0 13px #963bff55}
+  .vf-tool-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:13px 0 21px}.vf-tool-shortcuts button{min-width:0;min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(148,112,174,.2);border-radius:14px;background:linear-gradient(145deg,#1b1725,#13101b);color:#eee7f5;font-size:10px;font-weight:650;padding:7px 2px}.vf-tool-shortcuts button span{font-size:23px;line-height:1;color:#c57aff;text-shadow:0 0 13px #963bff55}
   .vf-jump-section{margin:0 0 20px}.vf-section-heading{margin:0 1px 10px}.vf-section-heading>button{border:0;background:none;color:#c783ff;font-size:11px;font-weight:750;padding:5px 0}.vf-jump-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vf-jump-card{display:flex;align-items:center;gap:9px;min-width:0;min-height:70px;padding:8px;border:1px solid rgba(148,112,174,.22);border-radius:13px;background:linear-gradient(145deg,#211a2d,#171321);color:#f4edf9;text-align:left}.vf-jump-thumb{width:48px;height:48px;flex:0 0 48px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:#30203e;color:#d69aff}.vf-jump-thumb img,.vf-jump-thumb video{width:100%;height:100%;object-fit:cover}.vf-jump-copy{min-width:0;display:flex;flex-direction:column;gap:4px}.vf-jump-copy strong{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vf-jump-copy small{font-size:9px;color:#a99db5}.vf-jump-empty{grid-column:1/-1;padding:14px;border:1px dashed rgba(155,112,183,.32);border-radius:13px;color:#aaa0b5;background:#17121f;font-size:11px;line-height:1.5}
   .vf-workflows{display:grid;gap:8px;margin-bottom:10px}.vf-workflow{width:100%;display:flex;align-items:center;gap:11px;min-height:69px;padding:10px 12px;border:1px solid rgba(148,112,174,.2);border-radius:13px;background:linear-gradient(110deg,#211a2d,#171321);color:#f5effb;text-align:left}.vf-workflow-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:11px;background:#2a1b3a;color:#d18aff;font-size:19px}.vf-workflow>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.vf-workflow strong{font-size:12px}.vf-workflow small{font-size:10px;color:#aaa0b5}.vf-workflow>b{font-size:18px;color:#b985e9}
   .vf-mobile-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(13,9,19,.96)!important;border-top:1px solid rgba(157,102,190,.25)!important;backdrop-filter:blur(22px)}
   .vf-mobile-nav button{min-height:53px!important;border:0!important;background:transparent!important;color:#aaa0b5!important;border-radius:12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:10px!important}.vf-mobile-nav button .nav-icon{font-size:19px!important}.vf-mobile-nav button.active{background:#281a36!important;color:#d58aff!important}
   #create .mobile-create-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:380px){.vf-tool-shortcuts{gap:6px}.vf-tool-shortcuts button{font-size:9px}.vf-mode-pills button{font-size:9px}.vf-jump-list{grid-template-columns:1fr}}
+@media(max-width:380px){.vf-tool-shortcuts{gap:5px}.vf-tool-shortcuts button{font-size:8px;min-height:72px;padding-left:1px;padding-right:1px}.vf-tool-shortcuts button span{font-size:20px}.vf-mode-pills button{font-size:9px}.vf-jump-list{grid-template-columns:1fr}}
 </style>
 <script>
 (function(){
@@ -5307,14 +5308,35 @@ if (accountSaveButton) {
     modeButtons.forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
   }));
   const quickInput=document.getElementById('vfQuickPromptInput');
-  function openMode(){
+  async function openMode(){
     const prompt=(quickInput?.value||'').trim();
-    const target={image:'image',video:'video-ai',voice:'voice',character:'character'}[mode]||'image';
-    openQuickPage(target);
-    const fields={image:['veaflowImagePrompt'],video:['vsPrompt','newVideoPrompt','filmQuickIdea'],voice:['voiceText','voiceoverText','kokoroText','ttsText'],character:['characterPrompt']}[mode]||[];
-    let field=null;for(const id of fields){field=document.getElementById(id);if(field)break;}
-    if(field&&prompt){field.value=prompt;field.dispatchEvent(new Event('input',{bubbles:true}));}
-    if(field&&prompt)setTimeout(()=>field.focus({preventScroll:true}),180);
+    if(!prompt){quickInput?.focus();return;}
+    const setValue=(id,value)=>{const el=document.getElementById(id);if(el){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));return el;}return null;};
+    if(mode==='image'){
+      openQuickPage('image');
+      const field=setValue('veaflowImagePrompt',prompt);
+      if(field)document.getElementById('veaflowGenerateImage')?.click();
+      return;
+    }
+    if(mode==='video'){
+      openQuickPage('video-ai');
+      setValue('newVideoPrompt',prompt);
+      const field=document.getElementById('newVideoPrompt');
+      if(field)document.getElementById('generateAIVideo')?.click();
+      return;
+    }
+    if(mode==='voice'){
+      openQuickPage('voice');
+      const field=setValue('voiceScript',prompt);
+      if(field)document.getElementById('generateVoice')?.click();
+      return;
+    }
+    if(mode==='character'){
+      openQuickPage('character');
+      setValue('characterName','Quick Character');
+      const field=setValue('characterPrompt',prompt);
+      if(field){document.getElementById('saveCharacter')?.click();field.focus({preventScroll:true});}
+    }
   }
   document.getElementById('vfQuickGenerate')?.addEventListener('click',openMode);
   document.querySelectorAll('[data-vf-dest]').forEach(btn=>btn.addEventListener('click',()=>{
