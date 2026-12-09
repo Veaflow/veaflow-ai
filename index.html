@@ -1517,6 +1517,50 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   #dashboard .mh-recent-list{grid-auto-columns:42%!important}
   #dashboard .mobile-home-intro h2{font-size:28px!important}
 }
+
+
+/* FINAL MOBILE REFERENCE MATCH — exact control treatment, mobile only */
+@media (max-width:700px){
+  /* Keep the approved Generate button and its existing handler/placement unchanged. */
+  #dashboard .vf-quick-prompt{border:1px solid #7250a7;border-radius:18px;background:linear-gradient(145deg,#21172f 0%,#17111f 78%);box-shadow:0 0 0 1px rgba(150,59,255,.08),0 9px 24px rgba(0,0,0,.22);}
+  #dashboard .vf-section-title h2,#dashboard .vf-section-heading h2{font-size:16px;font-weight:700;letter-spacing:-.25px;color:#f5f0fa;}
+  #dashboard #vfQuickPromptInput{border:1px solid #3a3048;border-radius:12px;background:#11101a;color:#f4eff9;font-size:13px;}
+  #dashboard .vf-prompt-bottom button{border-radius:11px;background:linear-gradient(110deg,#6550ff,#a52be2);box-shadow:0 4px 14px rgba(117,57,223,.32);font-size:12px;font-weight:750;}
+  #dashboard .vf-mode-pills button{border:1px solid #40354f;border-radius:10px;background:#191522;color:#bcb2ca;font-size:10px;font-weight:650;}
+  #dashboard .vf-mode-pills button.selected{border-color:#a67bff;background:linear-gradient(110deg,#6048e8,#922fe1);color:#fff;box-shadow:0 3px 12px rgba(117,68,239,.25);}
+
+  /* Reference uses spacious square-ish studio tiles in a single horizontal row.
+     The row scrolls on narrow phones rather than crushing five cards together. */
+  #dashboard .vf-tool-shortcuts{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 5px!important;margin:13px 0 20px!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;}
+  #dashboard .vf-tool-shortcuts::-webkit-scrollbar{display:none;}
+  #dashboard .vf-tool-shortcuts button{flex:0 0 104px!important;width:104px!important;min-width:104px!important;min-height:91px!important;padding:10px 5px!important;gap:8px!important;border:1px solid #342b40!important;border-radius:16px!important;background:linear-gradient(145deg,#1d1928,#15121d)!important;color:#f2edf7!important;font-size:11px!important;font-weight:650!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important;scroll-snap-align:start;box-shadow:inset 0 1px rgba(255,255,255,.025);}
+  #dashboard .vf-tool-shortcuts button span{font-size:25px!important;line-height:1!important;color:#c57aff!important;text-shadow:0 0 13px rgba(150,59,255,.42)!important;}
+
+  /* Recent creation cards remain a real horizontal carousel. */
+  #dashboard .vf-jump-card{flex:0 0 218px!important;width:218px!important;min-height:70px!important;padding:8px!important;border:1px solid #342b40!important;border-radius:13px!important;background:linear-gradient(145deg,#211a2d,#171321)!important;}
+  #dashboard .vf-jump-thumb{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:9px!important;}
+  #dashboard .vf-jump-copy strong{font-size:11px!important;font-weight:700!important;color:#f5effb!important;}
+  #dashboard .vf-jump-copy small{font-size:10px!important;color:#aaa0b5!important;}
+  #dashboard .vf-jump-empty{border:1px dashed #40334f!important;border-radius:13px!important;background:#17121f!important;font-size:11px!important;}
+
+  /* Match the reference's full-width, softly rounded workflow rows. */
+  #dashboard .vf-workflow{min-height:70px!important;padding:10px 12px!important;gap:11px!important;border:1px solid #342b40!important;border-radius:14px!important;background:linear-gradient(110deg,#211a2d,#171321)!important;}
+  #dashboard .vf-workflow-icon{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:11px!important;background:#2a1b3a!important;color:#d18aff!important;font-size:20px!important;}
+  #dashboard .vf-workflow strong{font-size:12px!important;font-weight:700!important;}
+  #dashboard .vf-workflow small{font-size:10px!important;}
+
+  /* Bottom dock: no filled active tile; use the slim purple top marker. */
+  #dashboard~.vf-mobile-nav,
+  .vf-mobile-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(13,9,19,.97)!important;border-top:1px solid rgba(157,102,190,.25)!important;}
+  .vf-mobile-nav button{position:relative!important;min-height:57px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#aaa0b5!important;}
+  .vf-mobile-nav button.active{background:transparent!important;color:#c783ff!important;}
+  .vf-mobile-nav button.active::before{content:"";position:absolute;top:-7px;left:22%;right:22%;height:2px;border-radius:2px;background:linear-gradient(90deg,#963bff,#d45cff);box-shadow:0 0 9px rgba(150,59,255,.65);}
+  .vf-mobile-nav button .nav-icon{font-size:20px!important;}
+}
+@media(max-width:380px){
+  #dashboard .vf-tool-shortcuts button{flex-basis:98px!important;width:98px!important;min-width:98px!important;}
+}
+
 </style>
 
 
@@ -1586,6 +1630,50 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   #videoEditor .ve-editor-status{order:6;padding:7px 10px;font-size:8px;background:#09080d}
   #videoEditor button,#videoEditor label{touch-action:manipulation}
 }
+
+
+/* FINAL MOBILE REFERENCE MATCH — exact control treatment, mobile only */
+@media (max-width:700px){
+  /* Keep the approved Generate button and its existing handler/placement unchanged. */
+  #dashboard .vf-quick-prompt{border:1px solid #7250a7;border-radius:18px;background:linear-gradient(145deg,#21172f 0%,#17111f 78%);box-shadow:0 0 0 1px rgba(150,59,255,.08),0 9px 24px rgba(0,0,0,.22);}
+  #dashboard .vf-section-title h2,#dashboard .vf-section-heading h2{font-size:16px;font-weight:700;letter-spacing:-.25px;color:#f5f0fa;}
+  #dashboard #vfQuickPromptInput{border:1px solid #3a3048;border-radius:12px;background:#11101a;color:#f4eff9;font-size:13px;}
+  #dashboard .vf-prompt-bottom button{border-radius:11px;background:linear-gradient(110deg,#6550ff,#a52be2);box-shadow:0 4px 14px rgba(117,57,223,.32);font-size:12px;font-weight:750;}
+  #dashboard .vf-mode-pills button{border:1px solid #40354f;border-radius:10px;background:#191522;color:#bcb2ca;font-size:10px;font-weight:650;}
+  #dashboard .vf-mode-pills button.selected{border-color:#a67bff;background:linear-gradient(110deg,#6048e8,#922fe1);color:#fff;box-shadow:0 3px 12px rgba(117,68,239,.25);}
+
+  /* Reference uses spacious square-ish studio tiles in a single horizontal row.
+     The row scrolls on narrow phones rather than crushing five cards together. */
+  #dashboard .vf-tool-shortcuts{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 5px!important;margin:13px 0 20px!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;}
+  #dashboard .vf-tool-shortcuts::-webkit-scrollbar{display:none;}
+  #dashboard .vf-tool-shortcuts button{flex:0 0 104px!important;width:104px!important;min-width:104px!important;min-height:91px!important;padding:10px 5px!important;gap:8px!important;border:1px solid #342b40!important;border-radius:16px!important;background:linear-gradient(145deg,#1d1928,#15121d)!important;color:#f2edf7!important;font-size:11px!important;font-weight:650!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important;scroll-snap-align:start;box-shadow:inset 0 1px rgba(255,255,255,.025);}
+  #dashboard .vf-tool-shortcuts button span{font-size:25px!important;line-height:1!important;color:#c57aff!important;text-shadow:0 0 13px rgba(150,59,255,.42)!important;}
+
+  /* Recent creation cards remain a real horizontal carousel. */
+  #dashboard .vf-jump-card{flex:0 0 218px!important;width:218px!important;min-height:70px!important;padding:8px!important;border:1px solid #342b40!important;border-radius:13px!important;background:linear-gradient(145deg,#211a2d,#171321)!important;}
+  #dashboard .vf-jump-thumb{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:9px!important;}
+  #dashboard .vf-jump-copy strong{font-size:11px!important;font-weight:700!important;color:#f5effb!important;}
+  #dashboard .vf-jump-copy small{font-size:10px!important;color:#aaa0b5!important;}
+  #dashboard .vf-jump-empty{border:1px dashed #40334f!important;border-radius:13px!important;background:#17121f!important;font-size:11px!important;}
+
+  /* Match the reference's full-width, softly rounded workflow rows. */
+  #dashboard .vf-workflow{min-height:70px!important;padding:10px 12px!important;gap:11px!important;border:1px solid #342b40!important;border-radius:14px!important;background:linear-gradient(110deg,#211a2d,#171321)!important;}
+  #dashboard .vf-workflow-icon{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:11px!important;background:#2a1b3a!important;color:#d18aff!important;font-size:20px!important;}
+  #dashboard .vf-workflow strong{font-size:12px!important;font-weight:700!important;}
+  #dashboard .vf-workflow small{font-size:10px!important;}
+
+  /* Bottom dock: no filled active tile; use the slim purple top marker. */
+  #dashboard~.vf-mobile-nav,
+  .vf-mobile-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(13,9,19,.97)!important;border-top:1px solid rgba(157,102,190,.25)!important;}
+  .vf-mobile-nav button{position:relative!important;min-height:57px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#aaa0b5!important;}
+  .vf-mobile-nav button.active{background:transparent!important;color:#c783ff!important;}
+  .vf-mobile-nav button.active::before{content:"";position:absolute;top:-7px;left:22%;right:22%;height:2px;border-radius:2px;background:linear-gradient(90deg,#963bff,#d45cff);box-shadow:0 0 9px rgba(150,59,255,.65);}
+  .vf-mobile-nav button .nav-icon{font-size:20px!important;}
+}
+@media(max-width:380px){
+  #dashboard .vf-tool-shortcuts button{flex-basis:98px!important;width:98px!important;min-width:98px!important;}
+}
+
 </style>
 
 
@@ -1597,44 +1685,50 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 #videoEditor .ve-inspector .ve-field input[type=range]{accent-color:#963bff;}
 #videoEditor .ve-inspector .ve-field select,#videoEditor .ve-inspector .ve-field input,#videoEditor .ve-inspector .ve-field textarea{max-width:100%;}
 @media(max-width:700px){#videoEditor .ve-timeline-panel{overflow:hidden}#videoEditor .ve-track-name{width:70px;min-width:70px;max-width:70px}#videoEditor .ve-track-row{grid-template-columns:70px minmax(0,1fr)}#videoEditor .ve-playhead{left:70px!important}#videoEditor .ve-trim-handle{width:15px}#videoEditor .ve-mobile-dock{position:sticky;bottom:0;z-index:20;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x proximity;padding-bottom:calc(8px + env(safe-area-inset-bottom));}#videoEditor .ve-mobile-dock button{flex:0 0 64px;scroll-snap-align:start;min-height:58px}}
-</style>
 
 
-<style id="vf-mobile-reference-detail-match">
-@media (max-width: 700px) {
-  /* Match the reference navigation: no filled pill behind the active tab. */
-  .vf-mobile-nav button.active {
-    background: transparent !important;
-    color: #c77aff !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    position: relative !important;
-  }
-  .vf-mobile-nav button.active::before {
-    content: "";
-    position: absolute;
-    top: -7px;
-    left: 18%;
-    right: 18%;
-    height: 2px;
-    border-radius: 2px;
-    background: #b95cff;
-    box-shadow: 0 0 10px rgba(185,92,255,.55);
-  }
-  .vf-mobile-nav button.active .nav-icon { color: #c77aff !important; }
-  /* Keep the five approved studio shortcuts together on one row. */
-  #dashboard .vf-tool-shortcuts {
-    display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    overflow: visible !important;
-  }
-  #dashboard .vf-tool-shortcuts button {
-    min-width: 0 !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-  }
+/* FINAL MOBILE REFERENCE MATCH — exact control treatment, mobile only */
+@media (max-width:700px){
+  /* Keep the approved Generate button and its existing handler/placement unchanged. */
+  #dashboard .vf-quick-prompt{border:1px solid #7250a7;border-radius:18px;background:linear-gradient(145deg,#21172f 0%,#17111f 78%);box-shadow:0 0 0 1px rgba(150,59,255,.08),0 9px 24px rgba(0,0,0,.22);}
+  #dashboard .vf-section-title h2,#dashboard .vf-section-heading h2{font-size:16px;font-weight:700;letter-spacing:-.25px;color:#f5f0fa;}
+  #dashboard #vfQuickPromptInput{border:1px solid #3a3048;border-radius:12px;background:#11101a;color:#f4eff9;font-size:13px;}
+  #dashboard .vf-prompt-bottom button{border-radius:11px;background:linear-gradient(110deg,#6550ff,#a52be2);box-shadow:0 4px 14px rgba(117,57,223,.32);font-size:12px;font-weight:750;}
+  #dashboard .vf-mode-pills button{border:1px solid #40354f;border-radius:10px;background:#191522;color:#bcb2ca;font-size:10px;font-weight:650;}
+  #dashboard .vf-mode-pills button.selected{border-color:#a67bff;background:linear-gradient(110deg,#6048e8,#922fe1);color:#fff;box-shadow:0 3px 12px rgba(117,68,239,.25);}
+
+  /* Reference uses spacious square-ish studio tiles in a single horizontal row.
+     The row scrolls on narrow phones rather than crushing five cards together. */
+  #dashboard .vf-tool-shortcuts{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 5px!important;margin:13px 0 20px!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;}
+  #dashboard .vf-tool-shortcuts::-webkit-scrollbar{display:none;}
+  #dashboard .vf-tool-shortcuts button{flex:0 0 104px!important;width:104px!important;min-width:104px!important;min-height:91px!important;padding:10px 5px!important;gap:8px!important;border:1px solid #342b40!important;border-radius:16px!important;background:linear-gradient(145deg,#1d1928,#15121d)!important;color:#f2edf7!important;font-size:11px!important;font-weight:650!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important;scroll-snap-align:start;box-shadow:inset 0 1px rgba(255,255,255,.025);}
+  #dashboard .vf-tool-shortcuts button span{font-size:25px!important;line-height:1!important;color:#c57aff!important;text-shadow:0 0 13px rgba(150,59,255,.42)!important;}
+
+  /* Recent creation cards remain a real horizontal carousel. */
+  #dashboard .vf-jump-card{flex:0 0 218px!important;width:218px!important;min-height:70px!important;padding:8px!important;border:1px solid #342b40!important;border-radius:13px!important;background:linear-gradient(145deg,#211a2d,#171321)!important;}
+  #dashboard .vf-jump-thumb{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:9px!important;}
+  #dashboard .vf-jump-copy strong{font-size:11px!important;font-weight:700!important;color:#f5effb!important;}
+  #dashboard .vf-jump-copy small{font-size:10px!important;color:#aaa0b5!important;}
+  #dashboard .vf-jump-empty{border:1px dashed #40334f!important;border-radius:13px!important;background:#17121f!important;font-size:11px!important;}
+
+  /* Match the reference's full-width, softly rounded workflow rows. */
+  #dashboard .vf-workflow{min-height:70px!important;padding:10px 12px!important;gap:11px!important;border:1px solid #342b40!important;border-radius:14px!important;background:linear-gradient(110deg,#211a2d,#171321)!important;}
+  #dashboard .vf-workflow-icon{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:11px!important;background:#2a1b3a!important;color:#d18aff!important;font-size:20px!important;}
+  #dashboard .vf-workflow strong{font-size:12px!important;font-weight:700!important;}
+  #dashboard .vf-workflow small{font-size:10px!important;}
+
+  /* Bottom dock: no filled active tile; use the slim purple top marker. */
+  #dashboard~.vf-mobile-nav,
+  .vf-mobile-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(13,9,19,.97)!important;border-top:1px solid rgba(157,102,190,.25)!important;}
+  .vf-mobile-nav button{position:relative!important;min-height:57px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#aaa0b5!important;}
+  .vf-mobile-nav button.active{background:transparent!important;color:#c783ff!important;}
+  .vf-mobile-nav button.active::before{content:"";position:absolute;top:-7px;left:22%;right:22%;height:2px;border-radius:2px;background:linear-gradient(90deg,#963bff,#d45cff);box-shadow:0 0 9px rgba(150,59,255,.65);}
+  .vf-mobile-nav button .nav-icon{font-size:20px!important;}
 }
+@media(max-width:380px){
+  #dashboard .vf-tool-shortcuts button{flex-basis:98px!important;width:98px!important;min-width:98px!important;}
+}
+
 </style>
 
 </head>
@@ -5568,6 +5662,50 @@ if (accountSaveButton) {
   #dashboard .vf-tool-shortcuts button span{font-size:18px;}
   #dashboard .vf-jump-card{flex-basis:205px;width:205px;}
   #dashboard .vf-mode-pills button{font-size:9px;}
+}
+
+
+
+/* FINAL MOBILE REFERENCE MATCH — exact control treatment, mobile only */
+@media (max-width:700px){
+  /* Keep the approved Generate button and its existing handler/placement unchanged. */
+  #dashboard .vf-quick-prompt{border:1px solid #7250a7;border-radius:18px;background:linear-gradient(145deg,#21172f 0%,#17111f 78%);box-shadow:0 0 0 1px rgba(150,59,255,.08),0 9px 24px rgba(0,0,0,.22);}
+  #dashboard .vf-section-title h2,#dashboard .vf-section-heading h2{font-size:16px;font-weight:700;letter-spacing:-.25px;color:#f5f0fa;}
+  #dashboard #vfQuickPromptInput{border:1px solid #3a3048;border-radius:12px;background:#11101a;color:#f4eff9;font-size:13px;}
+  #dashboard .vf-prompt-bottom button{border-radius:11px;background:linear-gradient(110deg,#6550ff,#a52be2);box-shadow:0 4px 14px rgba(117,57,223,.32);font-size:12px;font-weight:750;}
+  #dashboard .vf-mode-pills button{border:1px solid #40354f;border-radius:10px;background:#191522;color:#bcb2ca;font-size:10px;font-weight:650;}
+  #dashboard .vf-mode-pills button.selected{border-color:#a67bff;background:linear-gradient(110deg,#6048e8,#922fe1);color:#fff;box-shadow:0 3px 12px rgba(117,68,239,.25);}
+
+  /* Reference uses spacious square-ish studio tiles in a single horizontal row.
+     The row scrolls on narrow phones rather than crushing five cards together. */
+  #dashboard .vf-tool-shortcuts{display:flex!important;flex-wrap:nowrap!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 5px!important;margin:13px 0 20px!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;}
+  #dashboard .vf-tool-shortcuts::-webkit-scrollbar{display:none;}
+  #dashboard .vf-tool-shortcuts button{flex:0 0 104px!important;width:104px!important;min-width:104px!important;min-height:91px!important;padding:10px 5px!important;gap:8px!important;border:1px solid #342b40!important;border-radius:16px!important;background:linear-gradient(145deg,#1d1928,#15121d)!important;color:#f2edf7!important;font-size:11px!important;font-weight:650!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important;scroll-snap-align:start;box-shadow:inset 0 1px rgba(255,255,255,.025);}
+  #dashboard .vf-tool-shortcuts button span{font-size:25px!important;line-height:1!important;color:#c57aff!important;text-shadow:0 0 13px rgba(150,59,255,.42)!important;}
+
+  /* Recent creation cards remain a real horizontal carousel. */
+  #dashboard .vf-jump-card{flex:0 0 218px!important;width:218px!important;min-height:70px!important;padding:8px!important;border:1px solid #342b40!important;border-radius:13px!important;background:linear-gradient(145deg,#211a2d,#171321)!important;}
+  #dashboard .vf-jump-thumb{width:48px!important;height:48px!important;flex-basis:48px!important;border-radius:9px!important;}
+  #dashboard .vf-jump-copy strong{font-size:11px!important;font-weight:700!important;color:#f5effb!important;}
+  #dashboard .vf-jump-copy small{font-size:10px!important;color:#aaa0b5!important;}
+  #dashboard .vf-jump-empty{border:1px dashed #40334f!important;border-radius:13px!important;background:#17121f!important;font-size:11px!important;}
+
+  /* Match the reference's full-width, softly rounded workflow rows. */
+  #dashboard .vf-workflow{min-height:70px!important;padding:10px 12px!important;gap:11px!important;border:1px solid #342b40!important;border-radius:14px!important;background:linear-gradient(110deg,#211a2d,#171321)!important;}
+  #dashboard .vf-workflow-icon{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:11px!important;background:#2a1b3a!important;color:#d18aff!important;font-size:20px!important;}
+  #dashboard .vf-workflow strong{font-size:12px!important;font-weight:700!important;}
+  #dashboard .vf-workflow small{font-size:10px!important;}
+
+  /* Bottom dock: no filled active tile; use the slim purple top marker. */
+  #dashboard~.vf-mobile-nav,
+  .vf-mobile-nav{padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(13,9,19,.97)!important;border-top:1px solid rgba(157,102,190,.25)!important;}
+  .vf-mobile-nav button{position:relative!important;min-height:57px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#aaa0b5!important;}
+  .vf-mobile-nav button.active{background:transparent!important;color:#c783ff!important;}
+  .vf-mobile-nav button.active::before{content:"";position:absolute;top:-7px;left:22%;right:22%;height:2px;border-radius:2px;background:linear-gradient(90deg,#963bff,#d45cff);box-shadow:0 0 9px rgba(150,59,255,.65);}
+  .vf-mobile-nav button .nav-icon{font-size:20px!important;}
+}
+@media(max-width:380px){
+  #dashboard .vf-tool-shortcuts button{flex-basis:98px!important;width:98px!important;min-width:98px!important;}
 }
 
 </style>
