@@ -1665,7 +1665,7 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
     <section class="vf-quick-prompt" aria-labelledby="vfQuickTitle">
       <div class="vf-section-title"><h2 id="vfQuickTitle">Quick Prompt</h2><span>✦</span></div>
       <textarea id="vfQuickPromptInput" rows="3" placeholder="Describe what you want to create..."></textarea>
-      <div class="vf-prompt-bottom"><span class="vf-prompt-hint">Bring your idea to life</span><button type="button" id="vfQuickGenerate">✦ Generate</button></div>
+      <div class="vf-prompt-bottom"><button type="button" id="vfQuickGenerate">✦ Generate</button></div>
       <div class="vf-mode-pills" role="group" aria-label="Choose creation type">
         <button type="button" class="selected" data-vf-mode="image" aria-pressed="true">▧ Image</button>
         <button type="button" data-vf-mode="video" aria-pressed="false">▷ Video</button>
@@ -1678,6 +1678,7 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
       <button type="button" onclick="openQuickPage('voice')"><span>▥</span>Voice Studio</button>
       <button type="button" onclick="openQuickPage('character')"><span>♙</span>Characters</button>
       <button type="button" onclick="openQuickPage('photo')"><span>✧</span>Enhance</button>
+      <button type="button" onclick="openQuickPage('video-ai')"><span>✦</span>Video Studio</button>
     </section>
     <section class="vf-jump-section">
       <div class="vf-section-heading"><h2>Jump Back In</h2><button type="button" onclick="openQuickPage('creations')">View all →</button></div>
@@ -5481,6 +5482,54 @@ if (accountSaveButton) {
   #videoEditor .ve-top-actions button{padding:6px 7px;font-size:8px}
   #videoEditor .ve-tool{min-width:51px}
   #videoEditor .ve-monitor{min-height:170px}
+}
+
+
+
+/* VEAFLOW mobile dashboard reference-match refinement — mobile only */
+@media (max-width:700px){
+  #dashboard>.vf-mobile-home{max-width:100%;}
+  #dashboard .vf-mobile-topbar{height:54px;margin-bottom:12px;padding:0 1px;}
+  #dashboard .vf-mobile-brand{font-size:17px;gap:8px;}
+  #dashboard .vf-brand-mark{width:30px;height:30px;}
+  /* Keep the existing Generate button in its current position and preserve its handler. */
+  #dashboard .vf-quick-prompt{padding:13px;border-radius:17px;margin-bottom:0;}
+  #dashboard .vf-section-title h2{font-size:16px;}
+  #dashboard #vfQuickPromptInput{height:86px!important;min-height:86px!important;max-height:86px!important;resize:none!important;margin-top:9px;padding:11px 12px;font-size:13px;}
+  #dashboard .vf-prompt-bottom{justify-content:flex-end;margin-top:8px;min-height:38px;}
+  #dashboard .vf-prompt-bottom .vf-prompt-hint{display:none!important;}
+  #dashboard .vf-prompt-bottom button{min-height:39px;padding:9px 14px;border-radius:10px;}
+  #dashboard .vf-mode-pills{gap:6px;margin-top:10px;}
+  #dashboard .vf-mode-pills button{min-height:35px;font-size:10px;padding:5px 2px;}
+  /* Five studio shortcuts stay on one row, as requested. */
+  #dashboard .vf-tool-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 19px;}
+  #dashboard .vf-tool-shortcuts button{min-width:0;min-height:68px;padding:6px 1px;gap:6px;border-radius:12px;font-size:9px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;}
+  #dashboard .vf-tool-shortcuts button span{font-size:20px;}
+  /* Recent work is a horizontal swipe carousel, not a two-column grid. */
+  #dashboard .vf-jump-section{margin-bottom:18px;}
+  #dashboard .vf-section-heading{margin-bottom:9px;}
+  #dashboard .vf-section-heading h2{font-size:16px;}
+  #dashboard .vf-jump-list{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:1px 1px 5px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;}
+  #dashboard .vf-jump-list::-webkit-scrollbar{display:none;}
+  #dashboard .vf-jump-card{flex:0 0 218px;width:218px;min-height:66px;scroll-snap-align:start;padding:7px;border-radius:12px;}
+  #dashboard .vf-jump-empty{flex:0 0 100%;width:100%;min-height:70px;padding:13px;border-radius:12px;}
+  #dashboard .vf-jump-thumb{width:46px;height:46px;flex-basis:46px;}
+  #dashboard .vf-jump-copy strong{font-size:10px;}
+  #dashboard .vf-jump-copy small{font-size:9px;}
+  /* Compact workflow rows like the supplied reference. */
+  #dashboard .vf-workflows{gap:7px;margin-bottom:8px;}
+  #dashboard .vf-workflow{min-height:68px;padding:9px 11px;gap:10px;border-radius:12px;}
+  #dashboard .vf-workflow-icon{width:36px;height:36px;flex-basis:36px;font-size:18px;}
+  #dashboard .vf-workflow strong{font-size:12px;}
+  #dashboard .vf-workflow small{font-size:10px;line-height:1.25;}
+  #dashboard .vf-mobile-nav{min-height:66px;}
+}
+@media (max-width:380px){
+  #dashboard .vf-tool-shortcuts{gap:4px;}
+  #dashboard .vf-tool-shortcuts button{font-size:8px;min-height:65px;}
+  #dashboard .vf-tool-shortcuts button span{font-size:18px;}
+  #dashboard .vf-jump-card{flex-basis:205px;width:205px;}
+  #dashboard .vf-mode-pills button{font-size:9px;}
 }
 
 </style>
