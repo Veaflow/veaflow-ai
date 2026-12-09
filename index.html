@@ -1519,6 +1519,75 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 }
 </style>
 
+
+<style id="veaflow-capcut-inspired-mobile">
+/* Mobile-only editing layout: desktop editor remains untouched. */
+.ve-mobile-dock{display:none}
+@media(max-width:700px){
+  #videoEditor{display:flex;flex-direction:column;gap:0;margin:0 -7px;border:0;border-radius:0;min-height:calc(100dvh - 104px);background:#08080d;padding-bottom:env(safe-area-inset-bottom)}
+  #videoEditor .ve-editor-topbar{order:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:10px 12px;background:#09090f;border-bottom:1px solid #24212b;position:sticky;top:0;z-index:20}
+  #videoEditor .ve-editor-brand{min-width:0;gap:7px}
+  #videoEditor .ve-editor-mark{width:29px;height:29px;font-size:16px;border-radius:9px}
+  #videoEditor .ve-editor-brand strong{font-size:10px;letter-spacing:.7px;white-space:nowrap}
+  #videoEditor .ve-editor-brand small{font-size:7px;letter-spacing:1.3px}
+  #videoEditor .ve-project-name{order:initial;min-width:0;align-items:flex-start;gap:0}
+  #videoEditor .ve-project-name input{max-width:100%;padding:2px 0;text-align:left;font-size:12px}
+  #videoEditor .ve-project-name span{font-size:8px}
+  #videoEditor .ve-top-actions{width:auto;margin:0;gap:0}
+  #videoEditor .ve-top-actions .ve-quiet-btn{display:none}
+  #videoEditor .ve-top-actions .ve-export-btn{min-height:38px;padding:8px 11px;border-radius:10px;font-size:10px;white-space:nowrap}
+  #videoEditor .ve-editor-toolbar{display:none!important}
+  #videoEditor .ve-editor-main{display:contents}
+  #videoEditor .ve-preview-panel{order:1;padding:9px 10px 7px;background:#08080d}
+  #videoEditor .ve-preview-panel .ve-panel-heading{display:none}
+  #videoEditor .ve-monitor-wrap{min-height:0;padding:7px;border:0;border-radius:0;background:transparent}
+  #videoEditor .ve-monitor{width:auto;max-width:100%;height:min(39vh,330px);min-height:190px;max-height:330px;aspect-ratio:16/9;border:0;border-radius:8px;background:#000}
+  #videoEditor .ve-monitor[data-aspect="9:16"]{height:min(39vh,330px);width:auto;max-width:100%;aspect-ratio:9/16}
+  #videoEditor .ve-monitor[data-aspect="1:1"]{height:min(39vh,330px);width:auto;max-width:100%;aspect-ratio:1}
+  #videoEditor .ve-transport{padding:8px 3px 2px;gap:11px}
+  #videoEditor .ve-transport button{width:34px;height:34px;padding:0;border:0;background:#1c1a22;border-radius:50%;font-size:12px}
+  #videoEditor .ve-transport .ve-play-button{width:39px;height:39px;background:#f32650;color:white}
+  #videoEditor .ve-timecode{font-size:10px;color:#c9c3d0}
+  #videoEditor .ve-preview-label,#videoEditor .ve-transport-spacer{display:none}
+  #videoEditor .ve-timeline-panel{order:2;margin:0;padding:9px 10px 12px;background:#0b0a10;border-top:1px solid #24212b;border-radius:0}
+  #videoEditor .ve-timeline-heading{align-items:center;margin-bottom:5px}
+  #videoEditor .ve-timeline-heading .ve-kicker{display:none}
+  #videoEditor .ve-timeline-heading h3{font-size:12px;margin:0;color:#e9e4ef}
+  #videoEditor .ve-timeline-actions{gap:5px}
+  #videoEditor .ve-timeline-actions button{min-width:31px;min-height:30px;padding:4px 8px;border-radius:7px;font-size:11px;background:#201d27;border-color:#38313f}
+  #videoEditor #veDelete{font-size:0;min-width:31px}
+  #videoEditor #veDelete:after{content:'⌫';font-size:15px}
+  #videoEditor .ve-timeline-actions span{font-size:8px;min-width:28px}
+  #videoEditor .ve-ruler{min-width:680px;height:19px;margin-left:0}
+  #videoEditor .ve-ruler-scroll{margin-left:0}
+  #videoEditor .ve-timeline-content{min-width:680px;padding-bottom:5px}
+  #videoEditor .ve-track-row{grid-template-columns:37px minmax(0,1fr);min-height:43px}
+  #videoEditor .ve-track-name{justify-content:center;padding:0;background:#111018;font-size:0}
+  #videoEditor .ve-track-name b{font-size:13px}
+  #videoEditor .ve-track-lane{min-height:42px;background:repeating-linear-gradient(90deg,#14121b 0,#14121b 31px,#1b1822 32px)}
+  #videoEditor .ve-track-empty{left:8px;top:14px;font-size:8px}
+  #videoEditor .ve-timeline-clip{top:5px;height:31px;min-width:48px;border-radius:5px;font-size:8px;padding:0 6px;touch-action:pan-x}
+  #videoEditor .ve-playhead{left:37px}
+  #videoEditor .ve-timeline-footer{font-size:8px;padding-top:6px}
+  #videoEditor .ve-timeline-footer span:first-child{display:none}
+  #videoEditor .ve-mobile-dock{order:3;display:flex;gap:4px;overflow-x:auto;overscroll-behavior-x:contain;padding:9px 8px calc(10px + env(safe-area-inset-bottom));background:#121018;border-top:1px solid #302838;border-bottom:1px solid #302838;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #videoEditor .ve-mobile-dock::-webkit-scrollbar{display:none}
+  #videoEditor .ve-mobile-dock button{flex:0 0 62px;min-width:62px;min-height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:10px;background:transparent;color:#c8c0d0;font-size:9px;touch-action:manipulation}
+  #videoEditor .ve-mobile-dock button b{font-size:19px;font-weight:500;line-height:1;color:#eee8f5}
+  #videoEditor .ve-mobile-dock button:active,#videoEditor .ve-mobile-dock button.active{background:#34203f;color:#e2b4ff}
+  #videoEditor .ve-mobile-dock button.active b{color:#d69bff}
+  #videoEditor .ve-media-panel{order:4;display:none;padding:12px;background:#100d15;border-top:1px solid #302838}
+  #videoEditor .ve-media-panel.mobile-open{display:block}
+  #videoEditor .ve-media-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}
+  #videoEditor .ve-properties-panel{order:5;display:none;padding:12px;background:#100d15;border-top:1px solid #302838}
+  #videoEditor .ve-properties-panel.mobile-open{display:block}
+  #videoEditor .ve-inspector{grid-template-columns:1fr 1fr;gap:9px}
+  #videoEditor .ve-inspector-title,#videoEditor .ve-apply-btn{grid-column:1/-1}
+  #videoEditor .ve-editor-status{order:6;padding:7px 10px;font-size:8px;background:#09080d}
+  #videoEditor button,#videoEditor label{touch-action:manipulation}
+}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -2086,6 +2155,17 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
       </div>
       <div class="ve-timeline-footer"><span>Drag clips to reorder within a track • Select a clip to edit</span><span id="veTimelineDuration">00:00 total</span></div>
     </section>
+    <nav class="ve-mobile-dock" aria-label="Mobile editing tools">
+      <button type="button" data-mobile-action="media"><b>＋</b><span>Add</span></button>
+      <button type="button" data-mobile-action="audio"><b>♫</b><span>Audio</span></button>
+      <button type="button" data-mobile-action="text"><b>T</b><span>Text</span></button>
+      <button type="button" data-mobile-action="split"><b>✂</b><span>Split</span></button>
+      <button type="button" data-mobile-action="edit"><b>☷</b><span>Edit</span></button>
+      <button type="button" data-mobile-action="effects"><b>✧</b><span>Effects</span></button>
+      <button type="button" data-mobile-action="filters"><b>◐</b><span>Filters</span></button>
+      <button type="button" data-mobile-action="undo"><b>↶</b><span>Undo</span></button>
+      <button type="button" data-mobile-action="delete"><b>⌫</b><span>Delete</span></button>
+    </nav>
     <div class="ve-editor-status" id="veEditorStatus" aria-live="polite">Ready. Import media to start your project. Projects are saved in this browser.</div>
   </div>
 </section>
@@ -5421,6 +5501,39 @@ if (accountSaveButton) {
     }catch(e){host.innerHTML='<div class="vf-jump-empty">Your saved projects will appear here when your library is available.</div>';console.warn('VEAFLOW Jump Back In:',e);}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',loadJumpBackIn,{once:true});else loadJumpBackIn();
+})();
+</script>
+
+
+<script id="veaflow-mobile-dock-actions">
+(function(){
+  function initMobileEditorDock(){
+    const root=document.getElementById('videoEditor');if(!root||root.dataset.mobileDockReady)return;root.dataset.mobileDockReady='1';
+    const media=root.querySelector('.ve-media-panel'),props=root.querySelector('.ve-properties-panel');
+    const buttons=root.querySelectorAll('[data-mobile-action]');
+    function closePanels(except){if(media&&except!=='media')media.classList.remove('mobile-open');if(props&&except!=='props')props.classList.remove('mobile-open');}
+    function reveal(el){if(!el)return;el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    buttons.forEach(btn=>btn.addEventListener('click',()=>{
+      const action=btn.dataset.mobileAction;buttons.forEach(b=>b.classList.toggle('active',b===btn));
+      if(action==='media'||action==='audio'){
+        closePanels('media');if(media)media.classList.toggle('mobile-open');
+        if(action==='audio'){const filter=root.querySelector('[data-ve-filter="audio"]');if(filter)filter.click();}
+        if(media)reveal(media);
+      }else if(action==='text'){
+        closePanels();const add=root.querySelector('#veAddText');if(add)add.click();
+      }else if(action==='split'){
+        closePanels();const split=root.querySelector('#veSplit');if(split)split.click();
+      }else if(action==='undo'){
+        const undo=root.querySelector('#veUndo');if(undo)undo.click();
+      }else if(action==='delete'){
+        const del=root.querySelector('#veDelete');if(del)del.click();
+      }else if(action==='edit'||action==='effects'||action==='filters'){
+        closePanels('props');if(props)props.classList.toggle('mobile-open');
+        if(props)reveal(props);
+      }
+    }));
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initMobileEditorDock);else initMobileEditorDock();
 })();
 </script>
 
