@@ -1599,6 +1599,44 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 @media(max-width:700px){#videoEditor .ve-timeline-panel{overflow:hidden}#videoEditor .ve-track-name{width:70px;min-width:70px;max-width:70px}#videoEditor .ve-track-row{grid-template-columns:70px minmax(0,1fr)}#videoEditor .ve-playhead{left:70px!important}#videoEditor .ve-trim-handle{width:15px}#videoEditor .ve-mobile-dock{position:sticky;bottom:0;z-index:20;overflow-x:auto;justify-content:flex-start;scroll-snap-type:x proximity;padding-bottom:calc(8px + env(safe-area-inset-bottom));}#videoEditor .ve-mobile-dock button{flex:0 0 64px;scroll-snap-align:start;min-height:58px}}
 </style>
 
+
+<style id="vf-mobile-reference-detail-match">
+@media (max-width: 700px) {
+  /* Match the reference navigation: no filled pill behind the active tab. */
+  .vf-mobile-nav button.active {
+    background: transparent !important;
+    color: #c77aff !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    position: relative !important;
+  }
+  .vf-mobile-nav button.active::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    border-radius: 2px;
+    background: #b95cff;
+    box-shadow: 0 0 10px rgba(185,92,255,.55);
+  }
+  .vf-mobile-nav button.active .nav-icon { color: #c77aff !important; }
+  /* Keep the five approved studio shortcuts together on one row. */
+  #dashboard .vf-tool-shortcuts {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    overflow: visible !important;
+  }
+  #dashboard .vf-tool-shortcuts button {
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="app">
