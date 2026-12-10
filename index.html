@@ -1674,11 +1674,11 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
       </div>
     </section>
     <section class="vf-tool-shortcuts" aria-label="Quick tools">
-      <button type="button" onclick="openQuickPage('editor')"><span>✂</span>Editor</button>
-      <button type="button" onclick="openQuickPage('voice')"><span>▥</span>Voice Studio</button>
-      <button type="button" onclick="openQuickPage('character')"><span>♙</span>Characters</button>
-      <button type="button" onclick="openQuickPage('photo')"><span>✧</span>Enhance</button>
-      <button type="button" onclick="openQuickPage('video-ai')"><span>✦</span>Video Studio</button>
+      <button type="button" onclick="openQuickPage('editor')"><span class="vf-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8 7.5 12 9M8 16.5 20 7M13.5 12l6.5 6.5"/></svg></span>Editor</button>
+      <button type="button" onclick="openQuickPage('voice')"><span class="vf-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 9v6M23 11v2"/></svg></span>Voice Studio</button>
+      <button type="button" onclick="openQuickPage('character')"><span class="vf-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.6 3.2-5.5 7-5.5s6.3 1.9 7 5.5"/><circle cx="12" cy="12" r="10"/></svg></span>Characters</button>
+      <button type="button" onclick="openQuickPage('photo')"><span class="vf-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15ZM5 2l.7 1.6L7 4l-1.3.4L5 6l-.7-1.6L3 4l1.3-.4L5 2Z"/></svg></span>Enhance</button>
+      <button type="button" onclick="openQuickPage('video-ai')"><span class="vf-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span>Video Studio</button>
     </section>
     <section class="vf-jump-section">
       <div class="vf-section-heading"><h2>Jump Back In</h2><button type="button" onclick="openQuickPage('creations')">View all →</button></div>
@@ -1746,8 +1746,8 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   </div>
   <div class="mh-shortcuts" aria-label="Quick tools">
     <button type="button" onclick="openQuickPage('voice')"><span>♫</span>Voice</button>
-    <button type="button" onclick="openQuickPage('editor')"><span>✂</span>Editor</button>
-    <button type="button" onclick="openQuickPage('character')"><span>♙</span>Characters</button>
+    <button type="button" onclick="openQuickPage('editor')"><span class="vf-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8 7.5 12 9M8 16.5 20 7M13.5 12l6.5 6.5"/></svg></span>Editor</button>
+    <button type="button" onclick="openQuickPage('character')"><span class="vf-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.7-3.6 3.2-5.5 7-5.5s6.3 1.9 7 5.5"/><circle cx="12" cy="12" r="10"/></svg></span>Characters</button>
   </div>
   <section class="mh-recent" id="mobileRecentCreations" aria-labelledby="mobileRecentTitle">
     <div class="mh-recent-head"><div><span class="mh-kicker">YOUR CREATIVE LIBRARY</span><h3 id="mobileRecentTitle">Recent Creations</h3></div><button type="button" onclick="openQuickPage('creations')">See all <span aria-hidden="true">→</span></button></div>
@@ -2744,10 +2744,10 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 </main>
 </div>
 <nav class="mobile vf-mobile-nav" aria-label="Mobile main navigation">
-  <button class="active" type="button" data-vf-dest="dashboard" aria-current="page"><span class="nav-icon">⌂</span><span>Home</span></button>
-  <button type="button" data-vf-dest="create"><span class="nav-icon">▦</span><span>Studios</span></button>
-  <button type="button" data-vf-dest="creations"><span class="nav-icon">▤</span><span>Library</span></button>
-  <button type="button" data-vf-dest="account"><span class="nav-icon">◎</span><span>Profile</span></button>
+  <button class="active" type="button" data-vf-dest="dashboard" aria-current="page"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></span><span>Home</span></button>
+  <button type="button" data-vf-dest="create"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span>Studios</span></button>
+  <button type="button" data-vf-dest="creations"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M5 4h14M7 2h10"/></svg></span><span>Library</span></button>
+  <button type="button" data-vf-dest="account"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c.8-3.6 3.1-5.5 7-5.5s6.2 1.9 7 5.5"/><circle cx="12" cy="12" r="10"/></svg></span><span>Profile</span></button>
 </nav>
 <script>
 const buttons=document.querySelectorAll('[data-page]');
@@ -5521,7 +5521,7 @@ veaflowUpdateCustomerProfile();
   #dashboard .vf-workflow-icon{width:36px;height:36px;flex-basis:36px;font-size:18px;}
   #dashboard .vf-workflow strong{font-size:12px;}
   #dashboard .vf-workflow small{font-size:10px;line-height:1.25;}
-  #dashboard .vf-mobile-nav{min-height:66px;}
+  #dashboard ~ .vf-mobile-nav, .vf-mobile-nav{min-height:66px;}
 }
 @media (max-width:380px){
   #dashboard .vf-tool-shortcuts{gap:4px;}
@@ -5642,3 +5642,20 @@ veaflowUpdateCustomerProfile();
 </body>
 
 </html>
+
+
+/* Reference-matched mobile shortcut buttons and bottom navigation. Desktop untouched. */
+@media(max-width:700px){
+  #dashboard .vf-tool-shortcuts{display:flex!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 6px!important;margin:12px -1px 17px!important;scrollbar-width:none!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;}
+  #dashboard .vf-tool-shortcuts::-webkit-scrollbar{display:none!important;}
+  #dashboard .vf-tool-shortcuts button{flex:0 0 23.5%!important;min-width:88px!important;max-width:116px!important;min-height:72px!important;padding:8px 5px!important;gap:7px!important;border:1px solid rgba(170,145,195,.20)!important;border-radius:16px!important;background:linear-gradient(145deg,#201b2b 0%,#17131f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 3px 10px rgba(0,0,0,.12)!important;color:#f3eff8!important;font-size:12px!important;font-weight:600!important;line-height:1.15!important;white-space:nowrap!important;scroll-snap-align:start;}
+  #dashboard .vf-tool-shortcuts button .vf-shortcut-icon{display:grid!important;place-items:center;width:30px;height:30px;font-size:0!important;color:#c98aff!important;text-shadow:0 0 13px rgba(150,59,255,.38)!important;}
+  #dashboard .vf-tool-shortcuts button .vf-shortcut-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(150,59,255,.22));}
+  #dashboard ~ .vf-mobile-nav, .vf-mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;padding:0 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(25,21,33,.97)!important;border-top:1px solid rgba(157,139,176,.18)!important;backdrop-filter:blur(22px);}
+  .vf-mobile-nav button{position:relative!important;min-height:66px!important;padding:9px 2px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#91899d!important;gap:4px!important;font-size:11px!important;font-weight:550!important;}
+  .vf-mobile-nav button.active{background:transparent!important;color:#c77cff!important;}
+  .vf-mobile-nav button.active:before{content:"";position:absolute;top:0;left:18%;right:18%;height:2px;border-radius:0 0 3px 3px;background:#bd63ff;box-shadow:0 0 11px rgba(181,91,255,.75);}
+  .vf-mobile-nav button .nav-icon{display:grid;place-items:center;width:26px;height:26px;font-size:0!important;color:inherit!important;}
+  .vf-mobile-nav button .nav-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .vf-mobile-nav button.active .nav-icon svg{fill:currentColor;stroke:currentColor;}
+}
