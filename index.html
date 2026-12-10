@@ -2488,10 +2488,7 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   <p class="sub" id="authCardIntro">Sign in or create an account to enter your creative workspace.</p>
   <button class="btn secondary" id="authPromptClose" type="button" style="width:100%;margin:0 0 12px;">Continue browsing</button>
 
-  <div id="authRegisterFields">
-    <label for="authName">Display name</label>
-    <input id="authName" type="text" placeholder="Enter your name">
-  </div>
+  <div id="authRegisterFields" aria-hidden="true" style="display:none"></div>
 
   <label for="authEmail">Email address</label>
   <input id="authEmail" type="email" placeholder="Enter your email">
@@ -2504,9 +2501,7 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
     <button class="btn" id="authLogin" type="button">Sign In</button>
     <button class="btn secondary" id="authLogout" type="button" style="display:none;">Sign Out</button>
 	  
-<button class="btn secondary" id="authResendVerification" type="button">
-  Resend Verification Code
-</button>
+<button class="btn secondary" id="authResendVerification" type="button" style="display:none" aria-hidden="true">Send a new code</button>
 
   </div>
 
@@ -2515,49 +2510,36 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 </div>
 
   <h2>My Account</h2>
-  <p class="muted">Manage your VEAFLOW AI identity and account information.</p>
+  <p class="muted">Manage your sign-in, profile and account activity.</p>
 
-  <div class="card">
-    <h3>Profile information</h3>
-    <p class="sub">Your personal workspace identity.</p>
-
-    <label for="accountName">Display name</label>
-    <input id="accountName" type="text" placeholder="Enter your name">
-
-    <label for="accountEmail">Email address</label>
-    <input id="accountEmail" type="email" placeholder="Enter your email">
-
-    <button class="btn" id="saveAccount" type="button">
-      Save Profile
-    </button>
-
-    <p id="accountStatus" class="sub"></p>
+  <div class="card" id="accountProfileCard">
+    <h3>My Profile</h3>
+    <p class="sub">Your display name is created automatically from your email address.</p>
+    <p><strong id="accountDisplayName">Your VEAFLOW profile</strong></p>
   </div>
 
-  <div class="card">
-  <h3>Membership & Account Status</h3>
+  <div class="card" id="accountSecurityCard">
+    <h3>Sign In &amp; Security</h3>
+    <p class="sub">Email verification is required when creating an account and each time you sign in. Active sessions last up to seven days.</p>
+    <p><strong>Email address</strong></p>
+    <p class="sub" id="accountProfileEmail">Sign in to view your account email.</p>
+    <p id="accountSessionStatus" class="sub">You are browsing as a guest.</p>
+  </div>
 
-  <p>Current plan: <strong>Free Preview</strong></p>
+  <div class="card" id="accountCreditsCard">
+    <h3>Credits &amp; Payments</h3>
+    <p class="sub">View your available creative credits and payment activity.</p>
+    <button class="btn secondary" type="button" onclick="openQuickPage('plans')">View Credits &amp; Plans</button>
+  </div>
 
-  <p class="sub">
-    Your VEAFLOW AI workspace is currently running in preview mode.
-  </p>
-
-  <p>Account type: Browser Preview</p>
-
-  <p>
-    Account status:
-    <strong style="color:#22C55E;">Active</strong>
-  </p>
-
-  <p class="sub">
-    Your saved profile and creations are currently stored locally
-    in this browser.
-  </p>
-</div>
+  <div class="card" id="accountSettingsCard">
+    <h3>Account Settings</h3>
+    <p class="sub">Manage your active session and sign out securely.</p>
+    <button class="btn secondary" type="button" onclick="document.getElementById('authLogout').click()">Sign Out</button>
+  </div>
 </section>
 	
-<section class="section" id="verifyEmail" style="display:none;">
+<section class="section" id="verifyEmail" style="display:none;" aria-hidden="true">
   <div class="card">
     <h2>Verify Your Email</h2>
     <p class="sub">Enter the six-digit code sent to your email address. The code expires after 10 minutes.</p>
@@ -2566,7 +2548,7 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
     <input id="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
     <div class="actions">
       <button class="btn" id="verifyEmailButton" type="button">Verify Email</button>
-      <button class="btn secondary" id="verificationResendButton" type="button">Resend Code</button>
+      <button class="btn secondary" id="verificationResendButton" type="button">Send a new code</button>
     </div>
     <p id="verificationStatus" class="sub" aria-live="polite">Check your inbox for the verification code.</p>
   </div>
@@ -4876,25 +4858,21 @@ function veaflowUpdateCustomerProfile() {
 
   if (!profileName) return;
 
-  const savedAccount = JSON.parse(
-    localStorage.getItem('veaflowAccount') || '{}'
-  );
-
-  profileName.textContent = savedAccount.name
-    ? 'Welcome, ' + savedAccount.name
-    : 'Welcome to VEAFLOW AI';
+  const savedAccount = JSON.parse(localStorage.getItem('veaflowAccount') || '{}');
+  const email = String(savedAccount.email || '').trim();
+  const localPart = email.split('@')[0] || '';
+  const displayName = String(savedAccount.name || localPart)
+    .replace(/[._-]+/g, ' ').trim().split(/\s+/).filter(Boolean)
+    .map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(' ');
+  profileName.textContent = displayName ? 'Welcome, ' + displayName : 'Welcome to VEAFLOW AI';
+  const accountName = document.getElementById('accountDisplayName');
+  const accountEmail = document.getElementById('accountProfileEmail');
+  if (accountName) accountName.textContent = displayName || 'Your VEAFLOW profile';
+  if (accountEmail) accountEmail.textContent = email || 'Sign in to view your account email.';
 }
 
 veaflowUpdateCustomerProfile();
 
-const accountSaveButton = document.getElementById('saveAccount');
-
-if (accountSaveButton) {
-  accountSaveButton.addEventListener(
-    'click',
-    veaflowUpdateCustomerProfile
-  );
-}
 </script>
 	
 <script>
@@ -4902,7 +4880,7 @@ if (accountSaveButton) {
 (function () {
   const AUTH = "https://auth.veaflow.com";
   const $ = (id) => document.getElementById(id);
-  const nameInput = $("authName");
+  const nameInput = null;
   const emailInput = $("authEmail");
   const passwordInput = $("authPassword");
   const registerButton = $("authRegister");
@@ -4919,7 +4897,7 @@ if (accountSaveButton) {
   const verifyEmailButton = $("verifyEmailButton");
   const verificationResendButton = $("verificationResendButton");
 
-  if (!nameInput || !emailInput || !passwordInput || !registerButton || !loginButton ||
+  if (!emailInput || !passwordInput || !registerButton || !loginButton ||
       !logoutButton || !resendVerificationButton || !status || !userInfo || !registerFields) return;
 
   function showStatus(message) { status.textContent = message; }
@@ -4935,6 +4913,7 @@ if (accountSaveButton) {
     }
     if (verificationStatus) verificationStatus.textContent = message || "Enter the six-digit code sent to your email.";
     verificationSection.style.display = "block";
+    verificationSection.setAttribute("aria-hidden", "false");
     const appShell = document.querySelector(".app");
     if (appShell) appShell.classList.add("auth-required", "auth-verification");
     if (typeof openQuickPage === "function") openQuickPage("verifyEmail");
@@ -4948,7 +4927,7 @@ if (accountSaveButton) {
     registerButton.style.display = "inline-block";
     loginButton.style.display = "inline-block";
     logoutButton.style.display = "none";
-    resendVerificationButton.style.display = "inline-block";
+    resendVerificationButton.style.display = "none";
     const authTitle = $("authCardTitle");
     const authIntro = $("authCardIntro");
     if (authTitle) authTitle.textContent = "Sign in to continue";
@@ -5001,8 +4980,12 @@ if (accountSaveButton) {
     if (authTitle) authTitle.textContent = "You’re signed in";
     if (authIntro) authIntro.textContent = "Your VEAFLOW AI account is active. You can safely sign out from here.";
     userInfo.textContent = "Signed in as " + (user.email || "");
+    const sessionStatus = $("accountSessionStatus");
+    const profileEmail = $("accountProfileEmail");
+    if (sessionStatus) sessionStatus.textContent = "Signed in. Your session remains active for up to seven days.";
+    if (profileEmail) profileEmail.textContent = user.email || "Email unavailable";
     showStatus("Account session active.");
-    if (verificationSection) verificationSection.style.display = "none";
+    if (verificationSection) { verificationSection.style.display = "none"; verificationSection.setAttribute("aria-hidden", "true"); }
     if (authWaiter) { const waiter = authWaiter; authWaiter = null; waiter.resolve(true); }
   }
 
@@ -5013,40 +4996,50 @@ if (accountSaveButton) {
     registerButton.style.display = "inline-block";
     loginButton.style.display = "inline-block";
     logoutButton.style.display = "none";
-    resendVerificationButton.style.display = "inline-block";
+    resendVerificationButton.style.display = "none";
     registerFields.style.display = "block";
     const authTitle = $("authCardTitle");
     const authIntro = $("authCardIntro");
     if (authTitle) authTitle.textContent = "Welcome to VEAFLOW AI";
     if (authIntro) authIntro.textContent = "Sign in or create an account to enter your creative workspace.";
     userInfo.textContent = "";
+    const sessionStatus = $("accountSessionStatus");
+    if (sessionStatus) sessionStatus.textContent = "You are browsing as a guest. Sign in when you use a protected feature.";
     const dashboardName = $("dashboardCustomerName");
     if (dashboardName) dashboardName.textContent = "Welcome to VEAFLOW AI";
   }
 
   async function resendCode(email) {
     if (!email) throw new Error("Please enter your email address first.");
+    if (verificationEmail?.dataset.flow === "login") {
+      const password = passwordInput.value;
+      if (!password) throw new Error("Enter your password again to request a new sign-in code.");
+      return authRequest("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
+    }
     return authRequest("/auth/resend-otp", { method: "POST", body: JSON.stringify({ email }) });
   }
 
   registerButton.addEventListener("click", async () => {
-    const name = nameInput.value.trim();
     const email = emailInput.value.trim();
     const password = passwordInput.value;
-    if (!name || !email || !password) { showStatus("Please enter your name, email and password."); return; }
-    if (password.length < 8) { showStatus("Please use a password with at least 8 characters."); return; }
+    if (!email || !password) { showStatus("Please enter your email and password."); return; }
+    if (password.length < 10) { showStatus("Please use a password with at least 10 characters."); return; }
     try {
       registerButton.disabled = true;
       showStatus("Creating your VEAFLOW AI account...");
       const data = await authRequest("/auth/register", {
-        method: "POST", body: JSON.stringify({ name, email, password })
+        method: "POST", body: JSON.stringify({ email, password })
       });
+      const name = email.split("@")[0].replace(/[._-]+/g, " ").trim().split(/\s+/).filter(Boolean).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
       localStorage.setItem("veaflowAccount", JSON.stringify({ name, email }));
       if (typeof window.veaflowUpdateCustomerProfile === "function") window.veaflowUpdateCustomerProfile();
-      showSignedOut();
-      userInfo.textContent = "Account created for " + email;
-      passwordInput.value = "";
-      showVerification(email, data.message || "Your account has been created. Enter the six-digit code sent to your email.");
+      if (data.emailSent === true) {
+        verificationEmail.dataset.flow = "register";
+        showVerification(email, data.message || "Your account has been created. Enter the six-digit code sent to your email.");
+      } else {
+        showSignedOut();
+        showStatus(data.message || "Your account was created, but the email code was not sent. Please try again shortly.");
+      }
     } catch (error) {
       showStatus(error.message);
     } finally {
@@ -5062,8 +5055,12 @@ if (accountSaveButton) {
       loginButton.disabled = true;
       showStatus("Signing in...");
       const data = await authRequest("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
-      showSignedIn(data.user || { email });
-      passwordInput.value = "";
+      if (data.verificationRequired && data.emailSent === true) {
+        verificationEmail.dataset.flow = "login";
+        showVerification(email, data.message || "A six-digit sign-in code has been sent to your email.");
+      } else {
+        showStatus(data.message || "Check your email for the sign-in code.");
+      }
     } catch (error) {
       showStatus(error.message);
       if (/verif/i.test(error.message)) showVerification(email, "Your email must be verified before signing in. Enter your latest six-digit code.");
@@ -5106,16 +5103,18 @@ if (accountSaveButton) {
     try {
       verifyEmailButton.disabled = true;
       if (verificationStatus) verificationStatus.textContent = "Verifying your email...";
-      const data = await authRequest("/auth/verify-otp", { method: "POST", body: JSON.stringify({ email, code: otp }) });
+      const flow = verificationEmail?.dataset.flow === "login" ? "login" : "register";
+      const endpoint = flow === "login" ? "/auth/verify-login-otp" : "/auth/verify-otp";
+      const data = await authRequest(endpoint, { method: "POST", body: JSON.stringify({ email, code: otp }) });
       if (verificationCode) verificationCode.value = "";
-      if (verificationStatus) verificationStatus.textContent = data.message || "Your email has been verified. You can now sign in.";
-      showStatus("Email verified successfully. Please sign in to continue.");
-      if (verificationSection) verificationSection.style.display = "none";
-      const appShell = document.querySelector(".app");
-      if (appShell) appShell.classList.remove("auth-required", "auth-verification", "auth-prompt");
-      if (typeof openQuickPage === "function") openQuickPage("account");
-      emailInput.value = email;
-      passwordInput.focus();
+      if (verificationSection) { verificationSection.style.display = "none"; verificationSection.setAttribute("aria-hidden", "true"); }
+      if (data.user || data.verified) {
+        showSignedIn(data.user || { email, emailVerified: true });
+        showStatus(flow === "login" ? "You are now signed in." : "Your email is verified and you are now signed in.");
+        if (typeof openQuickPage === "function") openQuickPage("account");
+      } else {
+        throw new Error("The code was accepted, but the session could not be confirmed. Please sign in again.");
+      }
     } catch (error) {
       if (verificationStatus) verificationStatus.textContent = error.message;
     } finally {
@@ -5232,7 +5231,7 @@ if (accountSaveButton) {
   if (!selector) return;
   const translations = {
     sw: {
-      'WORKSPACE':'ENEO KAZI','AI Dashboard':'Dashibodi ya AI','AI Image Studio':'Studio ya Picha za AI','AI Video Studio':'Studio ya Video za AI','Video Editor':'Kihariri Video','Character Studio':'Studio ya Wahusika','AI Voice Studio':'Studio ya Sauti za AI','My Creations':'Ubunifu Wangu','ACCOUNT':'AKAUNTI','My Account':'Akaunti Yangu','Settings':'Mipangilio','Payments & Plans':'Malipo na Mipango','Help & Support':'Msaada na Usaidizi','Home':'Nyumbani','Image':'Picha','Video':'Video','Voice':'Sauti','Creations':'Ubunifu','Appearance':'Mwonekano','Dark Theme':'Mandhari Meusi','Light Theme':'Mandhari Meupe','Workspace Language':'Lugha ya Eneo la Kazi','Workspace preferences':'Mapendeleo ya Eneo la Kazi','Customize how your VEAFLOW AI workspace looks.':'Badilisha mwonekano wa eneo lako la kazi la VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Dhibiti eneo lako la kazi la VEAFLOW AI.','Verify Your Email':'Thibitisha Barua Pepe Yako','Six-digit verification code':'Nambari ya uthibitisho yenye tarakimu sita','Verify Email':'Thibitisha Barua Pepe','Resend Code':'Tuma Nambari Tena','Settings':'Mipangilio','Please describe your idea first.':'Tafadhali eleza wazo lako kwanza.','Build a prompt first.':'Tengeneza prompt kwanza.','Prompt copied!':'Prompt imenakiliwa!','Generate AI Image':'Tengeneza Picha ya AI','Import Video':'Ingiza Video','Export Video':'Hamisha Video','Save Project':'Hifadhi Mradi','Trim':'Punguza','Split':'Gawanya','Merge':'Unganisha',
+      'WORKSPACE':'ENEO KAZI','AI Dashboard':'Dashibodi ya AI','AI Image Studio':'Studio ya Picha za AI','AI Video Studio':'Studio ya Video za AI','Video Editor':'Kihariri Video','Character Studio':'Studio ya Wahusika','AI Voice Studio':'Studio ya Sauti za AI','My Creations':'Ubunifu Wangu','ACCOUNT':'AKAUNTI','My Account':'Akaunti Yangu','Settings':'Mipangilio','Payments & Plans':'Malipo na Mipango','Help & Support':'Msaada na Usaidizi','Home':'Nyumbani','Image':'Picha','Video':'Video','Voice':'Sauti','Creations':'Ubunifu','Appearance':'Mwonekano','Dark Theme':'Mandhari Meusi','Light Theme':'Mandhari Meupe','Workspace Language':'Lugha ya Eneo la Kazi','Workspace preferences':'Mapendeleo ya Eneo la Kazi','Customize how your VEAFLOW AI workspace looks.':'Badilisha mwonekano wa eneo lako la kazi la VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Dhibiti eneo lako la kazi la VEAFLOW AI.','Verify Your Email':'Thibitisha Barua Pepe Yako','Six-digit verification code':'Nambari ya uthibitisho yenye tarakimu sita','Verify Email':'Thibitisha Barua Pepe','Resend Code':'Tuma nambari mpya','Settings':'Mipangilio','Please describe your idea first.':'Tafadhali eleza wazo lako kwanza.','Build a prompt first.':'Tengeneza prompt kwanza.','Prompt copied!':'Prompt imenakiliwa!','Generate AI Image':'Tengeneza Picha ya AI','Import Video':'Ingiza Video','Export Video':'Hamisha Video','Save Project':'Hifadhi Mradi','Trim':'Punguza','Split':'Gawanya','Merge':'Unganisha',
       'No saved images yet.':'Bado hakuna picha zilizohifadhiwa.',
       'No saved videos yet.':'Bado hakuna video zilizohifadhiwa.',
       'No saved voiceovers yet.':'Bado hakuna sauti zilizohifadhiwa.',
@@ -5244,7 +5243,7 @@ if (accountSaveButton) {
       'Could not delete this creation.':'Haikuwezekana kufuta kazi hii.',
     },
     fr: {
-      'WORKSPACE':'ESPACE DE TRAVAIL','AI Dashboard':'Tableau de bord IA','AI Image Studio':'Studio d’images IA','AI Video Studio':'Studio vidéo IA','Video Editor':'Éditeur vidéo','Character Studio':'Studio de personnages','AI Voice Studio':'Studio vocal IA','My Creations':'Mes créations','ACCOUNT':'COMPTE','My Account':'Mon compte','Settings':'Paramètres','Payments & Plans':'Paiements et forfaits','Help & Support':'Aide et assistance','Home':'Accueil','Image':'Image','Video':'Vidéo','Voice':'Voix','Creations':'Créations','Appearance':'Apparence','Dark Theme':'Thème sombre','Light Theme':'Thème clair','Workspace Language':'Langue de l’espace de travail','Workspace preferences':'Préférences de l’espace de travail','Customize how your VEAFLOW AI workspace looks.':'Personnalisez l’apparence de votre espace VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Gérez votre espace VEAFLOW AI.','Verify Your Email':'Vérifiez votre adresse e-mail','Six-digit verification code':'Code de vérification à six chiffres','Verify Email':'Vérifier l’e-mail','Resend Code':'Renvoyer le code','Please describe your idea first.':'Veuillez d’abord décrire votre idée.','Build a prompt first.':'Créez d’abord un prompt.','Prompt copied!':'Prompt copié !','Generate AI Image':'Générer une image IA','Import Video':'Importer une vidéo','Export Video':'Exporter la vidéo','Save Project':'Enregistrer le projet','Trim':'Rogner','Split':'Scinder','Merge':'Fusionner',
+      'WORKSPACE':'ESPACE DE TRAVAIL','AI Dashboard':'Tableau de bord IA','AI Image Studio':'Studio d’images IA','AI Video Studio':'Studio vidéo IA','Video Editor':'Éditeur vidéo','Character Studio':'Studio de personnages','AI Voice Studio':'Studio vocal IA','My Creations':'Mes créations','ACCOUNT':'COMPTE','My Account':'Mon compte','Settings':'Paramètres','Payments & Plans':'Paiements et forfaits','Help & Support':'Aide et assistance','Home':'Accueil','Image':'Image','Video':'Vidéo','Voice':'Voix','Creations':'Créations','Appearance':'Apparence','Dark Theme':'Thème sombre','Light Theme':'Thème clair','Workspace Language':'Langue de l’espace de travail','Workspace preferences':'Préférences de l’espace de travail','Customize how your VEAFLOW AI workspace looks.':'Personnalisez l’apparence de votre espace VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Gérez votre espace VEAFLOW AI.','Verify Your Email':'Vérifiez votre adresse e-mail','Six-digit verification code':'Code de vérification à six chiffres','Verify Email':'Vérifier l’e-mail','Resend Code':'Envoyer un nouveau code','Please describe your idea first.':'Veuillez d’abord décrire votre idée.','Build a prompt first.':'Créez d’abord un prompt.','Prompt copied!':'Prompt copié !','Generate AI Image':'Générer une image IA','Import Video':'Importer une vidéo','Export Video':'Exporter la vidéo','Save Project':'Enregistrer le projet','Trim':'Rogner','Split':'Scinder','Merge':'Fusionner',
       'No saved images yet.':'Aucune image enregistrée pour le moment.',
       'No saved videos yet.':'Aucune vidéo enregistrée pour le moment.',
       'No saved voiceovers yet.':'Aucun fichier audio enregistré pour le moment.',
@@ -5256,7 +5255,7 @@ if (accountSaveButton) {
       'Could not delete this creation.':'Impossible de supprimer cette création.',
     },
     es: {
-      'WORKSPACE':'ESPACIO DE TRABAJO','AI Dashboard':'Panel de IA','AI Image Studio':'Estudio de imágenes IA','AI Video Studio':'Estudio de vídeo IA','Video Editor':'Editor de vídeo','Character Studio':'Estudio de personajes','AI Voice Studio':'Estudio de voz IA','My Creations':'Mis creaciones','ACCOUNT':'CUENTA','My Account':'Mi cuenta','Settings':'Configuración','Payments & Plans':'Pagos y planes','Help & Support':'Ayuda y soporte','Home':'Inicio','Image':'Imagen','Video':'Vídeo','Voice':'Voz','Creations':'Creaciones','Appearance':'Apariencia','Dark Theme':'Tema oscuro','Light Theme':'Tema claro','Workspace Language':'Idioma del espacio de trabajo','Workspace preferences':'Preferencias del espacio de trabajo','Customize how your VEAFLOW AI workspace looks.':'Personaliza el aspecto de tu espacio de VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Administra tu espacio de VEAFLOW AI.','Verify Your Email':'Verifica tu correo electrónico','Six-digit verification code':'Código de verificación de seis dígitos','Verify Email':'Verificar correo','Resend Code':'Reenviar código','Please describe your idea first.':'Describe tu idea primero.','Build a prompt first.':'Crea un prompt primero.','Prompt copied!':'¡Prompt copiado!','Generate AI Image':'Generar imagen IA','Import Video':'Importar vídeo','Export Video':'Exportar vídeo','Save Project':'Guardar proyecto','Trim':'Recortar','Split':'Dividir','Merge':'Unir',
+      'WORKSPACE':'ESPACIO DE TRABAJO','AI Dashboard':'Panel de IA','AI Image Studio':'Estudio de imágenes IA','AI Video Studio':'Estudio de vídeo IA','Video Editor':'Editor de vídeo','Character Studio':'Estudio de personajes','AI Voice Studio':'Estudio de voz IA','My Creations':'Mis creaciones','ACCOUNT':'CUENTA','My Account':'Mi cuenta','Settings':'Configuración','Payments & Plans':'Pagos y planes','Help & Support':'Ayuda y soporte','Home':'Inicio','Image':'Imagen','Video':'Vídeo','Voice':'Voz','Creations':'Creaciones','Appearance':'Apariencia','Dark Theme':'Tema oscuro','Light Theme':'Tema claro','Workspace Language':'Idioma del espacio de trabajo','Workspace preferences':'Preferencias del espacio de trabajo','Customize how your VEAFLOW AI workspace looks.':'Personaliza el aspecto de tu espacio de VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'Administra tu espacio de VEAFLOW AI.','Verify Your Email':'Verifica tu correo electrónico','Six-digit verification code':'Código de verificación de seis dígitos','Verify Email':'Verificar correo','Resend Code':'Enviar un nuevo código','Please describe your idea first.':'Describe tu idea primero.','Build a prompt first.':'Crea un prompt primero.','Prompt copied!':'¡Prompt copiado!','Generate AI Image':'Generar imagen IA','Import Video':'Importar vídeo','Export Video':'Exportar vídeo','Save Project':'Guardar proyecto','Trim':'Recortar','Split':'Dividir','Merge':'Unir',
       'No saved images yet.':'Aún no hay imágenes guardadas.',
       'No saved videos yet.':'Aún no hay vídeos guardados.',
       'No saved voiceovers yet.':'Aún no hay locuciones guardadas.',
@@ -5268,7 +5267,7 @@ if (accountSaveButton) {
       'Could not delete this creation.':'No se pudo eliminar esta creación.',
     },
     ar: {
-      'WORKSPACE':'مساحة العمل','AI Dashboard':'لوحة تحكم الذكاء الاصطناعي','AI Image Studio':'استوديو الصور بالذكاء الاصطناعي','AI Video Studio':'استوديو الفيديو بالذكاء الاصطناعي','Video Editor':'محرر الفيديو','Character Studio':'استوديو الشخصيات','AI Voice Studio':'استوديو الصوت بالذكاء الاصطناعي','My Creations':'إبداعاتي','ACCOUNT':'الحساب','My Account':'حسابي','Settings':'الإعدادات','Payments & Plans':'المدفوعات والخطط','Help & Support':'المساعدة والدعم','Home':'الرئيسية','Image':'صورة','Video':'فيديو','Voice':'الصوت','Creations':'الإبداعات','Appearance':'المظهر','Dark Theme':'الوضع الداكن','Light Theme':'الوضع الفاتح','Workspace Language':'لغة مساحة العمل','Workspace preferences':'تفضيلات مساحة العمل','Customize how your VEAFLOW AI workspace looks.':'خصص مظهر مساحة عمل VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'إدارة مساحة عمل VEAFLOW AI.','Verify Your Email':'تحقق من بريدك الإلكتروني','Six-digit verification code':'رمز تحقق مكون من ستة أرقام','Verify Email':'تحقق من البريد الإلكتروني','Resend Code':'إعادة إرسال الرمز','Please describe your idea first.':'يرجى وصف فكرتك أولاً.','Build a prompt first.':'أنشئ مطالبة أولاً.','Prompt copied!':'تم نسخ المطالبة!','Generate AI Image':'إنشاء صورة بالذكاء الاصطناعي','Import Video':'استيراد فيديو','Export Video':'تصدير الفيديو','Save Project':'حفظ المشروع','Trim':'قص','Split':'تقسيم','Merge':'دمج',
+      'WORKSPACE':'مساحة العمل','AI Dashboard':'لوحة تحكم الذكاء الاصطناعي','AI Image Studio':'استوديو الصور بالذكاء الاصطناعي','AI Video Studio':'استوديو الفيديو بالذكاء الاصطناعي','Video Editor':'محرر الفيديو','Character Studio':'استوديو الشخصيات','AI Voice Studio':'استوديو الصوت بالذكاء الاصطناعي','My Creations':'إبداعاتي','ACCOUNT':'الحساب','My Account':'حسابي','Settings':'الإعدادات','Payments & Plans':'المدفوعات والخطط','Help & Support':'المساعدة والدعم','Home':'الرئيسية','Image':'صورة','Video':'فيديو','Voice':'الصوت','Creations':'الإبداعات','Appearance':'المظهر','Dark Theme':'الوضع الداكن','Light Theme':'الوضع الفاتح','Workspace Language':'لغة مساحة العمل','Workspace preferences':'تفضيلات مساحة العمل','Customize how your VEAFLOW AI workspace looks.':'خصص مظهر مساحة عمل VEAFLOW AI.','Manage your VEAFLOW AI workspace.':'إدارة مساحة عمل VEAFLOW AI.','Verify Your Email':'تحقق من بريدك الإلكتروني','Six-digit verification code':'رمز تحقق مكون من ستة أرقام','Verify Email':'تحقق من البريد الإلكتروني','Resend Code':'إرسال رمز جديد','Please describe your idea first.':'يرجى وصف فكرتك أولاً.','Build a prompt first.':'أنشئ مطالبة أولاً.','Prompt copied!':'تم نسخ المطالبة!','Generate AI Image':'إنشاء صورة بالذكاء الاصطناعي','Import Video':'استيراد فيديو','Export Video':'تصدير الفيديو','Save Project':'حفظ المشروع','Trim':'قص','Split':'تقسيم','Merge':'دمج',
       'No saved images yet.':'لا توجد صور محفوظة بعد.',
       'No saved videos yet.':'لا توجد مقاطع فيديو محفوظة بعد.',
       'No saved voiceovers yet.':'لا توجد تسجيلات صوتية محفوظة بعد.',
