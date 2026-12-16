@@ -1660,7 +1660,21 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   <div class="vf-mobile-home" id="vfMobileHome">
     <header class="vf-mobile-topbar">
       <div class="vf-mobile-brand"><span class="vf-brand-mark">✦</span><strong>VEAFLOW <em>AI</em></strong></div>
-      <div class="vf-top-actions"><button type="button" class="vf-credit-pill" onclick="openQuickPage('plans')" aria-label="View credits">◆ <span>Credits</span> <b>＋</b></button><button type="button" class="vf-notify" aria-label="Notifications" onclick="openQuickPage('account')">♧</button></div>
+      <div class="vf-top-actions">
+        <button type="button" class="vf-credit-pill" onclick="openQuickPage('plans')" aria-label="View credits">◆ <span>Credits</span> <b>＋</b></button>
+        <div class="vf-mobile-more-wrap">
+          <button type="button" class="vf-more-button" id="vfMobileMoreButton" aria-label="More options" aria-haspopup="true" aria-controls="vfMobileMoreMenu" aria-expanded="false" onclick="toggleMobileMoreMenu(event)"><span aria-hidden="true">⋮</span></button>
+          <div class="vf-mobile-more-menu" id="vfMobileMoreMenu" role="menu" aria-label="More VEAFLOW options" hidden>
+            <button type="button" role="menuitem" onclick="openMobileMoreTarget('help')"><span>?</span><span><strong>Help &amp; Support</strong><small>Guides, FAQs and contact</small></span></button>
+            <button type="button" role="menuitem" onclick="openMobileMoreTarget('tutorials')"><span>▷</span><span><strong>Tutorials</strong><small>Learn how to use VEAFLOW</small></span></button>
+            <button type="button" role="menuitem" onclick="openMobileMoreTarget('legal')"><span>§</span><span><strong>Legal &amp; Policies</strong><small>Terms and privacy information</small></span></button>
+            <div class="vf-more-divider" aria-hidden="true"></div>
+            <button type="button" role="menuitem" onclick="openMobileMoreTarget('settings')"><span>⚙</span><span><strong>Settings</strong><small>Appearance and language</small></span></button>
+            <button type="button" role="menuitem" onclick="openMobileMoreTarget('plans')"><span>◆</span><span><strong>Credits &amp; Plans</strong><small>View your credits and plans</small></span></button>
+            <button type="button" role="menuitem" onclick="openMobileMoreTarget('account')"><span>♙</span><span><strong>My Account</strong><small>Sign-in and account details</small></span></button>
+          </div>
+        </div>
+      </div>
     </header>
     <section class="vf-quick-prompt" aria-labelledby="vfQuickTitle">
       <div class="vf-section-title"><h2 id="vfQuickTitle">Quick Prompt</h2><span>✦</span></div>
@@ -2784,6 +2798,42 @@ function toggleQuickMenu(){
   menu.style.display=menu.style.display==='block'?'none':'block';
 }
 
+function toggleMobileMoreMenu(event){
+  if(event) event.stopPropagation();
+  const menu=document.getElementById('vfMobileMoreMenu');
+  const button=document.getElementById('vfMobileMoreButton');
+  if(!menu||!button) return;
+  const willOpen=menu.hidden;
+  menu.hidden=!willOpen;
+  button.setAttribute('aria-expanded',String(willOpen));
+}
+
+function closeMobileMoreMenu(){
+  const menu=document.getElementById('vfMobileMoreMenu');
+  const button=document.getElementById('vfMobileMoreButton');
+  if(menu) menu.hidden=true;
+  if(button) button.setAttribute('aria-expanded','false');
+}
+
+function openMobileMoreTarget(target){
+  closeMobileMoreMenu();
+  if(target==='tutorials'||target==='legal'){
+    openQuickPage('help');
+    const section=document.getElementById(target==='tutorials'?'veaflowTutorials':'veaflowLegal');
+    if(section) window.setTimeout(()=>section.scrollIntoView({behavior:'smooth',block:'start'}),60);
+    return;
+  }
+  openQuickPage(target);
+}
+
+document.addEventListener('click',event=>{
+  const wrap=document.querySelector('.vf-mobile-more-wrap');
+  if(wrap&&!wrap.contains(event.target)) closeMobileMoreMenu();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape') closeMobileMoreMenu();
+});
+
 function showVideoHub(){
   const hub = document.getElementById('videoHubView');
   const film = document.getElementById('filmStudioWorkspace');
@@ -2820,6 +2870,7 @@ function openQuickPage(id){
   if (id === 'video-ai') showVideoHub();
   if (id === 'creations') veaflowRenderCreations();
   document.getElementById('quickMenu').style.display='none';
+  closeMobileMoreMenu();
   let mobileDest='create';
   if(id==='dashboard') mobileDest='dashboard';
   else if(id==='creations') mobileDest='creations';
@@ -5388,7 +5439,18 @@ veaflowUpdateCustomerProfile();
   .vf-mobile-brand{display:flex;align-items:center;gap:9px;font-size:18px;letter-spacing:-.55px}.vf-mobile-brand em{font-style:normal;color:#ed3e9a}
   .vf-brand-mark{width:31px;height:31px;border-radius:10px;background:linear-gradient(140deg,#963bff,#f32650);display:grid;place-items:center;color:white;font-size:20px;box-shadow:0 4px 18px #963bff44}
   .vf-top-actions{display:flex;align-items:center;gap:8px}.vf-top-actions button{border:1px solid rgba(167,113,205,.32);color:#f7efff;background:#1b1327;border-radius:22px;min-height:37px}
-  .vf-credit-pill{padding:0 11px;font-size:12px;font-weight:700;color:#e9c8ff!important}.vf-credit-pill b{font-size:17px;margin-left:4px;color:#d89aff}.vf-notify{width:37px;font-size:17px}
+  .vf-credit-pill{padding:0 11px;font-size:12px;font-weight:700;color:#e9c8ff!important}.vf-credit-pill b{font-size:17px;margin-left:4px;color:#d89aff}
+  .vf-mobile-more-wrap{position:relative;display:flex;align-items:center}
+  .vf-top-actions .vf-more-button{width:38px;height:38px;min-height:38px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:24px;line-height:1;color:#e6c7ff;background:linear-gradient(145deg,#261b36,#17121f);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .vf-mobile-more-menu{position:absolute;z-index:1200;top:calc(100% + 9px);right:0;width:min(268px,calc(100vw - 30px));padding:7px;border:1px solid rgba(167,113,205,.34);border-radius:16px;background:rgba(25,19,35,.98);box-shadow:0 16px 38px rgba(0,0,0,.42);backdrop-filter:blur(20px)}
+  .vf-mobile-more-menu[hidden]{display:none!important}
+  .vf-mobile-more-menu button{width:100%;min-height:49px;padding:8px 9px;display:flex;align-items:center;gap:11px;text-align:left;border:0;border-radius:10px;background:transparent;color:#f4effa;font:inherit}
+  .vf-mobile-more-menu button:active,.vf-mobile-more-menu button:focus-visible{background:rgba(150,59,255,.18);outline:none}
+  .vf-mobile-more-menu button>span:first-child{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:rgba(150,59,255,.15);color:#d7a4ff;font-size:16px}
+  .vf-mobile-more-menu button>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .vf-mobile-more-menu strong{font-size:12px;font-weight:700;line-height:1.2}
+  .vf-mobile-more-menu small{font-size:10px;color:#a99bb8;line-height:1.3}
+  .vf-mobile-more-menu .vf-more-divider{height:1px;margin:5px 7px;background:rgba(167,145,185,.16)}
   .vf-quick-prompt{padding:14px;border:1px solid rgba(153,104,211,.68);border-radius:18px;background:radial-gradient(ellipse at 100% 0%,rgba(139,64,204,.2),transparent 50%),linear-gradient(145deg,#21172f,#15111f 75%);box-shadow:0 10px 28px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035)}
   .vf-section-title,.vf-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.vf-section-title h2,.vf-section-heading h2{font-size:17px;letter-spacing:-.3px;margin:0;font-weight:750}.vf-section-title>span{color:#d88aff}
   #vfQuickPromptInput{display:block;width:100%;min-height:92px;resize:vertical;margin:11px 0 0;padding:13px;border-radius:12px;border:1px solid #3c314c;background:#100d18;color:#f8f3ff;font:inherit;font-size:13px;line-height:1.5;outline:none}#vfQuickPromptInput:focus{border-color:#a66aff;box-shadow:0 0 0 3px #963bff22}#vfQuickPromptInput::placeholder{color:#93899e}
@@ -5547,6 +5609,23 @@ veaflowUpdateCustomerProfile();
   #dashboard .vf-jump-section{margin-bottom:15px;}
   #dashboard .vf-workflow{min-height:62px;padding:8px 10px;}
 }
+
+
+/* Reference-matched mobile shortcut buttons and bottom navigation. Desktop untouched. */
+@media(max-width:700px){
+  #dashboard .vf-tool-shortcuts{display:flex!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 6px!important;margin:12px -1px 17px!important;scrollbar-width:none!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;}
+  #dashboard .vf-tool-shortcuts::-webkit-scrollbar{display:none!important;}
+  #dashboard .vf-tool-shortcuts button{flex:0 0 23.5%!important;min-width:88px!important;max-width:116px!important;min-height:72px!important;padding:8px 5px!important;gap:7px!important;border:1px solid rgba(170,145,195,.20)!important;border-radius:16px!important;background:linear-gradient(145deg,#201b2b 0%,#17131f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 3px 10px rgba(0,0,0,.12)!important;color:#f3eff8!important;font-size:12px!important;font-weight:600!important;line-height:1.15!important;white-space:nowrap!important;scroll-snap-align:start;}
+  #dashboard .vf-tool-shortcuts button .vf-shortcut-icon{display:grid!important;place-items:center;width:30px;height:30px;font-size:0!important;color:#c98aff!important;text-shadow:0 0 13px rgba(150,59,255,.38)!important;}
+  #dashboard .vf-tool-shortcuts button .vf-shortcut-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(150,59,255,.22));}
+  #dashboard ~ .vf-mobile-nav, .vf-mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;padding:0 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(25,21,33,.97)!important;border-top:1px solid rgba(157,139,176,.18)!important;backdrop-filter:blur(22px);}
+  .vf-mobile-nav button{position:relative!important;min-height:66px!important;padding:9px 2px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#91899d!important;gap:4px!important;font-size:11px!important;font-weight:550!important;}
+  .vf-mobile-nav button.active{background:transparent!important;color:#c77cff!important;}
+  .vf-mobile-nav button.active:before{content:"";position:absolute;top:0;left:18%;right:18%;height:2px;border-radius:0 0 3px 3px;background:#bd63ff;box-shadow:0 0 11px rgba(181,91,255,.75);}
+  .vf-mobile-nav button .nav-icon{display:grid;place-items:center;width:26px;height:26px;font-size:0!important;color:inherit!important;}
+  .vf-mobile-nav button .nav-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .vf-mobile-nav button.active .nav-icon svg{fill:currentColor;stroke:currentColor;}
+}
 </style>
 <script>
 (function(){
@@ -5642,20 +5721,3 @@ veaflowUpdateCustomerProfile();
 </body>
 
 </html>
-
-
-/* Reference-matched mobile shortcut buttons and bottom navigation. Desktop untouched. */
-@media(max-width:700px){
-  #dashboard .vf-tool-shortcuts{display:flex!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:1px 1px 6px!important;margin:12px -1px 17px!important;scrollbar-width:none!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;}
-  #dashboard .vf-tool-shortcuts::-webkit-scrollbar{display:none!important;}
-  #dashboard .vf-tool-shortcuts button{flex:0 0 23.5%!important;min-width:88px!important;max-width:116px!important;min-height:72px!important;padding:8px 5px!important;gap:7px!important;border:1px solid rgba(170,145,195,.20)!important;border-radius:16px!important;background:linear-gradient(145deg,#201b2b 0%,#17131f 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 3px 10px rgba(0,0,0,.12)!important;color:#f3eff8!important;font-size:12px!important;font-weight:600!important;line-height:1.15!important;white-space:nowrap!important;scroll-snap-align:start;}
-  #dashboard .vf-tool-shortcuts button .vf-shortcut-icon{display:grid!important;place-items:center;width:30px;height:30px;font-size:0!important;color:#c98aff!important;text-shadow:0 0 13px rgba(150,59,255,.38)!important;}
-  #dashboard .vf-tool-shortcuts button .vf-shortcut-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(150,59,255,.22));}
-  #dashboard ~ .vf-mobile-nav, .vf-mobile-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;padding:0 8px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(25,21,33,.97)!important;border-top:1px solid rgba(157,139,176,.18)!important;backdrop-filter:blur(22px);}
-  .vf-mobile-nav button{position:relative!important;min-height:66px!important;padding:9px 2px 5px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#91899d!important;gap:4px!important;font-size:11px!important;font-weight:550!important;}
-  .vf-mobile-nav button.active{background:transparent!important;color:#c77cff!important;}
-  .vf-mobile-nav button.active:before{content:"";position:absolute;top:0;left:18%;right:18%;height:2px;border-radius:0 0 3px 3px;background:#bd63ff;box-shadow:0 0 11px rgba(181,91,255,.75);}
-  .vf-mobile-nav button .nav-icon{display:grid;place-items:center;width:26px;height:26px;font-size:0!important;color:inherit!important;}
-  .vf-mobile-nav button .nav-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-  .vf-mobile-nav button.active .nav-icon svg{fill:currentColor;stroke:currentColor;}
-}
