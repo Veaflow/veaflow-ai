@@ -1671,6 +1671,26 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   #videoEditor .ve-editor-status{order:5!important;padding:7px 10px!important;font-size:8px!important;background:#0b0a0f!important}
 }
 </style>
+
+<style id="veaflow-mobile-editor-true-fullscreen">
+/* On phones, the editor is a dedicated full-viewport experience. */
+@media (max-width:700px){
+  body.veaflow-editor-fullscreen{overflow:hidden!important;height:100dvh!important}
+  body.veaflow-editor-fullscreen #editor.section.active{
+    display:block!important;position:fixed!important;inset:0!important;z-index:99999!important;
+    width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+    margin:0!important;padding:0!important;overflow:hidden!important;background:#0b0c0e!important;
+  }
+  body.veaflow-editor-fullscreen #veMobileEditorIntegration{
+    display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    min-height:0!important;margin:0!important;overflow:hidden!important;background:#0b0c0e!important;
+  }
+  body.veaflow-editor-fullscreen #veMobileEditorFrame{
+    display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    min-height:0!important;max-height:none!important;border:0!important;margin:0!important;background:#0b0c0e!important;
+  }
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -3044,6 +3064,7 @@ function showFilmStudio(){
 }
 
 function openQuickPage(id){
+  document.body.classList.toggle("veaflow-editor-fullscreen", id === "editor");
   pages.forEach(page=>{
     page.classList.toggle('active',page.id===id);
   });
