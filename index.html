@@ -1,4 +1,4 @@
- 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0d1b">
 <title>VEAFLOW AI — Creator Workspace</title>
+<meta name="application-name" content="VEAFLOW AI">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VEAFLOW AI">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
 
 <style>
 :root{
@@ -6173,6 +6181,16 @@ window.addEventListener('message',function(event){
     if(typeof openQuickPage==='function') openQuickPage('dashboard');
   }
 });
+</script>
+
+<script>
+// VEAFLOW AI PWA service-worker registration. Requires HTTPS or localhost.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(function (error) { console.warn('VEAFLOW offline support unavailable:', error); });
+  });
+}
 </script>
 </body>
 
