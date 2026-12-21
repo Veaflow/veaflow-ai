@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VEAFLOW AI">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/veaflow-icon-192.png">
+<link rel="apple-touch-icon" href="./assets/icons/veaflow-icon-192.png">
 
 
 <style>
@@ -1699,8 +1699,23 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   }
 }
 </style>
+
+<style id="veaflow-launch-splash-styles">
+#veaflowSplash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:24px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));background:#000;color:#fff;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#veaflowSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+#veaflowSplash .vf-splash-logo{display:block;width:min(66vw,300px);height:min(66vw,300px);object-fit:contain;object-position:center;margin:0 auto 22px}
+#veaflowSplash .vf-splash-name{font-family:Inter,Arial,sans-serif;font-size:clamp(21px,5.8vw,29px);font-weight:800;letter-spacing:.16em;line-height:1.2;text-align:center;color:#fff}
+#veaflowSplash .vf-splash-brand{margin-top:11px;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.28em;text-align:center;color:#aaa;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){#veaflowSplash{transition:none}}
+</style>
 </head>
 <body>
+<div id="veaflowSplash" role="status" aria-label="VEAFLOW AI loading">
+  <img class="vf-splash-logo" src="./assets/icons/veaflow-icon-512.png" alt="VEAFLOW AI logo">
+  <div class="vf-splash-name">VEAFLOW AI</div>
+  <div class="vf-splash-brand">OVACOM TECHS</div>
+</div>
+
 <div class="app">
 <aside>
 <div class="logo">✦ veaflow <span>AI</span></div>
@@ -6198,6 +6213,28 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
+
+<!-- VEAFLOW AI launch screen: reveal the existing workspace after page load. -->
+<script>
+(function(){
+  var splash=document.getElementById('veaflowSplash');
+  if(!splash) return;
+  var dismissed=false;
+  function dismissSplash(){
+    if(dismissed) return;
+    dismissed=true;
+    window.setTimeout(function(){
+      splash.classList.add('is-hidden');
+      window.setTimeout(function(){
+        if(splash && splash.parentNode) splash.parentNode.removeChild(splash);
+      },500);
+    },1100);
+  }
+  if(document.readyState==='complete') dismissSplash();
+  else window.addEventListener('load',dismissSplash,{once:true});
+  window.setTimeout(dismissSplash,8000);
+})();
+</script>
 </body>
 </html>
 
