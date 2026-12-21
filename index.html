@@ -6183,15 +6183,22 @@ window.addEventListener('message',function(event){
 });
 </script>
 
+<!-- VEAFLOW AI PWA service-worker registration -->
 <script>
-// VEAFLOW AI PWA service-worker registration. Requires HTTPS or localhost.
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js', { scope: './' })
-      .catch(function (error) { console.warn('VEAFLOW offline support unavailable:', error); });
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .then(function (registration) {
+        console.log("VEAFLOW AI service worker registered:", registration.scope);
+      })
+      .catch(function (error) {
+        console.warn("VEAFLOW offline support unavailable:", error);
+      });
   });
 }
 </script>
-</body>
 
+</body>
 </html>
+
+
