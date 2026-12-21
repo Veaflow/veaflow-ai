@@ -6,7 +6,6 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./assets/icons/veaflow-icon-192.png",
   "./assets/icons/veaflow-icon-512.png",
-  "./assets/icons/veaflow-icon-1024.png"
 ];
 
 // Install: cache the app shell
