@@ -1,25 +1,26 @@
 
-const CACHE_NAME = "veaflow-ai-v1";
+const CACHE_NAME = "veaflow-ai-v2";
+
 const APP_SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/icons/veaflow-icon-192.png",
-  "./assets/icons/veaflow-icon-512.png",
+  "./assets/icons/veaflow-icon-512.png"
 ];
 
-// Install: cache the app shell
+// Install and cache the app shell
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll(APP_SHELL)
-    )
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await cache.addAll(APP_SHELL);
+    })
   );
 
   self.skipWaiting();
 });
 
-// Activate: remove outdated VEAFLOW caches
+// Activate and remove old VEAFLOW caches
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -37,7 +38,7 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Fetch: serve cached files and update from network
+// Handle requests
 self.addEventListener("fetch", (event) => {
   const request = event.request;
 
@@ -45,45 +46,51 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Only handle requests from this app's origin
   if (url.origin !== self.location.origin) return;
 
-  // Navigation: prefer the latest network response
+  // Page navigation: network first, cached fallback
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) =>
-              cache.put("./index.html", copy)
-            );
+
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, copy);
+            });
           }
+
           return response;
         })
         .catch(async () => {
           return (
+            await caches.match(request)
+          ) || (
             await caches.match("./index.html")
           ) || Response.error();
         })
     );
+
     return;
   }
 
-  // Other app resources: cache first, then network
+  // Other resources: cache first, then network
   event.respondWith(
-    caches.match(request).then((cached) => {
+    caches.match(request).then(async (cached) => {
       if (cached) return cached;
 
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) =>
-            cache.put(request, copy)
-          );
-        }
-        return response;
-      });
+      const response = await fetch(request);
+
+      if (response.ok) {
+        const copy = response.clone();
+
+        caches.open(CACHE_NAME).then((cache) => {
+          cache.put(request, copy);
+        });
+      }
+
+      return response;
     })
   );
 });
