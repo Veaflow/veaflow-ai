@@ -1701,19 +1701,32 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 </style>
 
 <style id="veaflow-launch-splash-styles">
-#veaflowSplash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:24px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));background:#000;color:#fff;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+#veaflowSplash{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:24px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:calc(24px + env(safe-area-inset-bottom));overflow:hidden;background:#000;color:#fff;opacity:1;visibility:visible;transition:opacity .65s cubic-bezier(.22,.8,.2,1),visibility .65s}
 #veaflowSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-#veaflowSplash .vf-splash-logo{display:block;width:min(66vw,300px);height:min(66vw,300px);object-fit:contain;object-position:center;margin:0 auto 22px}
-#veaflowSplash .vf-splash-name{font-family:Inter,Arial,sans-serif;font-size:clamp(21px,5.8vw,29px);font-weight:800;letter-spacing:.16em;line-height:1.2;text-align:center;color:#fff}
-#veaflowSplash .vf-splash-brand{margin-top:11px;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.28em;text-align:center;color:#aaa;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){#veaflowSplash{transition:none}}
+#veaflowSplash .vf-splash-content{display:flex;flex-direction:column;align-items:center;width:100%;transform:translateY(0)}
+#veaflowSplash .vf-splash-logo{display:block;width:min(66vw,300px);height:min(66vw,300px);object-fit:contain;object-position:center;margin:0 auto 19px;opacity:0;transform:scale(.86);filter:drop-shadow(0 0 0 rgba(151,59,255,0));animation:vfLogoReveal .95s cubic-bezier(.16,1,.3,1) .12s forwards}
+#veaflowSplash .vf-splash-name{font-family:Inter,Arial,sans-serif;font-size:clamp(21px,5.8vw,29px);font-weight:800;letter-spacing:.16em;line-height:1.2;text-align:center;color:#fff;opacity:0;transform:translateY(9px);animation:vfTextReveal .65s ease .58s forwards}
+#veaflowSplash .vf-splash-brand{margin-top:12px;font-family:Inter,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.28em;text-align:center;color:#aaa;text-transform:uppercase;opacity:0;transform:translateY(7px);animation:vfTextReveal .65s ease .83s forwards}
+#veaflowSplash .vf-splash-tagline{margin-top:24px;font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:.19em;line-height:1.7;text-align:center;color:#777;text-transform:uppercase;opacity:0;animation:vfTextReveal .7s ease 1.08s forwards}
+#veaflowSplash .vf-splash-loader{position:relative;width:112px;height:2px;margin-top:35px;overflow:hidden;border-radius:99px;background:#211b29;opacity:0;animation:vfTextReveal .5s ease 1.15s forwards}
+#veaflowSplash .vf-splash-loader:after{content:"";position:absolute;top:0;left:-42%;width:42%;height:100%;border-radius:99px;background:linear-gradient(90deg,#963bff,#f32650);animation:vfLoaderSweep 1.15s ease-in-out infinite}
+#veaflowSplash .vf-splash-loading{margin-top:12px;font:500 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.22em;color:#65606b;text-transform:uppercase;opacity:0;animation:vfTextReveal .5s ease 1.22s forwards}
+@keyframes vfLogoReveal{0%{opacity:0;transform:scale(.86);filter:drop-shadow(0 0 0 rgba(151,59,255,0))}65%{opacity:1;filter:drop-shadow(0 0 22px rgba(151,59,255,.2))}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 12px rgba(151,59,255,.12))}}
+@keyframes vfTextReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes vfLoaderSweep{0%{left:-42%}100%{left:110%}}
+@media(prefers-reduced-motion:reduce){#veaflowSplash,#veaflowSplash *{animation:none!important;transition:none!important}#veaflowSplash .vf-splash-logo,#veaflowSplash .vf-splash-name,#veaflowSplash .vf-splash-brand,#veaflowSplash .vf-splash-tagline,#veaflowSplash .vf-splash-loader,#veaflowSplash .vf-splash-loading{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div id="veaflowSplash" role="status" aria-label="VEAFLOW AI loading">
-  <img class="vf-splash-logo" src="./assets/icons/veaflow-icon-512.png" alt="VEAFLOW AI logo">
-  <div class="vf-splash-name">VEAFLOW AI</div>
-  <div class="vf-splash-brand">OVACOM TECHS</div>
+<div id="veaflowSplash" role="status" aria-label="VEAFLOW AI is starting">
+  <div class="vf-splash-content">
+    <img class="vf-splash-logo" src="./assets/icons/veaflow-icon-512.png" alt="VEAFLOW AI logo">
+    <div class="vf-splash-name">VEAFLOW AI</div>
+    <div class="vf-splash-brand">OVACOM TECHS</div>
+    <div class="vf-splash-tagline">THE FUTURE FLOWS THROUGH US</div>
+    <div class="vf-splash-loader" aria-hidden="true"></div>
+    <div class="vf-splash-loading">Preparing your workspace</div>
+  </div>
 </div>
 
 <div class="app">
@@ -6214,21 +6227,24 @@ if ("serviceWorker" in navigator) {
 </script>
 
 
-<!-- VEAFLOW AI launch screen: reveal the existing workspace after page load. -->
+<!-- VEAFLOW AI launch screen: wait for page load and show a short branded reveal. -->
 <script>
 (function(){
   var splash=document.getElementById('veaflowSplash');
   if(!splash) return;
+  var started=Date.now();
   var dismissed=false;
+  var minimumDisplay=2100;
   function dismissSplash(){
     if(dismissed) return;
     dismissed=true;
+    var remaining=Math.max(0,minimumDisplay-(Date.now()-started));
     window.setTimeout(function(){
       splash.classList.add('is-hidden');
       window.setTimeout(function(){
         if(splash && splash.parentNode) splash.parentNode.removeChild(splash);
-      },500);
-    },1100);
+      },700);
+    },remaining);
   }
   if(document.readyState==='complete') dismissSplash();
   else window.addEventListener('load',dismissSplash,{once:true});
