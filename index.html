@@ -1716,6 +1716,121 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 @keyframes vfLoaderSweep{0%{left:-42%}100%{left:110%}}
 @media(prefers-reduced-motion:reduce){#veaflowSplash,#veaflowSplash *{animation:none!important;transition:none!important}#veaflowSplash .vf-splash-logo,#veaflowSplash .vf-splash-name,#veaflowSplash .vf-splash-brand,#veaflowSplash .vf-splash-tagline,#veaflowSplash .vf-splash-loader,#veaflowSplash .vf-splash-loading{opacity:1;transform:none}}
 </style>
+
+<style id="veaflow-dashboard-refinement-2026">
+/* Shared VEAFLOW card language. Video Editor is deliberately excluded. */
+.section:not(#editor) .card{
+  background:#17101f;
+  border:1px solid #49304f;
+  border-radius:15px;
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+.section:not(#editor) .card h2,
+.section:not(#editor) .card h3{color:#f4f1f8;letter-spacing:-.2px}
+.section:not(#editor) .card p,
+.section:not(#editor) .card .sub{color:#bdb2c8;line-height:1.5}
+.vf-video-character-control[hidden],
+.vf-video-character-control select[hidden]{display:none!important}
+.vf-video-character-control{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid rgba(150,59,255,.18)}
+.vf-add-character-button{
+  min-height:36px;padding:8px 13px;border-radius:10px;border:1px solid #65427f;
+  background:#21152c;color:#f4eaff;font:700 12px/1.2 inherit;cursor:pointer;
+}
+.vf-video-character-control select{
+  min-width:190px;max-width:100%;min-height:36px;padding:7px 10px;border-radius:9px;
+  border:1px solid #49304f;background:#100d16;color:#f4f1f8;font:inherit;font-size:12px;
+}
+.vf-character-reference-note{flex-basis:100%;margin:0;color:#a99bb5;font-size:10px;line-height:1.4}
+
+/* Desktop adopts the newer Quick Prompt / shortcuts / workflows structure. */
+@media (min-width:701px){
+  #dashboard>.dashboard-hero{display:none!important}
+  #dashboard>.vf-mobile-home{
+    display:grid!important;
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:14px;
+    max-width:none;
+    margin:0 0 22px;
+    color:#f4f1f8;
+  }
+  #dashboard .vf-mobile-topbar{grid-column:1/-1;min-height:54px;display:flex;align-items:center;justify-content:space-between;margin:0;padding:0 2px 12px;border-bottom:1px solid rgba(150,59,255,.2)}
+  #dashboard .vf-mobile-brand{display:flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-.4px}
+  #dashboard .vf-mobile-brand em{font-style:normal;color:#f32650}
+  #dashboard .vf-brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(140deg,#963bff,#f32650);color:#fff}
+  #dashboard .vf-top-actions{display:flex;align-items:center;gap:9px}
+  #dashboard .vf-top-actions button{min-height:38px;border:1px solid #49304f;border-radius:20px;background:#17101f;color:#f4f1f8}
+  #dashboard .vf-mobile-more-wrap{position:relative}
+  #dashboard .vf-mobile-more-menu{position:absolute;z-index:1200;right:0;top:calc(100% + 8px);width:270px;padding:8px;border:1px solid #49304f;border-radius:14px;background:#17101f;box-shadow:0 16px 40px #0009}
+  #dashboard .vf-mobile-more-menu[hidden]{display:none!important}
+  #dashboard .vf-mobile-more-menu button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border:0;border-radius:9px;background:transparent;color:#f4f1f8}
+  #dashboard .vf-quick-prompt{grid-column:span 8;min-width:0;padding:18px;border:1px solid #49304f;border-radius:17px;background:#17101f;box-shadow:0 8px 24px #0003}
+  #dashboard .vf-section-title h2,#dashboard .vf-section-heading h2{font-size:17px;color:#f4f1f8}
+  #dashboard #vfQuickPromptInput{width:100%;min-height:104px;margin-top:12px;padding:13px;border:1px solid #49304f;border-radius:11px;background:#100d16;color:#f4f1f8;font:inherit;font-size:13px;line-height:1.5;resize:vertical}
+  #dashboard .vf-prompt-bottom{display:flex;justify-content:flex-end;margin-top:10px}
+  #dashboard .vf-prompt-bottom button{min-height:40px;padding:9px 17px;border:0;border-radius:10px;background:linear-gradient(105deg,#963bff,#f32650);color:#fff;font-size:12px;font-weight:800}
+  #dashboard .vf-mode-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+  #dashboard .vf-mode-pills button{min-height:39px;border:1px solid #49304f;border-radius:10px;background:#100d16;color:#c9bfd2;font-size:12px;font-weight:700}
+  #dashboard .vf-mode-pills button.selected{border-color:#963bff;background:#2a1838;color:#fff;box-shadow:inset 0 0 0 1px #963bff44}
+  #dashboard .vf-tool-shortcuts{grid-column:span 4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start;margin:0;padding:16px;border:1px solid #49304f;border-radius:17px;background:#17101f}
+  #dashboard .vf-tool-shortcuts button{min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:9px 6px;border:1px solid #49304f;border-radius:12px;background:#100d16;color:#f4f1f8;font-size:11px;font-weight:700}
+  #dashboard .vf-tool-shortcuts button span{font-size:21px;color:#c58aff}
+  #dashboard .vf-jump-section{grid-column:span 6;min-width:0;margin:0;padding:16px;border:1px solid #49304f;border-radius:17px;background:#17101f}
+  #dashboard .vf-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+  #dashboard .vf-section-heading>button{border:0;background:transparent;color:#c58aff;font-size:11px;font-weight:750}
+  #dashboard .vf-jump-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #dashboard .vf-jump-card,#dashboard .vf-jump-empty{min-width:0;border:1px solid #49304f;border-radius:11px;background:#100d16;color:#f4f1f8}
+  #dashboard .vf-jump-empty{grid-column:1/-1;padding:18px;color:#a99bb5;font-size:12px}
+  #dashboard .vf-workflows{grid-column:span 6;min-width:0;display:grid;grid-template-columns:1fr;gap:8px;margin:0;padding:16px;border:1px solid #49304f;border-radius:17px;background:#17101f}
+  #dashboard .vf-workflows .vf-section-heading{margin-bottom:2px}
+  #dashboard .vf-workflow{width:100%;min-height:61px;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #49304f;border-radius:11px;background:#100d16;color:#f4f1f8;text-align:left}
+  #dashboard .vf-workflow-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:#241631;color:#d5a3ff;font-size:17px}
+  #dashboard .vf-workflow>span:nth-child(2){display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+  #dashboard .vf-workflow strong{font-size:12px;line-height:1.25}
+  #dashboard .vf-workflow small{font-size:10px;line-height:1.35;color:#bdb2c8}
+  #dashboard .vf-workflow>b{color:#c58aff}
+  #dashboard>.dashboard-heading{margin:5px 0 12px!important}
+  #dashboard>.dashboard-heading h2{font-size:22px;letter-spacing:-.5px}
+  #dashboard>.dashboard-heading .muted{font-size:12px;color:#bdb2c8}
+  #dashboard>#studioGrid.studio-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+  #dashboard .studio-card:not(.editor-studio){display:flex!important;min-height:190px!important;height:auto;justify-content:flex-end;padding:18px!important;border:1px solid #49304f!important;border-radius:15px!important;background:#17101f!important;color:#f4f1f8!important;box-shadow:0 8px 22px #0003!important}
+  #dashboard .studio-card:not(.editor-studio) .studio-photo,
+  #dashboard .studio-card:not(.editor-studio):after{display:none!important}
+  #dashboard .studio-card:not(.editor-studio) .studio-icon{position:static;width:36px;height:36px;margin-bottom:12px;border:1px solid #65427f;border-radius:10px;background:#241631;color:#d6a5ff;box-shadow:none}
+  #dashboard .studio-card:not(.editor-studio) .studio-content{padding:0!important;gap:7px!important}
+  #dashboard .studio-card:not(.editor-studio) .studio-kicker{padding:0;border:0;background:transparent;color:#c58aff;font-size:9px;letter-spacing:1px}
+  #dashboard .studio-card:not(.editor-studio) .studio-content strong{font-size:15px!important;line-height:1.25}
+  #dashboard .studio-card:not(.editor-studio) .studio-content small{min-height:0!important;font-size:11px!important;line-height:1.45;color:#bdb2c8}
+  #dashboard .studio-card:not(.editor-studio) .studio-open{align-self:flex-start;margin-top:4px!important;padding:0!important;background:transparent!important;box-shadow:none!important;color:#d0a1ff;font-size:11px!important}
+  #dashboard .studio-card:not(.editor-studio):hover{transform:translateY(-2px);border-color:#963bff!important;box-shadow:0 12px 26px #0005!important}
+  #dashboard .editor-studio{min-height:190px!important;height:auto;border-radius:15px!important}
+}
+@media (min-width:701px) and (max-width:1050px){
+  #dashboard .vf-quick-prompt{grid-column:span 7}
+  #dashboard .vf-tool-shortcuts{grid-column:span 5}
+  #dashboard .vf-jump-section,#dashboard .vf-workflows{grid-column:span 12}
+  #dashboard #studioGrid.studio-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:700px){
+  /* Preserve the approved phone layout; only refine card palette and typography. */
+  #dashboard .vf-quick-prompt,
+  #dashboard .vf-jump-section,
+  #dashboard .vf-workflows{background:#17101f;border:1px solid #49304f;box-shadow:none}
+  #dashboard .vf-tool-shortcuts button,
+  #dashboard .vf-workflow,
+  #dashboard .vf-jump-card,
+  #dashboard .vf-jump-empty{background:#100d16;border-color:#49304f;color:#f4f1f8}
+  #dashboard .vf-workflow-icon{background:#241631;color:#d5a3ff}
+  #dashboard .vf-workflow strong{font-size:12px;line-height:1.3;letter-spacing:-.1px}
+  #dashboard .vf-workflow small{font-size:10px;line-height:1.4;color:#bdb2c8}
+  #dashboard .vf-tool-shortcuts button{font-weight:700;letter-spacing:-.1px}
+  #dashboard .vf-section-heading h2{font-weight:750;letter-spacing:-.25px}
+  .section:not(#editor) .card{padding:14px;border-color:#49304f;background:#17101f}
+  .section:not(#editor) .card h2{margin:0 0 7px;line-height:1.25}
+  .section:not(#editor) .card h3{margin:0 0 6px;line-height:1.3}
+  .section:not(#editor) .card p{margin-top:5px;margin-bottom:7px;line-height:1.45}
+}
+</style>
+
 </head>
 <body>
 <div id="veaflowSplash" role="status" aria-label="VEAFLOW AI is starting">
@@ -1814,6 +1929,13 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
         <button type="button" data-vf-mode="voice" aria-pressed="false">♫ Voice</button>
         <button type="button" data-vf-mode="character" aria-pressed="false">＋ Character</button>
       </div>
+      <div class="vf-video-character-control" id="vfVideoCharacterControl" hidden>
+        <button type="button" class="vf-add-character-button" id="vfAddCharacterButton">＋ Add Character</button>
+        <select id="vfQuickCharacterSelect" aria-label="Choose a saved character" hidden>
+          <option value="">Choose a saved character</option>
+        </select>
+        <p class="vf-character-reference-note">Character details are added to your video prompt. Passing the character image as a visual reference depends on video-engine support and is not currently confirmed by this workspace.</p>
+      </div>
     </section>
     <section class="vf-tool-shortcuts" aria-label="Quick tools">
       <button type="button" onclick="openQuickPage('editor')"><span class="vf-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="m8 7.5 12 9M8 16.5 20 7M13.5 12l6.5 6.5"/></svg></span>Editor</button>
@@ -1828,9 +1950,9 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
     </section>
     <section class="vf-workflows">
       <div class="vf-section-heading"><h2>Quick Workflows</h2></div>
-      <button type="button" class="vf-workflow" onclick="vfOpenWorkflow('image-video')"><span class="vf-workflow-icon">▧▷</span><span><strong>Image to Video</strong><small>Animate still images into motion</small></span><b>→</b></button>
-      <button type="button" class="vf-workflow" onclick="vfOpenWorkflow('talking-avatar')"><span class="vf-workflow-icon">♙</span><span><strong>Talking Avatar</strong><small>Prepare a character and voice workflow</small></span><b>→</b></button>
-      <button type="button" class="vf-workflow" onclick="vfOpenWorkflow('image-expander')"><span class="vf-workflow-icon">⤢</span><span><strong>AI Image Expander</strong><small>Open image tools and prepare an image</small></span><b>→</b></button>
+      <button type="button" class="vf-workflow" onclick="vfOpenWorkflow('image-video')"><span class="vf-workflow-icon">▧▷</span><span><strong>Image to Video</strong><small>Turn a still image into a cinematic video.</small></span><b>→</b></button>
+      <button type="button" class="vf-workflow" onclick="vfOpenWorkflow('talking-avatar')"><span class="vf-workflow-icon">♙</span><span><strong>Talking Avatar</strong><small>Create a speaking character with a script and voice.</small></span><b>→</b></button>
+      <button type="button" class="vf-workflow" onclick="vfOpenWorkflow('image-expander')"><span class="vf-workflow-icon">⤢</span><span><strong>AI Image Expander</strong><small>Extend an image beyond its original frame.</small></span><b>→</b></button>
     </section>
   </div>
   <div class="dashboard-hero">
@@ -1855,13 +1977,13 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   <div class="studio-grid" id="studioGrid">
     <button class="studio-card image-studio" onclick="openQuickPage('image')">
       <span class="studio-photo"></span><span class="studio-icon">▧</span>
-      <span class="studio-content"><span class="studio-kicker">IN DEVELOPMENT</span><strong>AI Image Studio</strong><small>Create beautiful images from your imagination.</small><span class="studio-open">Open Studio →</span></span>
+      <span class="studio-content"><span class="studio-kicker">IN DEVELOPMENT</span><strong>AI Image Studio</strong><small>Create polished images from text prompts and visual references.</small><span class="studio-open">Open Studio →</span></span>
     </button>
     <button class="studio-card video-studio" onclick="openQuickPage('video-ai')">
       <video class="studio-photo studio-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
         <source src="assets/ai-video-home.mp4" type="video/mp4">
       </video><span class="studio-icon">▷</span>
-      <span class="studio-content"><span class="studio-kicker">IN DEVELOPMENT</span><strong>AI Video Studio</strong><small>Turn ideas into cinematic videos and stories.</small><span class="studio-open">Open Studio →</span></span>
+      <span class="studio-content"><span class="studio-kicker">IN DEVELOPMENT</span><strong>AI Video Studio</strong><small>Turn creative prompts into cinematic video scenes.</small><span class="studio-open">Open Studio →</span></span>
     </button>
 	  <button class="studio-card editor-studio" onclick="openQuickPage('editor')">
   <span class="studio-photo"></span>
@@ -1875,15 +1997,15 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
 </button>
     <button class="studio-card voice-studio" onclick="openQuickPage('voice')">
       <span class="studio-photo"></span><span class="studio-icon">♫</span>
-      <span class="studio-content"><span class="studio-kicker">VOICE ENGINE</span><strong>AI Voice Studio</strong><small>Generate narration and character dialogue.</small><span class="studio-open">Open Studio →</span></span>
+      <span class="studio-content"><span class="studio-kicker">VOICE ENGINE</span><strong>AI Voice Studio</strong><small>Create natural narration, voiceovers and character dialogue.</small><span class="studio-open">Open Studio →</span></span>
     </button>
     <button class="studio-card character-studio" onclick="openQuickPage('character')">
       <span class="studio-photo"></span><span class="studio-icon">♙</span>
-      <span class="studio-content"><span class="studio-kicker">IN DEVELOPMENT</span><strong>Character Studio</strong><small>Build characters for consistent storytelling.</small><span class="studio-open">Open Studio →</span></span>
+      <span class="studio-content"><span class="studio-kicker">IN DEVELOPMENT</span><strong>Character Studio</strong><small>Build reusable characters for consistent visual storytelling.</small><span class="studio-open">Open Studio →</span></span>
     </button>
     <button class="studio-card creator-studio" onclick="openQuickPage('creator')">
       <span class="studio-photo"></span><span class="studio-icon">✦</span>
-      <span class="studio-content"><span class="studio-kicker">CREATIVE TOOLS</span><strong>AI Creator</strong><small>Shape ideas into detailed creative prompts.</small><span class="studio-open">Open Studio →</span></span>
+      <span class="studio-content"><span class="studio-kicker">CREATIVE TOOLS</span><strong>AI Creator</strong><small>Develop detailed prompts for images, video and visual storytelling.</small><span class="studio-open">Open Studio →</span></span>
     </button>
   </div>
   <div class="mh-shortcuts" aria-label="Quick tools">
@@ -6031,10 +6153,34 @@ veaflowUpdateCustomerProfile();
 (function(){
   const modeButtons=[...document.querySelectorAll('[data-vf-mode]')];
   let mode='image';
+  const characterControl=document.getElementById('vfVideoCharacterControl');
+  const characterSelect=document.getElementById('vfQuickCharacterSelect');
+  const addCharacterButton=document.getElementById('vfAddCharacterButton');
+  function refreshQuickCharacters(){
+    if(!characterSelect)return;
+    const current=characterSelect.value;
+    let characters=[];
+    try{characters=JSON.parse(localStorage.getItem('veaflowCharacters')||'[]');}catch(_){characters=[];}
+    characterSelect.replaceChildren();
+    const empty=document.createElement('option');empty.value='';empty.textContent=characters.length?'Choose a saved character':'No saved characters yet';characterSelect.appendChild(empty);
+    characters.forEach((character,index)=>{
+      const option=document.createElement('option');option.value=String(index);option.textContent=String(character.name||('Character '+(index+1)));characterSelect.appendChild(option);
+    });
+    if(current!==''&&characters[Number(current)])characterSelect.value=current;
+  }
   modeButtons.forEach(btn=>btn.addEventListener('click',()=>{
     mode=btn.dataset.vfMode;
     modeButtons.forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
+    if(characterControl)characterControl.hidden=mode!=='video';
+    if(mode==='video')refreshQuickCharacters();
   }));
+  addCharacterButton?.addEventListener('click',()=>{
+    refreshQuickCharacters();
+    if(characterSelect){
+      characterSelect.hidden=false;
+      characterSelect.focus();
+    }
+  });
   const quickInput=document.getElementById('vfQuickPromptInput');
   function setField(id,value){const field=document.getElementById(id);if(!field)return false;field.value=value;field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}));return true;}
   function quickStatus(message){let el=document.getElementById('vfQuickStatus');if(!el){el=document.createElement('p');el.id='vfQuickStatus';el.className='notice';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.querySelector('.vf-quick-prompt')?.appendChild(el);}el.textContent=message;}
@@ -6045,7 +6191,18 @@ veaflowUpdateCustomerProfile();
       openQuickPage('image');setField('veaflowImagePrompt',prompt);quickStatus('Starting image generation…');
       setTimeout(()=>document.getElementById('veaflowGenerateImage')?.click(),180);
     }else if(mode==='video'){
-      openQuickPage('video-ai');setField('vsPrompt',prompt);quickStatus('Opening Video Studio…');
+      let videoPrompt=prompt;
+      if(characterSelect&&characterSelect.value!==''){
+        try{
+          const characters=JSON.parse(localStorage.getItem('veaflowCharacters')||'[]');
+          const character=characters[Number(characterSelect.value)];
+          if(character){
+            videoPrompt += '\n\nCharacter details to preserve: '+String(character.name||'Selected character')+'. Role: '+String(character.role||'').trim()+'. Appearance: '+String(character.description||'').trim()+'.';
+            if(character.image) videoPrompt += ' A saved character image exists in the library, but this current video workflow only passes the text description; it does not attach the image as a model reference.';
+          }
+        }catch(_){}
+      }
+      openQuickPage('video-ai');setField('vsPrompt',videoPrompt);quickStatus('Opening the video workflow with your prompt and selected character details…');
       setTimeout(()=>{const film=document.getElementById('openFilmStudio');if(film&&!film.classList.contains('active'))film.click();setTimeout(()=>{const go=document.getElementById('vsGenerate');if(go){quickStatus('Submitting your video generation…');go.click();}else{quickStatus('Video Studio is open. Choose a video workflow before generating.');}},220);},180);
     }else if(mode==='voice'){
       openQuickPage('voice');setField('voiceScript',prompt);quickStatus('Starting voice generation…');
@@ -6066,9 +6223,13 @@ veaflowUpdateCustomerProfile();
     document.querySelectorAll('[data-vf-dest]').forEach(b=>{const active=b===btn;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   }));
   window.vfOpenWorkflow=function(kind){
-    if(kind==='image-video'){openQuickPage('video-ai');const p=document.getElementById('vsPrompt');if(p){p.value='Animate the supplied still image into a cinematic video. Preserve the subject and composition while adding natural motion.';p.dispatchEvent(new Event('input',{bubbles:true}));}}
-    else if(kind==='talking-avatar'){openQuickPage('character');}
-    else {openQuickPage('photo');}
+    const labels={
+      'image-video':'Image to Video',
+      'talking-avatar':'Talking Avatar',
+      'image-expander':'AI Image Expander'
+    };
+    const label=labels[kind]||'Quick Workflow';
+    quickStatus(label+' is being prepared for direct use on this dashboard. Its generation and download connection is not present in this HTML yet, so no studio redirect or simulated generation will be triggered.');
   };
   async function loadJumpBackIn(){
     const host=document.getElementById('vfJumpList');if(!host||typeof veaflowGetCreations!=='function')return;
