@@ -1878,6 +1878,15 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   .app>main{padding-left:22px!important;padding-right:22px!important}
   #dashboard .vf-mobile-home{gap:12px}
 }
+  /* Desktop-only correction: keep Quick Tools at its natural height and
+     place the dock after the dashboard content instead of over the prompt. */
+  @media (min-width:701px){
+    #dashboard .vf-tool-shortcuts{align-self:start;height:max-content;min-height:0}
+    .app>main{padding-bottom:24px!important}
+    .vf-mobile-nav{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;
+      z-index:2!important;width:100%!important;margin:18px 0 0!important;
+      box-shadow:0 -8px 24px rgba(0,0,0,.18)!important}
+  }
 </style>
 
 </head>
