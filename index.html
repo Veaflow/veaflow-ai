@@ -1887,6 +1887,82 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
       z-index:2!important;width:100%!important;margin:18px 0 0!important;
       box-shadow:0 -8px 24px rgba(0,0,0,.18)!important}
   }
+  /* Final desktop cleanup: the old studio catalogue and legacy dashboard
+     widgets are not part of the unified home experience. Studio destinations
+     remain available through the Studios navigation and Quick Tools. */
+  @media (min-width:701px){
+    #dashboard .vf-mobile-home > .dashboard-heading,
+    #dashboard .vf-mobile-home > #studioGrid,
+    #dashboard .vf-mobile-home > .mh-shortcuts,
+    #dashboard .vf-mobile-home > .mh-recent,
+    #dashboard .vf-mobile-home > .mh-credits,
+    #dashboard .vf-mobile-home > .dashboard-hero{
+      display:none!important;
+    }
+    .app>main>.stats,
+    .app>main>footer{display:none!important}
+    #dashboard .vf-quick-prompt{grid-column:span 8}
+    #dashboard .vf-tool-shortcuts{grid-column:span 4;align-self:stretch;align-content:start}
+    #dashboard .vf-jump-section,
+    #dashboard .vf-workflows{grid-column:span 6}
+  }
+  @media (min-width:701px) and (max-width:1050px){
+    #dashboard .vf-quick-prompt{grid-column:span 7}
+    #dashboard .vf-tool-shortcuts{grid-column:span 5}
+    #dashboard .vf-jump-section,
+    #dashboard .vf-workflows{grid-column:span 12}
+  }
+</style>
+
+
+<style id="veaflow-desktop-single-dashboard-professional-fix">
+/* Desktop-only cleanup: render one home system, remove legacy dashboard cards,
+   and use a tighter, consistent workspace rhythm. Mobile and Video Editor stay untouched. */
+@media (min-width:701px){
+  .app>main{padding:14px clamp(20px,2.4vw,38px) 22px!important;max-width:1500px!important}
+  #dashboard{margin:0!important;padding:0!important;min-height:0!important}
+  #dashboard>.mobile-home-intro,
+  #dashboard>.dashboard-hero,
+  #dashboard>.dashboard-heading,
+  #dashboard>#studioGrid,
+  #dashboard>.mh-shortcuts,
+  #dashboard>#mobileRecentCreations,
+  #dashboard>.mh-credits,
+  #dashboard>#veaflowTutorials,
+  #dashboard>#veaflowLegal,
+  #dashboard>.dashboard-lower{display:none!important}
+  #dashboard>.vf-mobile-home{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+    gap:12px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  #dashboard .vf-mobile-topbar{min-height:46px!important;padding:0 1px 9px!important;margin:0 0 1px!important}
+  #dashboard .vf-quick-prompt{grid-column:span 8!important;padding:15px!important;border-radius:14px!important}
+  #dashboard .vf-tool-shortcuts{grid-column:span 4!important;align-self:start!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:13px!important;border-radius:14px!important}
+  #dashboard .vf-tool-shortcuts button{min-height:64px!important;gap:5px!important;padding:7px 5px!important}
+  #dashboard .vf-tool-shortcuts button span{font-size:19px!important}
+  #dashboard #vfQuickPromptInput{min-height:82px!important;margin-top:8px!important;padding:11px!important}
+  #dashboard .vf-prompt-bottom{margin-top:8px!important}
+  #dashboard .vf-mode-pills{gap:7px!important;margin-top:9px!important}
+  #dashboard .vf-mode-pills button{min-height:35px!important}
+  #dashboard .vf-jump-section,#dashboard .vf-workflows{grid-column:span 6!important;
+    align-self:start!important;padding:13px!important;border-radius:14px!important;margin:0!important}
+  #dashboard .vf-section-heading{margin-bottom:9px!important}
+  #dashboard .vf-jump-list{gap:8px!important}
+  #dashboard .vf-workflows{gap:7px!important}
+  #dashboard .vf-workflow{min-height:54px!important;padding:8px 10px!important}
+  #dashboard .vf-workflow small{line-height:1.35!important}
+  /* No legacy dashboard card/catalogue may leak through nested wrappers. */
+  #dashboard .studio-grid,#dashboard .studio-card,#dashboard .dashboard-hero,
+  #dashboard .dashboard-heading,#dashboard .mh-shortcuts,#dashboard .mh-recent,
+  #dashboard .mh-credits,#dashboard .tutorial-section,#dashboard .legal-section,
+  #dashboard .dashboard-lower{display:none!important}
+  .app>main>.stats,.app>main>footer{display:none!important}
+  .vf-mobile-nav{margin:12px 0 0!important;min-height:54px!important}
+}
+@media (min-width:701px) and (max-width:1050px){
+  #dashboard .vf-quick-prompt{grid-column:span 7!important}
+  #dashboard .vf-tool-shortcuts{grid-column:span 5!important}
+  #dashboard .vf-jump-section,#dashboard .vf-workflows{grid-column:span 12!important}
+}
 </style>
 
 </head>
@@ -1943,6 +2019,19 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
         <button type="button" data-vf-mode="video" aria-pressed="false">▷ Video</button>
         <button type="button" data-vf-mode="voice" aria-pressed="false">♫ Voice</button>
         <button type="button" data-vf-mode="character" aria-pressed="false">＋ Character</button>
+      </div>
+      <div class="vf-quick-audio-choice" id="vfQuickAudioChoice" hidden>
+        <label for="vfQuickAudioModel">Voice creation type</label>
+        <select id="vfQuickAudioModel">
+          <option value="eleven_v4">Pure spoken voice generation · Eleven v4</option>
+          <option value="eleven_music_v2_5">Full music generation · Eleven Music v2.5</option>
+          <option value="ace_music_v1">Beat / instrumental generation · ACE Music v1</option>
+        </select>
+        <p id="vfQuickAudioNote">Choose spoken voice, full music, or an instrumental beat. VEAFLOW checks the model and wallet cost before submitting.</p>
+        <div id="vfQuickAudioResult" hidden>
+          <audio id="vfQuickAudioPlayer" controls preload="none"></audio>
+          <a id="vfQuickAudioDownload" class="btn secondary" href="#" download="veaflow-audio.mp3">Download audio</a>
+        </div>
       </div>
       <div class="vf-video-character-control" id="vfVideoCharacterControl" hidden>
         <button type="button" class="vf-add-character-button" id="vfAddCharacterButton">＋ Add Character</button>
@@ -2066,7 +2155,7 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
       <p><strong>3. Age requirements.</strong> The proposed minimum age is 12. Users aged 12–17 may use the service only with verified parent or legal guardian consent and any required age-assurance steps. These requirements must be implemented and checked before launch.</p>
       <p><strong>4. Services.</strong> VEAFLOW AI may provide AI image, video and voice generation, creative editing, character creation and consistency tools, storage and related features. Features may change as the platform develops.</p>
       <p><strong>5. AI-generated content.</strong> AI outputs may be inaccurate, incomplete, unexpected or similar to other outputs. You are responsible for reviewing content before use. You retain rights in your own uploads, subject to third-party rights, and receive any rights in generated output available under applicable law and the terms of relevant providers. Do not assume every AI output is copyright-protected or exclusive.</p>
-      <p><strong>6. Credits and payments.</strong> Credit costs must be shown before a generation is confirmed. Credits are not cash and are not transferable unless required by law. The proposed purchased-credit validity period is 30 days from purchase and must be clearly disclosed at checkout. Trial credits and purchased credits may have different conditions. Payments are processed by third-party payment providers.</p>
+      <p><strong>6. Credits and payments.</strong> Credit costs must be shown before a generation is confirmed. Credits are not cash and are not transferable unless required by law. The proposed purchased-credit validity period is 30 days from purchase and must be clearly disclosed at checkout. Only purchased credits may be used for AI generation; applicable credit conditions are disclosed at checkout. Payments are processed by third-party payment providers.</p>
       <p><strong>7. Failed generations.</strong> Where a generation fails because of a verified VEAFLOW or provider technical error, the applicable credits will be restored or otherwise adjusted. Failures caused by prompts, user-supplied material or unsupported requests may be assessed separately and consistently with the published policy and law.</p>
       <p><strong>8. Refunds.</strong> Refund eligibility for unused purchased credits is governed by the Payments, Credits and Refund Policy and applicable consumer law. Nothing in these terms removes mandatory refund rights.</p>
       <p><strong>9. Acceptable use.</strong> You must comply with the Acceptable Use Policy and must not use the service for unlawful, harmful, deceptive, exploitative or rights-infringing activity.</p>
@@ -2083,8 +2172,8 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
     <article class="legal-policy" id="privacyPolicy"><h3>Privacy Policy</h3>
       <p><strong>Draft Version 1.1 · Effective date: to be confirmed</strong></p>
       <p><strong>1. Who we are.</strong> This policy explains how VEAFLOW AI collects, uses, stores and protects personal information. The final controller identity and privacy contact details will be supplied before launch.</p>
-      <p><strong>2. Information we collect.</strong> Depending on the features you use, this may include your name and email, account identifiers, password hashes, session and verification records, trial usage, credit balances, transaction references, payment amounts and status, prompts, uploaded files, generated content, creation metadata, support messages, device and diagnostic information, and security logs.</p>
-      <p><strong>3. How we use information.</strong> We use information to create and secure accounts, verify email addresses, provide generation and editing services, process payments, administer credits and trials, save and display creations, provide support, troubleshoot faults, prevent abuse, comply with legal obligations and improve service reliability.</p>
+      <p><strong>2. Information we collect.</strong> Depending on the features you use, this may include your name and email, account identifiers, password hashes, session and verification records, generation usage, credit balances, transaction references, payment amounts and status, prompts, uploaded files, generated content, creation metadata, support messages, device and diagnostic information, and security logs.</p>
+      <p><strong>3. How we use information.</strong> We use information to create and secure accounts, verify email addresses, provide generation and editing services, process payments, administer purchased credits and transactions, save and display creations, provide support, troubleshoot faults, prevent abuse, comply with legal obligations and improve service reliability.</p>
       <p><strong>4. Prompts, uploads and AI providers.</strong> When you request an AI operation, the relevant prompt and files may be sent to the external provider needed to perform it. Providers may process data under their own terms and retention rules. VEAFLOW will identify the providers and disclose material processing and retention details as integrations are finalized. VEAFLOW does not use customer uploads or creations to train its own models without a separate, informed opt-in.</p>
       <p><strong>5. My Creations and cloud storage.</strong> Eligible completed creations are intended to be saved automatically to the user's account-linked cloud library, with local browser storage used as a cache or local copy where supported. Cloud storage is intended to allow access across devices, subject to disclosed storage limits and plan conditions. The final storage service and limits will be identified before launch.</p>
       <p><strong>6. Deleting creations.</strong> A single Delete action is intended to remove the creation from cloud storage, its account metadata, and any local cached copy, and synchronize that deletion across the user's devices. There will be no customer-facing recycle bin or archive restore option. Encrypted disaster-recovery or system backup copies may persist for a limited, disclosed period before routine expiry; deleted content will not be restored to the customer's library.</p>
@@ -2179,6 +2268,12 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
   style="display:none;width:150px;height:180px;object-fit:cover;border-radius:12px;border:1px solid #49304F;margin:12px 0;"
 >
 
+    <label for="veaflowImageModel">Image model</label>
+    <select id="veaflowImageModel">
+      <option value="auto" selected>VEAFLOW Auto — Recommended</option>
+      <option value="nano_banana_3">Nano Banana 3 · Runway Dev</option>
+    </select>
+    <p class="sub">Nano Banana 3 is listed in Runway Dev's API catalogue. The VEAFLOW server must allow this model before requests can complete.</p>
     <label for="veaflowImagePrompt">Describe your image</label>
     <textarea id="veaflowImagePrompt"
       placeholder="Describe the image you want to create..."></textarea>
@@ -2323,10 +2418,15 @@ body.light-theme .veaflow-support-card input[type="file"]{background:#fff;color:
       <div class="film-generation-layout">
         <div class="film-generation-controls">
      <div class="film-field">
-  <label for="videoProvider">Generation engine</label>
-  <select id="videoProvider"><option value="auto" selected>VEAFLOW Auto — Recommended engine</option></select>
+  <label>Creative provider</label>
+  <p class="film-note" style="margin:0;padding:9px 10px;border:1px solid #49304f;border-radius:8px;background:#100d16;color:#d8c7e6">Runway Dev · Single provider</p>
 </div>
-<div class="film-field"><label for="filmModel">Model selection</label><select id="filmModel"><option value="auto" selected>VEAFLOW Auto — Select the best available model</option></select><p class="film-note">VEAFLOW selects an eligible model for each scene based on availability and routing rules.</p></div>
+<div class="film-field"><label for="filmModel">Runway video model</label><select id="filmModel">
+  <option value="auto" selected>VEAFLOW Auto — Recommended</option>
+  <option value="seedance2_5">Seedance 2.5</option>
+  <option value="kling_4_flash">Kling 4.0 Flash</option>
+  <option value="gemini_omni_flash_1.2">Gemini Omni 1.2 Flash</option>
+</select><p class="film-note">These model choices are exclusive to Film Studio. VEAFLOW requests the selected model through its Runway server route; final availability depends on the server's enabled model list.</p></div>
           <div class="film-field"><label for="videoCreationMode">Input mode</label><select id="videoCreationMode"><option value="text-to-video">Text to Video</option></select><p class="film-note">Text prompts are currently supported for scene generation.</p></div>
           <div class="film-field"><label for="videoCharacter">Character reference</label><select id="videoCharacter"><option value="">No character selected</option></select></div>
           <img id="videoCharacterPreview" alt="Selected video character" style="display:none;width:132px;height:150px;object-fit:cover;border-radius:12px;border:1px solid #49304F;margin:8px 0;">
@@ -2734,11 +2834,11 @@ window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(isPlaying)stopPlayback()
 
 	<section class="section" id="character">
   <h2>Character Studio</h2>
-  <p class="muted">Create characters and keep their appearance consistent across your stories.</p>
+  <p class="muted">Build a clear character profile and keep the same identity across your creative projects.</p>
 
   <div class="card">
-    <h3>Create a Character</h3>
-    <p class="sub">Describe the character you want to develop.</p>
+    <h3>Character profile</h3>
+    <p class="sub">Add the identity, role and visual details you want to reuse in your stories.</p>
 	  <label for="characterName">Character name</label>
 <input id="characterName" type="text"
   placeholder="e.g. Kato">
@@ -2762,13 +2862,11 @@ window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(isPlaying)stopPlayback()
   Save Character
 </button>
 
-    <button class="btn" onclick="openQuickPage('creator')">
-      Open Character Creator
+    <button class="btn" id="openCharacterCreator" type="button">
+      Create Character Reference
     </button>
 
-    <div class="notice">
-      Character references and consistency tools will be connected here later.
-    </div>
+    <div class="notice">Your saved profile is available for selection in supported VEAFLOW creation workflows. Image-reference transfer depends on the selected model's input support.</div>
     </div>
 
   <div class="card" id="savedCharactersCard">
@@ -2894,10 +2992,10 @@ window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(isPlaying)stopPlayback()
 </section>
 
 <section class="section" id="photo">
-<h2>Photo Studio</h2><p class="muted">Upload a photo, adjust its look and download your edited image.</p>
+<h2>Enhance</h2><p class="muted">Make clean, controlled image adjustments and export your edited photo.</p>
 <div class="workspace">
 <div class="card">
-<h3>Photo editor</h3><p class="sub">Choose a photo from your device.</p>
+<h3>Image adjustments</h3><p class="sub">Upload an image, refine its appearance and save a separate edited copy.</p>
 <div class="upload"><div class="upload-icon">▧</div><p>Upload your photo</p><input id="photoFile" type="file" accept="image/*"></div>
 <img id="photoPreview" class="preview" alt="Photo preview">
 <div class="controls">
@@ -3032,6 +3130,8 @@ window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(isPlaying)stopPlayback()
 </div>
 </section>
 	<section class="section" id="account">
+  <h2>My Account</h2>
+  <p class="muted">Your profile, sign-in and credits in one place.</p>
 		
 <div class="card" id="veaflowAuthCard">
   <h3 id="authCardTitle">Welcome to VEAFLOW AI</h3>
@@ -3058,9 +3158,6 @@ window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(isPlaying)stopPlayback()
   <p id="authStatus" class="sub" aria-live="polite"></p>
   <p id="authUserInfo" class="sub"></p>
 </div>
-
-  <h2>My Account</h2>
-  <p class="muted">Manage your sign-in, profile and account activity.</p>
 
   <div class="card" id="accountProfileCard">
     <h3>My Profile</h3>
@@ -3188,8 +3285,8 @@ window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(isPlaying)stopPlayback()
 
 
 <section class="section" id="help">
-  <h2>Help & Support</h2>
-  <p class="muted">We're here to help you create with VEAFLOW AI.</p>
+  <h2>How would you like us to help?</h2>
+  <p class="muted">Tell us what you need. Our support team will help with your workspace or account.</p>
 
   <div class="workspace">
     <div class="card">
@@ -3229,8 +3326,8 @@ window.addEventListener(&#x27;pagehide&#x27;,()=&gt;{if(isPlaying)stopPlayback()
   </div>
 
   <div class="card veaflow-support-card" style="margin-top:17px;">
-    <h3>Report a Problem</h3>
-    <p class="sub">Send a report directly to VEAFLOW Support. Your signed-in account will be attached automatically.</p>
+    <h3>Contact VEAFLOW Support</h3>
+    <p class="sub">Send a clear description of the issue or question. Your signed-in account will be attached automatically.</p>
 
     <div class="support-grid">
       <div class="support-field">
@@ -3514,6 +3611,7 @@ async function veaflowDeleteCreation(id) {
 
 function veaflowCreationCard(item) {
   const card = document.createElement('article');
+  card.dataset.creationId = String(item.id || '');
   card.style.cssText = 'border:1px solid var(--line,#49304f);border-radius:12px;padding:12px;margin:10px 0;background:var(--panel,#17101f);min-width:0;';
   const title = document.createElement('strong');
   title.textContent = item.title || (item.type === 'voice' ? 'Voiceover' : item.type === 'video' ? 'Video' : 'Image');
@@ -3550,7 +3648,8 @@ function veaflowCreationCard(item) {
   const download = document.createElement('a');
   download.className = 'btn';
   download.href = url;
-  const ext = item.type === 'voice' ? 'wav' : item.type === 'video' ? (item.mimeType.includes('webm') ? 'webm' : 'mp4') : (item.mimeType.includes('png') ? 'png' : item.mimeType.includes('webp') ? 'webp' : 'jpg');
+  const mime=String(item.mimeType||'').toLowerCase();
+  const ext = item.type === 'voice' ? (mime.includes('wav') ? 'wav' : mime.includes('ogg') ? 'ogg' : mime.includes('mp4') ? 'm4a' : 'mp3') : item.type === 'video' ? (mime.includes('webm') ? 'webm' : 'mp4') : (mime.includes('png') ? 'png' : mime.includes('webp') ? 'webp' : 'jpg');
   download.download = 'veaflow-' + item.type + '-' + String(item.id).slice(0, 8) + '.' + ext;
   download.textContent = '↓ Download';
   actions.appendChild(download);
@@ -4079,7 +4178,7 @@ if (exportButton) exportButton.addEventListener('click', async () => {
 	
 <script>
 // Shared Runway image workflow for Image Studio and AI Creator.
-async function veaflowRunwayImage({ token, prompt, status, result, source }) {
+async function veaflowRunwayImage({ token, prompt, status, result, source, modelId }) {
   const API = "https://veaflow-ai-api.ovarcon.workers.dev";
   const headers = {
     "Authorization": "Bearer " + token,
@@ -4091,7 +4190,12 @@ async function veaflowRunwayImage({ token, prompt, status, result, source }) {
     try { data = await response.json(); }
     catch { throw new Error("VEAFLOW received an unreadable server response."); }
     if (!response.ok) {
-      throw new Error(typeof data.error === "string" ? data.error : "VEAFLOW image request failed.");
+      let message = typeof data.error === "string" ? data.error : "VEAFLOW image request failed.";
+      if (data.wallet) message += " Wallet balance: " + data.wallet.credits + " credits; required: " + data.wallet.required + ".";
+      if (data.refunded) message += " VEAFLOW refunded " + (data.walletRefund || 0) + " credits.";
+      if (data.refundPending) message += " Refund review is required; do not retry yet.";
+      if (data.reconciliationRequired) message += " Do not retry until the request is reconciled.";
+      throw new Error(message);
     }
     return data;
   }
@@ -4155,40 +4259,45 @@ async function veaflowRunwayImage({ token, prompt, status, result, source }) {
 
   const generationInput = {
     promptText: prompt,
+    modelId: modelId || "auto",
     aspectRatio: "1:1",
     resolution: "1k",
     outputCount: 1
   };
 
-  status.textContent = "VEAFLOW Auto is preparing your image...";
+  status.textContent = "Runway Dev is preparing your image...";
   const estimateResponse = await fetch(API + "/runway/generate-image", {
     method: "POST",
     headers,
     body: JSON.stringify({ ...generationInput, dryRun: true })
   });
   const estimateData = await readJson(estimateResponse);
-  const estimate = estimateText(estimateData);
-  const model = estimateData?.routing?.model || estimateData?.model || "VEAFLOW Auto";
+  const providerCredits = estimateData?.veaflowCost?.providerCredits;
+  const walletCredits = estimateData?.veaflowCost?.credits;
+  const model = estimateData?.routing?.model || estimateData?.selectedModel || "Runway Model Router";
 
-  if (!estimate) {
-  throw new Error("VEAFLOW could not calculate the estimated image cost. No image was generated or charged.");
-}
+  if (!Number.isFinite(providerCredits) || !Number.isInteger(walletCredits) || walletCredits < 1) {
+    throw new Error("VEAFLOW could not verify the wallet estimate. No image was generated or charged.");
+  }
 
   const approved = window.confirm(
-    "VEAFLOW AI image generation\n\nEngine: VEAFLOW Auto" +
-    "\nEstimated engine cost: " + estimate +
-"\n\nContinue with this generation?"
+    "VEAFLOW AI — Paid image generation\n\nEngine: Runway Dev\nModel: " + model +
+    "\nEstimated charge: " + walletCredits + " VEAFLOW credits" +
+    "\n\nContinue and submit this paid generation?"
   );
   if (!approved) {
     status.textContent = "Generation cancelled. No credits were spent.";
     return;
   }
 
-  status.textContent = "VEAFLOW Auto is creating your image...";
+  status.textContent = "Runway Dev is creating your image...";
+  const idempotencyKey = (window.crypto && typeof window.crypto.randomUUID === "function")
+    ? window.crypto.randomUUID()
+    : ("vf-image-" + Date.now() + "-" + Math.random().toString(36).slice(2));
   const submitResponse = await fetch(API + "/runway/generate-image", {
     method: "POST",
     headers,
-    body: JSON.stringify({ ...generationInput, confirmCharge: true })
+    body: JSON.stringify({ ...generationInput, confirmCharge: true, idempotencyKey, expectedProviderCredits: providerCredits, expectedModel: model })
   });
   const submitted = await readJson(submitResponse);
   const taskId = findTaskId(submitted);
@@ -4203,14 +4312,14 @@ async function veaflowRunwayImage({ token, prompt, status, result, source }) {
     const task = await readJson(pollResponse);
     const taskStatus = String(task.status || task.taskStatus || "").toUpperCase();
 
-    if (["FAILED", "CANCELLED"].includes(taskStatus)) {
-      throw new Error("VEAFLOW Auto could not complete this image. Please check your generation history.");
+    if (["FAILED", "CANCELLED", "ERROR"].includes(taskStatus)) {
+      throw new Error("Runway could not complete this image. " + (task.billing?.refunded ? "VEAFLOW refunded " + task.billing.creditsCharged + " credits to your wallet." : "Check generation history before retrying."));
     }
     if (taskStatus === "SUCCEEDED") {
       imageUrl = findOutputUrl(task);
       break;
     }
-    status.textContent = "VEAFLOW Auto is creating your image... Check " + (attempt + 1) + "/120";
+    status.textContent = "Runway Dev is creating your image... Check " + (attempt + 1) + "/120";
   }
 
   if (!imageUrl) throw new Error("Your image is not ready yet. Please check your VEAFLOW generation history before retrying.");
@@ -4229,7 +4338,7 @@ async function veaflowRunwayImage({ token, prompt, status, result, source }) {
   } catch (saveError) {
     console.warn("Image generated but could not be saved to My Creations:", saveError);
   }
-  status.textContent = "Your VEAFLOW AI image is ready!";
+  status.textContent = "Your VEAFLOW AI image is ready. Model: " + model + ". Wallet charge: " + walletCredits + " credits.";
 }
 
 document.getElementById("veaflowGenerateImage").addEventListener("click", async () => {
@@ -4255,7 +4364,8 @@ document.getElementById("veaflowGenerateImage").addEventListener("click", async 
       prompt,
       status,
       result,
-      source: "Image Studio"
+      source: "Image Studio",
+      modelId: document.getElementById("veaflowImageModel")?.value || "auto"
     });
 
   } catch (error) {
@@ -5100,6 +5210,22 @@ async function veaflowSubmitVideoJob(input) {
   return {taskId,finalUrl,model,credits:walletCredits};
 }
 
+document.getElementById("filmModel")?.addEventListener("change",()=>{
+  const model=document.getElementById("filmModel").value;
+  const resolution=document.getElementById("videoResolution");
+  const status=document.getElementById("videoGenerationStatus");
+  let adjusted=false;
+  if(resolution&&resolution.value==="480p"&&["kling_4_flash","gemini_omni_flash_1.2"].includes(model)){
+    resolution.value="720p";adjusted=true;
+  }
+  const aspect=document.getElementById("videoAspectRatio");
+  const supported={kling_4_flash:["16:9","9:16","1:1","21:9"],"gemini_omni_flash_1.2":["16:9","9:16"]};
+  if(aspect&&supported[model]&&!supported[model].includes(aspect.value)){
+    aspect.value="16:9";adjusted=true;
+  }
+  if(adjusted&&status)status.textContent="The selected model has specific output limits. VEAFLOW adjusted the resolution or aspect ratio to a supported setting.";
+});
+
 document.getElementById("generateAIVideo")?.addEventListener("click",async()=>{
   const button=document.getElementById("generateAIVideo"),status=document.getElementById("videoGenerationStatus"),result=document.getElementById("generatedVideoResult"),video=document.getElementById("generatedAIVideo"),download=document.getElementById("downloadAIVideo");
   const prompt=document.getElementById("newVideoPrompt").value.trim();if(!prompt){status.textContent="Please describe the scene first.";return;}
@@ -5292,8 +5418,8 @@ document.getElementById('supportSubmit')?.addEventListener('click', async () => 
     if (firstSection) firstSection.scrollIntoView({behavior:"smooth", block:"start"});
   });
 
-  let savedMode = "beginner";
-  try { savedMode = localStorage.getItem("veaflowFilmStudioMode") || "beginner"; } catch (_) {}
+  let savedMode = "creator";
+  try { savedMode = localStorage.getItem("veaflowFilmStudioMode") || "creator"; } catch (_) {}
   setMode(savedMode, false);
 })();
 
@@ -6188,6 +6314,8 @@ veaflowUpdateCustomerProfile();
     mode=btn.dataset.vfMode;
     modeButtons.forEach(b=>{const active=b===btn;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active));});
     if(characterControl)characterControl.hidden=mode!=='video';
+    const audioChoice=document.getElementById('vfQuickAudioChoice');
+    if(audioChoice)audioChoice.hidden=mode!=='voice';
     if(mode==='video')refreshQuickCharacters();
   }));
   addCharacterButton?.addEventListener('click',()=>{
@@ -6200,6 +6328,50 @@ veaflowUpdateCustomerProfile();
   const quickInput=document.getElementById('vfQuickPromptInput');
   function setField(id,value){const field=document.getElementById(id);if(!field)return false;field.value=value;field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}));return true;}
   function quickStatus(message){let el=document.getElementById('vfQuickStatus');if(!el){el=document.createElement('p');el.id='vfQuickStatus';el.className='notice';el.setAttribute('role','status');el.setAttribute('aria-live','polite');document.querySelector('.vf-quick-prompt')?.appendChild(el);}el.textContent=message;}
+  async function generateQuickAudio(prompt,modelId){
+    const API='https://veaflow-ai-api.ovarcon.workers.dev';
+    const button=document.getElementById('vfQuickGenerate');
+    const result=document.getElementById('vfQuickAudioResult');
+    const player=document.getElementById('vfQuickAudioPlayer');
+    const download=document.getElementById('vfQuickAudioDownload');
+    if(result)result.hidden=true;
+    const token=await window.veaflowGetApiToken();
+    if(!token)throw new Error('Please sign in again before generating audio.');
+    const headers={Authorization:'Bearer '+token,'Content-Type':'application/json'};
+    const duration=modelId==='eleven_v4'?undefined:60;
+    const payload={modelId,promptText:prompt,...(duration?{duration}:{}),...(modelId==='eleven_music_v2_5'?{instrumental:false}:{})};
+    const read=async response=>{let data;try{data=await response.json();}catch(_){throw new Error('VEAFLOW returned an unreadable audio response.');}if(!response.ok){let message=data.error||'Audio request failed.';if(data.wallet)message+=' Wallet balance: '+data.wallet.credits+' credits; required: '+data.wallet.required+'.';if(data.refunded)message+=' VEAFLOW refunded '+(data.walletRefund||0)+' credits.';if(data.refundPending)message+=' Refund review is required; do not retry yet.';if(data.reconciliationRequired)message+=' Do not retry until the request is reconciled.';throw new Error(message);}return data;};
+    const findTaskId=data=>data?.id||data?.taskId||data?.task_id||data?.request_id||'';
+    const findAudioUrl=data=>{let found='';const scan=value=>{if(found||value==null)return;if(typeof value==='string'){if(/^https:\/\//.test(value))found=value;return;}if(Array.isArray(value)){value.forEach(scan);return;}if(typeof value==='object'){for(const key of ['output','url','uri','audio_url','audioUrl','result']){if(key in value)scan(value[key]);if(found)return;}Object.values(value).forEach(scan);}};scan(data);return found;};
+    quickStatus('Checking the Runway audio estimate…');
+    const estimate=await read(await fetch(API+'/runway/generate-audio',{method:'POST',headers,body:JSON.stringify({...payload,dryRun:true})}));
+    const providerCredits=estimate?.veaflowCost?.providerCredits;
+    const walletCredits=estimate?.veaflowCost?.credits;
+    const model=estimate?.routing?.model||estimate?.selectedModel||modelId;
+    if(!Number.isFinite(providerCredits)||!Number.isInteger(walletCredits)||walletCredits<1)throw new Error('VEAFLOW could not verify the audio wallet estimate. No audio was generated or charged.');
+    const label={eleven_v4:'Pure spoken voice',eleven_music_v2_5:'Full music',ace_music_v1:'Beat / instrumental'}[modelId]||'Audio';
+    if(!window.confirm('VEAFLOW AI — Paid audio generation\n\nType: '+label+'\nModel: '+model+'\nEstimated charge: '+walletCredits+' VEAFLOW credits\n\nContinue and generate?')){quickStatus('Cancelled. No audio was generated and no credits were spent.');return;}
+    const idempotencyKey=(window.crypto&&typeof window.crypto.randomUUID==='function')?window.crypto.randomUUID():('vf-audio-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+    quickStatus('Submitting your '+label.toLowerCase()+' request…');
+    const submitted=await read(await fetch(API+'/runway/generate-audio',{method:'POST',headers,body:JSON.stringify({...payload,confirmCharge:true,idempotencyKey,expectedProviderCredits:providerCredits,expectedModel:model})}));
+    const taskId=findTaskId(submitted);
+    if(!taskId)throw new Error('VEAFLOW did not confirm an audio task ID. Check generation history before retrying.');
+    let audioUrl='';
+    for(let i=0;i<120;i++){
+      await new Promise(resolve=>setTimeout(resolve,5000));
+      const task=await read(await fetch(API+'/runway/audio-status/'+encodeURIComponent(taskId),{headers:{Authorization:'Bearer '+token}}));
+      const state=String(task.status||task.taskStatus||'').toUpperCase();
+      if(['FAILED','CANCELLED','ERROR'].includes(state))throw new Error((task.error||task.message||'Runway could not complete the audio.')+(task.billing?.refunded?' VEAFLOW refunded '+task.billing.creditsCharged+' credits to your wallet.':' Check generation history before retrying.'));
+      if(['SUCCEEDED','COMPLETED'].includes(state)){audioUrl=findAudioUrl(task);if(audioUrl)break;}
+      quickStatus('Creating audio… Check '+(i+1)+'/120');
+    }
+    if(!audioUrl)throw new Error('The audio is not ready yet. Check generation history before retrying.');
+    if(player){player.src=audioUrl;player.load();}
+    if(download){download.href=audioUrl;download.download=modelId==='eleven_v4'?'veaflow-voice.mp3':'veaflow-music.mp3';}
+    if(result)result.hidden=false;
+    try{const response=await fetch(audioUrl);if(!response.ok)throw new Error('Audio download failed');const blob=await response.blob();const mime=String(blob.type||'').toLowerCase();const ext=mime.includes('wav')?'wav':mime.includes('ogg')?'ogg':mime.includes('mp4')?'m4a':'mp3';if(download)download.download='veaflow-audio.'+ext;if(typeof veaflowSaveCreation==='function')await veaflowSaveCreation('voice',prompt,blob,{model,taskId,source:'Quick Prompt'});}catch(error){console.warn('Audio completed but could not be copied to My Creations:',error);}
+    quickStatus('Audio ready. Model: '+model+'. Wallet charge: '+walletCredits+' VEAFLOW credits.');
+  }
   function openMode(){
     const prompt=(quickInput?.value||'').trim();
     if(!prompt){quickStatus('Describe what you want to create first.');quickInput?.focus();return;}
@@ -6218,11 +6390,13 @@ veaflowUpdateCustomerProfile();
           }
         }catch(_){}
       }
-      openQuickPage('video-ai');setField('vsPrompt',videoPrompt);quickStatus('Opening the video workflow with your prompt and selected character details…');
-      setTimeout(()=>{const film=document.getElementById('openFilmStudio');if(film&&!film.classList.contains('active'))film.click();setTimeout(()=>{const go=document.getElementById('vsGenerate');if(go){quickStatus('Submitting your video generation…');go.click();}else{quickStatus('Video Studio is open. Choose a video workflow before generating.');}},220);},180);
+      openQuickPage('video-ai');setField('newVideoPrompt',videoPrompt);quickStatus('Opening Film Studio with your prompt and selected character details…');
+      setTimeout(()=>{const film=document.getElementById('openFilmStudio');if(film)film.click();setTimeout(()=>{const go=document.getElementById('generateAIVideo');if(go){quickStatus('Submitting your Film Studio video request…');go.click();}else{quickStatus('Film Studio is open. Review your scene settings before generating.');}},220);},180);
     }else if(mode==='voice'){
-      openQuickPage('voice');setField('voiceScript',prompt);quickStatus('Starting voice generation…');
-      setTimeout(()=>document.getElementById('generateVoice')?.click(),180);
+      const audioModel=document.getElementById('vfQuickAudioModel')?.value||'eleven_v4';
+      const button=document.getElementById('vfQuickGenerate');
+      if(button)button.disabled=true;
+      generateQuickAudio(prompt,audioModel).catch(error=>quickStatus(error.message||'Audio generation failed.')).finally(()=>{if(button)button.disabled=false;});
     }else if(mode==='character'){
       const name=prompt.replace(/[^a-z0-9 ]/gi,' ').trim().split(/\s+/).slice(0,4).join(' ')||'Quick Character';
       const characterPrompt='Create a distinctive character design based on this description. '+prompt+'. Show a clear, detailed, full character portrait suitable as a reusable visual reference.';
@@ -6232,6 +6406,13 @@ veaflowUpdateCustomerProfile();
     }
   }
   document.getElementById('vfQuickGenerate')?.addEventListener('click',openMode);
+  document.getElementById('openCharacterCreator')?.addEventListener('click',()=>{
+    openQuickPage('dashboard');
+    const characterMode=document.querySelector('[data-vf-mode="character"]');
+    if(characterMode)characterMode.click();
+    quickStatus('Describe the character you want to create. Your generated reference will be saved to My Creations.');
+    quickInput?.focus();
+  });
   document.querySelectorAll('[data-vf-dest]').forEach(btn=>btn.addEventListener('click',()=>{
     const dest=btn.dataset.vfDest;
     const page={dashboard:'dashboard',create:'create',creations:'creations',account:'account'}[dest]||'dashboard';
@@ -6254,7 +6435,7 @@ veaflowUpdateCustomerProfile();
       if(!recent.length){const e=document.createElement('div');e.className='vf-jump-empty';e.textContent='Your recent images, videos and voiceovers will appear here after you create or save something.';host.appendChild(e);return;}
       recent.forEach(item=>{const card=document.createElement('button');card.type='button';card.className='vf-jump-card';const thumb=document.createElement('span');thumb.className='vf-jump-thumb';
         if(item.blob instanceof Blob&&item.blob.size){const url=URL.createObjectURL(item.blob);if(item.type==='image'){const img=document.createElement('img');img.src=url;img.alt='';img.loading='lazy';thumb.appendChild(img);}else if(item.type==='video'){const v=document.createElement('video');v.src=url;v.muted=true;v.playsInline=true;v.preload='metadata';thumb.appendChild(v);}else thumb.textContent='♫';}else thumb.textContent=item.type==='video'?'▷':item.type==='voice'?'♫':'▧';
-        const copy=document.createElement('span');copy.className='vf-jump-copy';const title=document.createElement('strong');title.textContent=item.title||({image:'AI Image',video:'AI Video',voice:'Voiceover'}[item.type]||'Creative project');const sub=document.createElement('small');sub.textContent=(item.type||'Project')+' · '+(item.createdAt?new Date(item.createdAt).toLocaleDateString():'Saved');copy.append(title,sub);card.append(thumb,copy);card.addEventListener('click',()=>openQuickPage('creations'));host.appendChild(card);
+        const copy=document.createElement('span');copy.className='vf-jump-copy';const title=document.createElement('strong');title.textContent=item.title||({image:'AI Image',video:'AI Video',voice:'Voiceover'}[item.type]||'Creative project');const sub=document.createElement('small');sub.textContent=(item.type||'Project')+' · '+(item.createdAt?new Date(item.createdAt).toLocaleDateString():'Saved');copy.append(title,sub);card.append(thumb,copy);card.addEventListener('click',()=>{window.veaflowJumpToCreationId=String(item.id||'');openQuickPage('creations');let attempts=0;const locate=()=>{const target=Array.from(document.querySelectorAll('[data-creation-id]')).find(node=>node.dataset.creationId===window.veaflowJumpToCreationId);if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.setAttribute('tabindex','-1');target.focus({preventScroll:true});}else if(attempts++<15)setTimeout(locate,200);};setTimeout(locate,100);});host.appendChild(card);
       });
     }catch(e){host.innerHTML='<div class="vf-jump-empty">Your saved projects will appear here when your library is available.</div>';console.warn('VEAFLOW Jump Back In:',e);}
   }
@@ -6428,6 +6609,130 @@ if ("serviceWorker" in navigator) {
   window.setTimeout(dismissSplash,8000);
 })();
 </script>
+
+<style id="veaflow-final-desktop-cascade-fix">
+/* Last-in-document desktop rules: prevent later legacy styles from
+   re-enabling the retired dashboard catalogue or oversized page spacing. */
+@media (min-width:701px){
+  .app>main:has(#dashboard.active){padding:14px clamp(20px,2.4vw,38px) 16px!important;max-width:1500px!important;}
+  #dashboard{margin:0!important;padding:0!important;min-height:0!important;}
+  #dashboard > :not(.vf-mobile-home){display:none!important;}
+  #dashboard > .vf-mobile-home{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+    gap:12px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;}
+  #dashboard > .vf-mobile-home > .vf-mobile-topbar{grid-column:1/-1!important;margin:0 0 1px!important;min-height:46px!important;padding:0 1px 8px!important;}
+  #dashboard .vf-quick-prompt{grid-column:span 8!important;padding:14px!important;margin:0!important;}
+  #dashboard .vf-tool-shortcuts{grid-column:span 4!important;align-self:start!important;align-content:start!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:12px!important;margin:0!important;}
+  #dashboard .vf-tool-shortcuts button{min-height:62px!important;padding:6px 5px!important;gap:4px!important;}
+  #dashboard #vfQuickPromptInput{min-height:78px!important;margin-top:7px!important;padding:10px!important;}
+  #dashboard .vf-prompt-bottom{margin-top:7px!important;}
+  #dashboard .vf-mode-pills{gap:6px!important;margin-top:8px!important;}
+  #dashboard .vf-mode-pills button{min-height:34px!important;padding:5px 4px!important;}
+  #dashboard .vf-jump-section,#dashboard .vf-workflows{grid-column:span 6!important;align-self:start!important;
+    min-width:0!important;margin:0!important;padding:12px!important;}
+  #dashboard .vf-section-heading{margin:0 0 8px!important;}
+  #dashboard .vf-jump-list{gap:7px!important;}
+  #dashboard .vf-workflow{min-height:51px!important;padding:7px 9px!important;}
+  #dashboard .vf-workflows{gap:6px!important;}
+  .app>main>.stats,.app>main>footer{display:none!important;}
+  .vf-mobile-nav{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;
+    z-index:2!important;width:min(100%,900px)!important;margin:12px auto 0!important;min-height:54px!important;
+    padding:4px 10px!important;border:1px solid rgba(157,139,176,.18)!important;border-radius:14px!important;
+    box-shadow:0 8px 22px rgba(0,0,0,.2)!important;}
+  .vf-mobile-nav button{min-height:48px!important;padding:5px 4px!important;}
+}
+@media (min-width:701px) and (max-width:1050px){
+  #dashboard .vf-quick-prompt{grid-column:span 7!important;}
+  #dashboard .vf-tool-shortcuts{grid-column:span 5!important;}
+  #dashboard .vf-jump-section,#dashboard .vf-workflows{grid-column:span 12!important;}
+}
+</style>
+
+<style id="veaflow-quick-audio-selector-style">
+.vf-quick-audio-choice[hidden]{display:none!important}
+.vf-quick-audio-choice{display:grid;gap:6px;margin-top:10px;padding:10px 11px;border:1px solid #49304f;border-radius:11px;background:#100d16}
+.vf-quick-audio-choice label{font-size:11px;font-weight:750;color:#e8d9f6}
+.vf-quick-audio-choice select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #49304f;border-radius:9px;background:#17101f;color:#f4f1f8;font:inherit;font-size:12px}
+.vf-quick-audio-choice p{margin:0;color:#a99bb8;font-size:10px;line-height:1.4}
+</style>
+
+<style id="veaflow-final-creator-cleanup">
+@media(min-width:701px){
+  #help>.workspace,#help>.card:not(.veaflow-support-card){display:none!important}
+  #help>.veaflow-support-card{max-width:860px;margin:12px auto 0!important;padding:20px!important}
+  #help>h2,#help>p{text-align:center}
+  #account #accountSettingsCard{display:none!important}
+  #account>.card{max-width:900px;margin:12px auto!important;padding:18px!important}
+  #character>.card{max-width:900px;margin:12px auto!important;padding:18px!important}
+  #photo>.workspace{max-width:1100px;margin:12px auto!important;gap:14px!important}
+  #photo>.workspace>.card{padding:16px!important}
+}
+#help>.workspace,#help>.card:not(.veaflow-support-card){display:none!important}
+#help>.veaflow-support-card{margin-top:12px!important}
+#help>h2,#help>p{text-align:center}
+</style>
+
+<style id="veaflow-final-help-account-cleanup">
+/* A single support entry point replaces the old stacked help catalogue. */
+#help>.workspace,#help>.card:not(.veaflow-support-card){display:none!important}
+#help>h2,#help>p{text-align:center}
+#help>.veaflow-support-card{max-width:860px;margin:12px auto 0!important;padding:18px!important}
+#help .support-grid{gap:10px!important}
+#help textarea,#help input,#help select{margin-bottom:9px!important}
+#account #accountSettingsCard{display:none!important}
+#account #veaflowAuthCard{max-width:900px;margin:12px auto!important;padding:18px!important}
+#account #accountProfileCard,#account #accountSecurityCard,#account #accountCreditsCard{max-width:900px;margin:10px auto!important;padding:16px!important}
+#account>h2,#account>p{max-width:900px;margin-left:auto!important;margin-right:auto!important}
+#character #savedCharactersCard{max-width:900px;margin:12px auto!important}
+@media(min-width:701px){
+  #help>.veaflow-support-card{padding:20px!important}
+  #account #accountProfileCard,#account #accountSecurityCard,#account #accountCreditsCard{padding:17px!important}
+}
+</style>
+
+<style id="veaflow-film-studio-compact">
+@media(min-width:701px){
+  #filmStudioWorkspace{max-width:1180px;margin:12px auto!important;padding:18px!important}
+  #filmStudioWorkspace .film-studio-heading{margin-bottom:12px!important}
+  #filmStudioWorkspace .film-mode-bar{margin:4px 0 12px!important;padding:9px 11px!important}
+  #filmStudioWorkspace .film-workflow-steps{margin:9px 0 12px!important}
+  #filmStudioWorkspace .film-section-block{padding:12px 0!important}
+  #filmStudioWorkspace .film-section-title{margin-bottom:8px!important}
+  #filmStudioWorkspace .film-grid{gap:8px 10px!important}
+  #filmStudioWorkspace .film-generation-layout{gap:12px!important}
+  #filmStudioWorkspace .film-generation-controls,#filmStudioWorkspace .film-output-panel{padding:13px!important}
+}
+#filmStudioWorkspace .film-status-pill{letter-spacing:.06em}
+#filmStudioWorkspace .film-note{font-size:10px;line-height:1.4}
+</style>
+
+<style id="veaflow-quick-audio-result-style">
+#vfQuickAudioResult[hidden]{display:none!important}
+#vfQuickAudioResult{display:grid;gap:8px;margin-top:8px}
+#vfQuickAudioResult audio{width:100%;height:38px}
+#vfQuickAudioResult a{display:inline-flex;align-items:center;justify-content:center;max-width:180px;min-height:34px;padding:7px 11px;text-decoration:none}
+</style>
+
+<style id="veaflow-video-studios-professional-desktop">
+@media(min-width:701px){
+  #videoHubView{max-width:1320px;margin:0 auto!important;padding:0!important}
+  #videoHubView>h2{margin:0 0 5px!important;font-size:22px!important;letter-spacing:-.025em}
+  #videoHubView>p{margin:0 0 12px!important;max-width:720px}
+  #videoHubView .video-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:12px 0 18px!important}
+  #videoHubView .video-hub-card{min-height:164px!important;padding:13px!important;border-radius:13px!important;box-shadow:0 6px 18px rgba(0,0,0,.17)!important}
+  #videoHubView .video-hub-card .hub-icon{top:10px!important;left:10px!important;width:31px!important;height:31px!important;font-size:17px!important;border-radius:9px!important}
+  #videoHubView .video-hub-card strong{font-size:14px!important;margin-bottom:4px!important}
+  #videoHubView .video-hub-card small{font-size:10px!important;line-height:1.35!important}
+  #videoHubView .hub-status{margin-top:7px!important;padding:4px 7px!important;font-size:8px!important}
+  #videoStudioWorkspace{max-width:1080px!important;margin:12px auto!important;padding:16px!important}
+  #videoStudioWorkspace .film-studio-heading{margin-bottom:12px!important}
+  #videoStudioWorkspace .film-section-block{padding:12px 0!important}
+  #videoStudioWorkspace .film-section-title{margin-bottom:8px!important}
+  #videoStudioWorkspace .film-grid{gap:9px 12px!important}
+  #videoStudioWorkspace .film-field textarea{min-height:86px!important}
+  #videoStudioWorkspace .film-output-panel{margin-top:10px!important;padding:14px!important}
+}
+</style>
 </body>
 </html>
 
